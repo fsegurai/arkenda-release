@@ -1,0 +1,1 @@
+import{na as A,ua as Bo}from"./main-M2HRFGWF.js";var o=new A(`ARKENDA_OCR_TEXT`,{providedIn:`root`,factory:()=>Bo(null)});var s=()=>import(`./chunk-VV_M-eGr.js`).then(t=>t.installOcr);var c=()=>import(`./chunk-C9Trr1GL.js`).then(t=>t.OcrSettings);export{o as n,s as r,c as t};

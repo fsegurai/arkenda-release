@@ -1,0 +1,1 @@
+import{n as i}from"./chunk-BxXeYOhA.js";import"./main-M2HRFGWF.js";var o={manifest:i,activate(t){t.markdown.registerFeature({name:`emoji`,load:()=>import(`./chunk-Dl0VYGf2.js`).then(a=>a.createShortcodeTable())})}};export{o as default};

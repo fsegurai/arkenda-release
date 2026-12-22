@@ -1,0 +1,1 @@
+import{t as o}from"./chunk-C1llXCDr.js";import{n as u}from"./chunk-Dqr02ZNw.js";import"./main-M2HRFGWF.js";var l=i=>{let e=i.get(o),r=u();return e.renderer.set(r),()=>{e.renderer()===r&&e.renderer.set(null),r.dispose()}};export{l as installPreviewWorker};

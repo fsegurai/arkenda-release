@@ -1,0 +1,1 @@
+import{na as A,ua as Bo}from"./main-M2HRFGWF.js";var s=new A(`LOCALSEND`,{factory:()=>null});var n=Bo(!1);var c=n.asReadonly();var l=t=>n.set(t);export{l as n,s as r,c as t};

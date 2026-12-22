@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Whiteboard layout, details and history · Arkenda</title>
+<meta name="description" content="Guias para usar o Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/whiteboard-layout-and-details.html">
+<link rel="alternate" hreflang="es" href="../../es/docs/whiteboard-layout-and-details.html">
+<link rel="alternate" hreflang="pt-BR" href="whiteboard-layout-and-details.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Início do Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Recursos</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guias</a></li><li><a href="../download.html">Baixar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Português (Brasil)"><span class="gl" aria-hidden="true"></span><span>PT</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/whiteboard-layout-and-details.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><a class="lang" href="../../es/docs/whiteboard-layout-and-details.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><span class="lang" lang="pt-BR" aria-current="true">Português (Brasil)</span></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todos os guias</a><p class="notice" lang="pt-BR">Esta página está disponível apenas em inglês.</p>
+  <article class="prose" lang="en">
+<h1 id="whiteboard-layout-details-and-history">Whiteboard layout, details and history</h1>
+<h2 id="several-boards-in-one-note">Several boards in one note</h2>
+<p>A whiteboard note can hold more than one board. With two or more, <strong>tabs</strong> (1, 2, 3…) appear at the top left; each board
+has its own elements, saved views, background and hidden layers, and Export, Present, Outline and Find work on the
+board you are on.</p>
+<ul>
+<li><strong>Add a board</strong> adds an empty board after the last one and opens it. <strong>Remove this board</strong> asks first and takes out
+only that board: the others and the text around them stay as they are (the note&#39;s history has the old version).
+<strong>Next board</strong> and <strong>Previous board</strong> go between them. All four are in the command palette, keyless: Settings ▸ Workspace ▸ Shortcuts can give each a key.</li>
+<li><strong>In the file:</strong> each board is its own <code>arkenda-board</code> block in the note. Board 1 keeps the properties an older
+Arkenda reads (<code>board-views</code>, <code>board-background</code>); board 2 and later use <code>board-views-2</code>, <code>board-background-2</code> and so on.
+Saving a board rewrites only its own block.</li>
+<li><strong>Older versions of Arkenda</strong> read the first board and keep every other block byte for byte, so nothing is lost when they
+open or save the note. They do not show the other boards.</li>
+<li><strong>The MCP tools</strong> (read and edit a whiteboard) take an optional <code>board</code> number (1 is the first board, and what you get without it; a board the note does not hold is refused). The other boards are kept byte for byte.</li>
+</ul>
+<h2 id="outline-layers-saved-views-and-the-minimap">Outline, layers, saved views and the minimap</h2>
+<ul>
+<li><strong>Outline and layers</strong> (top right) lists the board&#39;s <strong>Frames</strong>, <strong>Groups</strong> and <strong>Elements</strong>. Double-click a name to
+rename it, and use <strong>Show</strong>/<strong>Hide</strong> and <strong>Lock</strong>/<strong>Unlock</strong> on a row. A hidden layer is only hidden on this device
+(the board file and your other devices do not change), hiding a frame or group hides what it holds, and <strong>Show all</strong>
+brings everything back.</li>
+<li><strong>Saved views</strong> (<strong>Views</strong>, top right) remember a place on the board. <strong>Save view</strong> stores the current one, a row
+takes you there, and <strong>Remembers the hidden layers</strong> says that the view also restores which layers were hidden. <code>Alt+1</code>
+to <code>Alt+9</code> go to the first nine views, and <strong>Present</strong> can show them as slides.</li>
+<li><strong>Show the minimap</strong> shows the whole board in a corner; press or drag on it to move around.</li>
+<li><strong>Colour note cards by</strong> colours the note cards on the board by <strong>Status</strong> or <strong>First tag</strong> (or <strong>Nothing</strong>); only
+note cards are coloured, and a tag has the same colour on every board.</li>
+</ul>
+<p>These are in the command palette too (for example <strong>Whiteboard: Show or hide the outline and layers</strong>).</p>
+<h2 id="recovering-unsaved-changes">Recovering unsaved changes</h2>
+<p>Edits to a board are also kept on this device a moment after you make them, and cleared once the note is saved. If
+Arkenda stopped before the save (a crash, a power cut), the next time that board opens it says &quot;Unsaved changes from
+… were found on this device&quot; with what they would change (added, removed, moved, changed), and offers:</p>
+<ul>
+<li><strong>Recover unsaved changes</strong>: puts them on the board as one edit (one Undo brings the board back as it was saved) and
+saves them.</li>
+<li><strong>Discard</strong>: forgets them.</li>
+</ul>
+<p>Nothing is applied without your choice, and a board never waits for this to open. The copy is per device (never
+synced), one per board, up to 5 MB, and it is dropped after 30 days. Changes made by another device after yours
+are never overwritten: a copy older than the note&#39;s last save is ignored.</p>
+<h2 id="arrange">Arrange</h2>
+<p><strong>Arrange</strong> (the board&#39;s command palette, keyless: Settings ▸ Workspace ▸ Shortcuts can give each a key) lays out the elements
+that connectors join:</p>
+<ul>
+<li><strong>Arrange as a tree</strong> puts each parent above its children.</li>
+<li><strong>Arrange as a mind map</strong> puts the root in the middle with its branches balanced on both sides.</li>
+<li><strong>Arrange as a flowchart</strong> puts the steps in layers from the first to the last, and keeps working when the connectors
+form a loop.</li>
+</ul>
+<p>It works on the selection when two or more elements are selected, else on the whole board. Only elements a connector
+joins move; an element with no connector, a locked or hidden one stays where it is. The top-left corner of the arranged
+elements stays where it was, frames carry what they hold, and the connectors are routed again afterwards (the ones that
+go around elements included). The elements glide to their places (instantly with Motion off), and the whole arrangement
+is one undo step. A board of more than 1,000 connected elements is not arranged: a message says so.</p>
+<h2 id="details-tags-properties-and-times">Details: tags, properties and times</h2>
+<p><strong>Details</strong> (the board&#39;s command palette) opens a panel for the selection:</p>
+<ul>
+<li><strong>Tags:</strong> up to 20 per element, each up to 40 characters (letters, digits, <code>_</code>, <code>/</code> and <code>-</code>). A tag added with the
+panel applies to every selected element. A note search for <code>#tag</code> finds the board by the tags of its elements (they
+are not the note&#39;s own tags), <strong>Find in the whiteboard</strong> matches tags and property values, and <strong>Colour note cards by ▸ First tag</strong> uses the
+element&#39;s first tag.</li>
+<li><strong>Properties:</strong> up to 20 key and value pairs of text (key up to 40 characters, value up to 500), for one element at a
+time.</li>
+<li><strong>Times:</strong> when the element was created and last changed. The change time is set once per edit (one drag or one
+typing session), never by only looking at or moving around the board, and importing elements keeps the times they came
+with.</li>
+</ul>
+<p>An older version of Arkenda opening the board keeps every tag, property and time as it is, and does not show them.
+An agent can set tags and properties with <code>edit_whiteboard</code> (see the MCP guide).</p>
+<h2 id="comparing-versions-of-a-board">Comparing versions of a board</h2>
+<p>In History, comparing a version of a whiteboard note opens a visual comparison instead of text lines:</p>
+<ul>
+<li>The two boards sit <strong>Side by side</strong>, or as an <strong>Overlay</strong> (the current board with what was removed drawn dashed in red and
+the old place of what moved).</li>
+<li>Added elements are green, removed ones red, and moved or changed ones amber. A summary says how many (&quot;3 added, 1
+removed, 4 changed&quot;) and lists each change; click one to zoom to its element.</li>
+<li><strong>Restore this element</strong> brings one element back as the version had it (a removed one is added again) as one undoable
+edit of the board, after the current text is kept as a version. The rest of the board is not touched.</li>
+<li><strong>Text comparison</strong> switches to the lines of the note&#39;s text. A board of a newer format shows the text comparison.</li>
+</ul>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locais em Markdown simples. Grátis.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Produto</h2><ul>
+      <li><a href="../index.html#whats-new">Recursos</a></li>
+      <li><a href="../download.html">Baixar</a></li>
+      <li><a href="../../playground/">Experimente</a></li>
+      <li><a href="../changelog.html">Novidades</a></li>
+    </ul></div>
+    <div><h2>Desenvolvedores</h2><ul>
+      <li><a href="../plugins/index.html">Guia de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Sobre</h2><ul>
+      <li><a href="../privacy.html">Privacidade</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licença</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Relatar um problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versões no GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

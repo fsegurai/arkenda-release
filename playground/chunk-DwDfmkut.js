@@ -1,0 +1,1 @@
+import{n as t,t as n}from"./chunk-BDxd958T.js";import"./main-M2HRFGWF.js";export{n as installMultiPlace};

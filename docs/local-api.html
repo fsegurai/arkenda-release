@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Local API · Arkenda</title>
+<meta name="description" content="Guides for using Arkenda.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prose.css">
+<link rel="alternate" hreflang="en" href="local-api.html">
+<link rel="alternate" hreflang="es" href="../es/docs/local-api.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/docs/local-api.html">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Arkenda home"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html#whats-new">Features</a></li><li><a href="../index.html#platforms">Platforms</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Docs</a></li><li><a href="../download.html">Download</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Language: English"><span class="gl" aria-hidden="true"></span><span>EN</span></summary>
+  <ul>
+    <li><span class="lang" lang="en" aria-current="true">English</span></li>
+    <li><a class="lang" href="../es/docs/local-api.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><a class="lang" href="../pt/docs/local-api.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← All docs</a>
+  <article class="prose" lang="en">
+<h1 id="local-api">Local API</h1>
+<p>The Local API is a small REST API for scripts on <strong>this computer</strong>. It reads your notes, and with a second switch it
+can make a few changes. It shares the server and the token of the <a href="mcp.html">MCP server</a>, so read that guide first if
+you also use AI assistants. It is <strong>desktop only</strong>, <strong>off by default</strong> and <strong>experimental</strong>: routes and answers may
+still change.</p>
+<p>Nothing leaves your computer because of the API itself. What a script reads goes wherever the script sends it.</p>
+<h2 id="turn-it-on">Turn it on</h2>
+<ol>
+<li>Open <strong>Settings ▸ Plugins &amp; labs ▸ AI apps (MCP)</strong> and turn on the <strong>MCP server</strong>.</li>
+<li>Turn on <strong>HTTP (localhost only)</strong>. You can set a <strong>Port</strong> (a whole number from 1024 to 65535); left empty, the app
+picks a free one.</li>
+<li>Turn on <strong>Local API</strong>. It is its own switch, so MCP over HTTP can run without it. Its <strong>Example request</strong> shows a
+ready-made <code>curl</code> line.</li>
+<li>Copy your <strong>Bearer token</strong> (<strong>Show</strong>, then copy). The token in the example is a placeholder.</li>
+</ol>
+<pre><code>curl -H &quot;Authorization: Bearer &lt;token&gt;&quot; http://127.0.0.1:&lt;port&gt;/api/v1/notes
+</code></pre>
+<p>The API serves the vault of the window that runs the server. With the Local API off, every <code>/api/v1</code> path answers
+<code>404</code>.</p>
+<h2 id="the-token">The token</h2>
+<p>Every request must carry <code>Authorization: Bearer &lt;token&gt;</code>. The token is the same one HTTP uses: 43 characters, made
+for this install, kept on this device. Keep it secret: whoever has it can read your vault while the server runs.
+<strong>Regenerate</strong> (on the same page) makes a new one and disconnects every client that uses the old one.</p>
+<h2 id="read-routes">Read routes</h2>
+<p>All of them are <code>GET</code> and need no write grant. Query parameters are the tools&#39; arguments of the same names (see
+<a href="mcp.html#what-a-client-can-use">What a client can use</a>). An unknown, repeated or malformed parameter is a <code>400</code> that
+names it.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Query parameters</th>
+<th>Same as the tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/api/v1/notes</code></td>
+<td><code>pinned</code> (<code>true</code> or <code>false</code>), <code>type</code>, <code>tag</code>, <code>limit</code> (1 to 100)</td>
+<td><code>list_notes</code></td>
+</tr>
+<tr>
+<td><code>/api/v1/notes/{id}</code></td>
+<td>none</td>
+<td><code>read_note</code></td>
+</tr>
+<tr>
+<td><code>/api/v1/notebooks</code></td>
+<td>none</td>
+<td><code>list_notebooks</code></td>
+</tr>
+<tr>
+<td><code>/api/v1/tags</code></td>
+<td><code>limit</code> (1 to 100)</td>
+<td><code>list_tags</code></td>
+</tr>
+<tr>
+<td><code>/api/v1/search</code></td>
+<td><code>q</code> (required), <code>limit</code> (1 to 50)</td>
+<td><code>search</code> (<code>q</code> is its <code>query</code>)</td>
+</tr>
+</tbody></table>
+<p>A method a path does not have answers <code>405</code> with the <code>Allow</code> list of the methods it has (for example
+<code>Allow: GET, POST</code> on <code>/api/v1/notes</code>).</p>
+<h2 id="write-routes">Write routes</h2>
+<p>A write route needs <strong>three things</strong>, all of them:</p>
+<ol>
+<li><strong>API writes</strong> is on in the panel, under <strong>Local API</strong> (off by default; turning on <strong>Allow writes</strong> for MCP never
+turns it on). Without it the route answers <code>403</code> with <code>denied</code>, before anything reaches the app.</li>
+<li><strong>Allow writes</strong> is on (the same switch as MCP). Without it the answer is <code>403</code> too.</li>
+<li><strong>You confirm each change in Arkenda.</strong> The same dialog as for an MCP client opens, naming the client <strong>Local
+API</strong>, and the request waits for your answer (up to about two minutes, then it is refused). <strong>Allow once</strong> covers
+that change only. <strong>Allow until the Local API is turned off</strong> also covers the next changes of any script using the
+API, until you turn off <strong>HTTP</strong>, <strong>Local API</strong> or <strong>API writes</strong>, change the port, use <strong>Revoke all sessions</strong>,
+turn off <strong>Allow writes</strong>, stop the server or restart Arkenda. A change that can overwrite content asks every
+time, whatever you chose before; none of the routes below is one of those today.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Method and route</th>
+<th>Body (JSON object)</th>
+<th>Same as the tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>POST /api/v1/notes</code></td>
+<td><code>title</code>, <code>body</code> (both optional)</td>
+<td><code>create_note</code></td>
+</tr>
+<tr>
+<td><code>PATCH /api/v1/notes/{id}</code></td>
+<td><code>title</code> and/or <code>body</code> (at least one)</td>
+<td><code>update_note</code></td>
+</tr>
+<tr>
+<td><code>POST /api/v1/notes/{id}/append</code></td>
+<td><code>text</code> (required)</td>
+<td><code>append_to_note</code></td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/notes/{id}/tags</code></td>
+<td><code>tags</code> (a list of text; it replaces the tags)</td>
+<td><code>set_tags</code></td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/notes/{id}/status</code></td>
+<td><code>status</code> (a status id, or <code>null</code> to clear it)</td>
+<td><code>set_status</code></td>
+</tr>
+<tr>
+<td><code>POST /api/v1/notes/{id}/move</code></td>
+<td><code>notebookId</code> (a notebook id, or <code>null</code> for none)</td>
+<td><code>move_note</code></td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/notes/{id}</code></td>
+<td>none (it moves the note to the trash, which you can restore)</td>
+<td><code>trash_note</code></td>
+</tr>
+</tbody></table>
+<p>Nothing is deleted for good. Only these seven changes are routed. The other tools (tasks, comments, restoring
+versions, batch edits) stay MCP-only for now.</p>
+<p><strong>Bodies.</strong> Send a JSON object with <code>Content-Type: application/json</code> (a charset is fine); any other type answers
+<code>415</code>. The body is at most 1 MiB (<code>413</code> over it) and must arrive within 10 seconds (<code>408</code>). Malformed JSON, text that
+is not an object, a key the tool does not have, a value of the wrong type or over its limit, and a missing required
+key are all a <code>400</code>; the message names the key, never the value. The note comes from the <code>{id}</code> in the path: a body
+<code>id</code> or <code>noteId</code> is accepted only when it is the same note, and a different one is a <code>400</code>. Query parameters are not
+accepted on a write route.</p>
+<p><strong>Answers.</strong> <code>201</code> for a created note, <code>200</code> for every other change, with the tool&#39;s JSON (the note, as MCP shows
+it). If you deny the dialog or it times out, the answer is <code>403</code> <code>denied</code>.</p>
+<pre><code>curl -X POST -H &quot;Authorization: Bearer &lt;token&gt;&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;title&quot;:&quot;From a script&quot;,&quot;body&quot;:&quot;Hello&quot;}&#39; http://127.0.0.1:&lt;port&gt;/api/v1/notes
+
+curl -X PUT -H &quot;Authorization: Bearer &lt;token&gt;&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;tags&quot;:[&quot;inbox&quot;,&quot;script&quot;]}&#39; http://127.0.0.1:&lt;port&gt;/api/v1/notes/&lt;id&gt;/tags
+
+curl -X DELETE -H &quot;Authorization: Bearer &lt;token&gt;&quot; http://127.0.0.1:&lt;port&gt;/api/v1/notes/&lt;id&gt;
+</code></pre>
+<h2 id="answers-and-errors">Answers and errors</h2>
+<p>A success is JSON (<code>Content-Type: application/json; charset=utf-8</code>, <code>Cache-Control: no-store</code>). An error is
+<code>{&quot;error&quot;: {&quot;code&quot;: &quot;...&quot;, &quot;message&quot;: &quot;...&quot;}}</code> with a status that follows the code:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th><code>code</code></th>
+<th>When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>400</code></td>
+<td><code>invalid</code></td>
+<td>an unknown, repeated or malformed parameter, a value over its limit, or a write body that is not a valid JSON object</td>
+</tr>
+<tr>
+<td><code>401</code></td>
+<td>none</td>
+<td>the token is missing or wrong (an empty answer)</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td><code>denied</code></td>
+<td>the app refused the call: <strong>API writes</strong> or <strong>Allow writes</strong> is off, or you denied the change (an empty answer for a bad <code>Host</code> or an <code>Origin</code>)</td>
+</tr>
+<tr>
+<td><code>404</code></td>
+<td><code>not_found</code></td>
+<td>no such route or note, or the Local API is off (an empty answer in that case)</td>
+</tr>
+<tr>
+<td><code>405</code></td>
+<td><code>method_not_allowed</code></td>
+<td>a method the path does not have (the <code>Allow</code> header lists them)</td>
+</tr>
+<tr>
+<td><code>408</code></td>
+<td><code>timeout</code></td>
+<td>a write&#39;s body took more than 10 seconds to arrive</td>
+</tr>
+<tr>
+<td><code>413</code></td>
+<td><code>invalid</code></td>
+<td>the request is over 1 MiB</td>
+</tr>
+<tr>
+<td><code>415</code></td>
+<td><code>unsupported_media_type</code></td>
+<td>a write without <code>Content-Type: application/json</code></td>
+</tr>
+<tr>
+<td><code>429</code></td>
+<td><code>busy</code></td>
+<td>more than 2 reads or 1 write at once, or too many sessions or calls</td>
+</tr>
+<tr>
+<td><code>503</code></td>
+<td><code>stopped</code></td>
+<td>the server stopped or the token changed while the request ran</td>
+</tr>
+<tr>
+<td><code>504</code></td>
+<td><code>timeout</code></td>
+<td>the app did not answer within 30 seconds (about two minutes for a write, which waits for you)</td>
+</tr>
+</tbody></table>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>At most <strong>2 reads and 1 write at once</strong>. One more of either kind gets <code>429</code> at once (a write&#39;s body is not even
+read), so a slow request can never use up the sessions MCP clients need. A write has a slot of its own because it
+waits for your answer.</li>
+<li>Each request is one short-lived session named <strong>Local API</strong>. Sessions are shared with MCP (8 in all, 4 calls at a
+time), and each request shows in the panel&#39;s <strong>Sessions</strong> and <strong>Activity</strong>, never with the content of your notes.</li>
+</ul>
+<h2 id="security">Security</h2>
+<ul>
+<li><strong>Only this computer.</strong> The server listens on <code>127.0.0.1</code>, never on a network address.</li>
+<li><strong>The token is required</strong> on every request, and the request&#39;s <code>Host</code> must be <code>127.0.0.1:&lt;port&gt;</code> or
+<code>localhost:&lt;port&gt;</code>.</li>
+<li><strong>No web pages.</strong> A request with an <code>Origin</code> header (any web page, including sandboxed ones) is refused, and no CORS
+headers are ever sent, so a page cannot read the API.</li>
+<li><strong>You stay in control of writes.</strong> Two switches and your confirmation are needed, as above. Turning off
+<strong>Allow writes</strong>, <strong>API writes</strong>, <strong>Local API</strong> or <strong>HTTP</strong>, or <strong>Revoke all sessions</strong>, ends the permission at once.</li>
+</ul>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Local-first notes in plain Markdown. Free to use.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Product</h2><ul>
+      <li><a href="../index.html#whats-new">Features</a></li>
+      <li><a href="../download.html">Download</a></li>
+      <li><a href="../playground/">Playground</a></li>
+      <li><a href="../changelog.html">Changelog</a></li>
+    </ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../plugins/index.html">Plugin guide</a></li>
+      <li><a href="../plugins/api.html">Plugin API</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></li>
+    </ul></div>
+    <div><h2>About</h2><ul>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">License</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Releases on GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

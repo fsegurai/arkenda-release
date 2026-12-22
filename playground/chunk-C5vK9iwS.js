@@ -1,0 +1,1 @@
+import{na as A}from"./main-M2HRFGWF.js";var t=new A(`ARKENDA_SYSTEM_NOTCH`,{providedIn:`root`,factory:()=>null});export{t};

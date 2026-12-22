@@ -1,0 +1,1 @@
+import{Jo as gE,Oa as I,Ra as Ku,Yt as le,ln as b}from"./main-M2HRFGWF.js";var n=class r{constructor(){let t=I(b),e=I(le);Ku(()=>{t.phone()||e.navigateByUrl(`/notes`,{replaceUrl:!0})})}static ɵfac=function(e){return new(e||r)};static ɵcmp=gE({type:r,selectors:[[`ark-browse-index`]],decls:0,vars:0,template:function(e,f){},encapsulation:2})};export{n as default};

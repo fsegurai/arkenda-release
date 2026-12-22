@@ -1,0 +1,1 @@
+var n=class extends Error{constructor(t,o){super(`Text recognition failed: ${t}`,o?.cause===void 0?void 0:{cause:o.cause});this.code=t}code;name=`TextRecognizerError`};function i(e,r){return e instanceof n&&(r===void 0||e.code===r)}var a=16777216;export{i as n,n as r,a as t};

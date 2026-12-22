@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Booklets · Arkenda</title>
+<meta name="description" content="Guías para usar Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/booklets.html">
+<link rel="alternate" hreflang="es" href="booklets.html">
+<link rel="alternate" hreflang="pt-BR" href="../../pt/docs/booklets.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Inicio de Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Funciones</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guías</a></li><li><a href="../download.html">Descargar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Español"><span class="gl" aria-hidden="true"></span><span>ES</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/booklets.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><span class="lang" lang="es" aria-current="true">Español</span></li>
+    <li><a class="lang" href="../../pt/docs/booklets.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todas las guías</a><p class="notice" lang="es">Esta página solo está disponible en inglés.</p>
+  <article class="prose" lang="en">
+<h1 id="booklets">Booklets</h1>
+<p>A booklet lists notes, or single sections of notes, in the order you choose, so they can be put together as one
+document. It is a note like any other: it syncs, shows in search and the note list, and its text stays yours.
+The notes it lists are not copied or changed.</p>
+<h2 id="create-a-booklet">Create a booklet</h2>
+<ul>
+<li>Run <strong>New booklet</strong> in the command palette, or choose <strong>New booklet</strong> (the book button) in the note list&#39;s
+header. Type a title and choose <strong>Create</strong>: the booklet opens.</li>
+<li>On any note, open its <strong>…</strong> menu and choose <strong>Add to booklet…</strong>. Pick one of your booklets and the note is added
+at the end of it, with a short message (&quot;Added to …&quot;). With no booklet yet, the chooser offers to create one with
+this note in it.</li>
+</ul>
+<h2 id="add-notes-or-sections">Add notes or sections</h2>
+<p>In the booklet, choose <strong>Add notes or sections</strong>:</p>
+<ol>
+<li>Type in the search field to find notes by title. A short, scattered part of the title is enough (<code>mrc</code> finds
+&quot;Mercado Nishiki&quot;).</li>
+<li>Tick the notes you want. To take only part of a note, open the arrow beside it, which lists its headings, and
+tick the sections: a section is a heading with what is under it, sub-headings included.</li>
+<li>The footer counts what you ticked (&quot;4 selected&quot;). Choose <strong>Add</strong>: the entries go to the end of the list in the
+order you ticked them.</li>
+</ol>
+<p>A note may appear more than once, for instance whole and then again as one of its sections.</p>
+<h2 id="order-the-entries">Order the entries</h2>
+<p>The left side lists the entries in the order the export will use.</p>
+<ul>
+<li><strong>Drag</strong> a row by its handle, with the mouse, a pen or a finger.</li>
+<li>Or use <strong>Move up</strong> and <strong>Move down</strong> on each row, which work with the keyboard.</li>
+<li><strong>Remove</strong> takes an entry out of the booklet only. The note itself is not touched.</li>
+</ul>
+<p>A section reads &quot;Note › Heading&quot;. If a listed note is no longer there (deleted, or in the trash), its row stays as a
+warning with <strong>Remove</strong> only; the booklet keeps it so you can restore the note, and the export will skip it and say so.</p>
+<h2 id="preview-and-options">Preview and options</h2>
+<p>On the right, <strong>Preview</strong> shows the cover (the title, today&#39;s date and your cover text) and the contents (the
+entries&#39; titles, in order, leaving out a note that is missing). <strong>Options</strong> has:</p>
+<ul>
+<li><strong>Placeholder prefixes.</strong> A callout whose first line starts with one of these (by default &quot;Imagen pendiente&quot; and
+&quot;Video sugerido&quot;) is a note to yourself, and the export will drop it. Add one with the field and <strong>Enter</strong>; remove
+one with its <strong>×</strong>. A booklet holds up to 20 prefixes of 80 characters.</li>
+<li><strong>Cover (Markdown).</strong> Free text for the cover, up to 4,000 characters, with the preview following as you type. It
+shows text and images of your vault; an image from the web is never loaded.</li>
+</ul>
+<p>On a phone, or in a narrow pane, the same screen is three tabs: <strong>List</strong>, <strong>Options</strong> and <strong>Preview</strong> (the cover text
+is in <strong>Options</strong>, with a live preview under it), and the picker opens from the bottom.</p>
+<h2 id="export-to-pdf">Export to PDF</h2>
+<p>Choose <strong>Export PDF</strong> in the booklet&#39;s header. Arkenda builds one document and opens the print dialog, where <strong>Save
+as PDF</strong> makes the file (on Android, the system&#39;s print dialog). PDF is the only export format. Booklets have no
+switch: they are always available on every platform, but a device that cannot print to a PDF says so (&quot;This device
+cannot print to a PDF.&quot;). The button is off while the booklet has nothing to export. The document is always light, A4,
+and has:</p>
+<ul>
+<li><strong>A cover:</strong> the title, today&#39;s date and your cover text, with its images.</li>
+<li><strong>The contents:</strong> on its own page, the entries&#39; titles in order, each a link to its page. Page numbers are not shown: the print
+engines of the webviews do not number the pages of a link reliably.</li>
+<li><strong>One page per entry:</strong> a whole note, or a section (a heading with everything under it, sub-headings included).
+Each note&#39;s headings are numbered apart, so two notes that both have an &quot;Introducción&quot; never mix up.</li>
+<li><strong>Callouts as boxes</strong>, with their label. A callout whose first line starts with one of the <strong>placeholder
+prefixes</strong> is a note to yourself and is <strong>left out</strong>.</li>
+<li><strong>Clean text:</strong> the note&#39;s frontmatter is never printed, <code>[[wikilinks]]</code> print as the text they show (<code>[[x|alias]]</code>
+as <code>alias</code>), and an embed (<code>![[Note]]</code>) on a line of its own prints that note&#39;s text, one level deep (what that
+note embeds shows as text). At most 50 embeds of one entry are expanded; the rest show as text. A note without a
+title heading of its own gets its title in front.</li>
+</ul>
+<p>An entry whose note is missing or in the trash, or whose heading the note no longer has, is <strong>skipped</strong>, and a message
+under the header names what was left out. On Android the system print engine takes pages up to 32 MiB: a booklet over
+that is built again with smaller pictures, and you are told when that happened; one still too large is refused, with
+a message to remove some entries.</p>
+<p>AI assistants can open the same print dialog with the <code>export_booklet</code> tool of the <a href="mcp.html">MCP server</a>, after your
+confirmation.</p>
+<h2 id="view-as-text">View as text</h2>
+<p><strong>View as text</strong> shows the note&#39;s own text, and <strong>View as booklet</strong> brings you back. The list is written as a plain
+list of links, so a device with an older Arkenda shows an ordinary note whose <code>[[links]]</code> still work:</p>
+<pre><code class="language-markdown">&lt;!-- arkenda-booklet:list --&gt;
+- [[Honmachi — Introducción]]
+- [[Templos]]
+&lt;!-- /arkenda-booklet:list --&gt;
+</code></pre>
+<p>Below it a block marked <code>arkenda-booklet</code> holds the order, the options and the cover. Edit the list or the block by
+hand only if you know the format: a line Arkenda cannot read is kept as it is and reported, never dropped.</p>
+<h2 id="limits-and-protection">Limits and protection</h2>
+<ul>
+<li>A booklet holds up to 500 entries. A change that would go over a limit is not saved, and you are told why.</li>
+<li>A booklet saved by a newer Arkenda is <strong>read-only</strong> here, with a notice, so nothing is lost. The same happens when
+the header of its block cannot be read, when the note is in the trash, and while the note is in a conflict: resolve
+the conflict in <strong>View as text</strong>.</li>
+</ul>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locales en Markdown simple. Gratis.</p></div>
+  <nav aria-label="Sitio" class="cols">
+    <div><h2>Producto</h2><ul>
+      <li><a href="../index.html#whats-new">Funciones</a></li>
+      <li><a href="../download.html">Descargar</a></li>
+      <li><a href="../../playground/">Pruébelo</a></li>
+      <li><a href="../changelog.html">Novedades</a></li>
+    </ul></div>
+    <div><h2>Desarrolladores</h2><ul>
+      <li><a href="../plugins/index.html">Guía de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Acerca de</h2><ul>
+      <li><a href="../privacy.html">Privacidad</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licencia</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Reportar un problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versiones en GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

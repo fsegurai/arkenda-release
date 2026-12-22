@@ -1,0 +1,1 @@
+import{t as Z}from"./chunk-CxkOGWqD.js";import"./main-M2HRFGWF.js";export{Z as markedExtendedTables};

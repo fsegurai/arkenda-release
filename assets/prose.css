@@ -1,0 +1,16 @@
+/* Markdown pages (docs, plugin guide, changelog, privacy) and the 404 page. */
+.doc{padding-top:32px;padding-bottom:64px;max-width:860px}
+.back{display:inline-block;margin-bottom:12px;font-size:.9rem}
+.notice{margin:0 0 20px;padding:10px 14px;border-radius:var(--r-lg);background:var(--accent-subtle);color:var(--text);font-size:.95rem}
+.prose{overflow-wrap:anywhere}
+.prose h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15;margin:0 0 16px}
+.prose h2{font-size:1.5rem;margin:40px 0 12px;line-height:1.25;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.prose h3{font-size:1.2rem;margin:28px 0 8px}.prose h4{font-size:1rem;margin:22px 0 6px}
+.prose code{font:.9em var(--mono);background:var(--bg-muted);padding:1px 5px;border-radius:var(--r-sm)}
+.prose pre{margin:16px 0;padding:14px;border-radius:var(--r-lg);background:var(--bg-muted);border:1px solid var(--border);font:.85rem/1.5 var(--mono);overflow-x:auto;max-width:100%}
+.prose pre code{background:none;padding:0;font-size:inherit}
+.prose blockquote{margin:16px 0;padding:4px 16px;border-left:3px solid var(--accent);color:var(--text-muted);background:var(--bg-subtle)}
+.prose table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:16px 0;font-size:.95rem}
+.prose th,.prose td{border:1px solid var(--border);padding:6px 10px;vertical-align:top;text-align:left}.prose th{background:var(--bg-subtle)}
+.prose hr{border:0;border-top:1px solid var(--border);margin:32px 0}.prose img{border-radius:var(--r-lg)}.prose li{margin:4px 0}
+.doc-list{padding-left:20px}.doc-list li{margin:8px 0;font-size:1.05rem}

@@ -1,0 +1,1 @@
+var r={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};function n(t){return t.replace(/[&<>"']/g,e=>r[e])}function c(t){return t.replace(/[&<>"']/g,e=>`&#${e.charCodeAt(0)};`)}export{n as a,c as b};

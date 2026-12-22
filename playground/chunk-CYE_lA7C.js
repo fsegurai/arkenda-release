@@ -1,0 +1,1 @@
+var o=`new-booklet`;export{o as t};

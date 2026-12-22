@@ -1,0 +1,1 @@
+var m=/* @__PURE__ */ new Map;function i(n,e){let r=`${n}|${JSON.stringify(e)}`,a=m.get(r);if(a)return a;let t;try{t=new Intl.DateTimeFormat(n,e)}catch{t=new Intl.DateTimeFormat(void 0,e)}return m.set(r,t),t}export{i as t};

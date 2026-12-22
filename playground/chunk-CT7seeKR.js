@@ -1,0 +1,1 @@
+import{t as K}from"./chunk-DWKK90X0.js";import{na as A}from"./main-M2HRFGWF.js";var t=new A(`ARKENDA_TRANSFER_QUEUE`,{providedIn:`root`,factory:()=>K()});export{t};

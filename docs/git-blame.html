@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Git blame in the editor · Arkenda</title>
+<meta name="description" content="Guides for using Arkenda.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prose.css">
+<link rel="alternate" hreflang="en" href="git-blame.html">
+<link rel="alternate" hreflang="es" href="../es/docs/git-blame.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/docs/git-blame.html">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Arkenda home"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html#whats-new">Features</a></li><li><a href="../index.html#platforms">Platforms</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Docs</a></li><li><a href="../download.html">Download</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Language: English"><span class="gl" aria-hidden="true"></span><span>EN</span></summary>
+  <ul>
+    <li><span class="lang" lang="en" aria-current="true">English</span></li>
+    <li><a class="lang" href="../es/docs/git-blame.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><a class="lang" href="../pt/docs/git-blame.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← All docs</a>
+  <article class="prose" lang="en">
+<h1 id="git-blame-in-the-editor">Git blame in the editor</h1>
+<p>On the desktop app, with the <strong>Git</strong> plugin on and a folder vault that is a git repository, Arkenda can show
+who last changed each line of the open note and how long ago, in a narrow column beside the line numbers.</p>
+<h2 id="turn-it-on">Turn it on</h2>
+<ol>
+<li>Turn on the <strong>Git</strong> plugin and open a folder vault that is a git repository.</li>
+<li>Go to Settings ▸ Plugins &amp; labs ▸ Git and turn on <strong>Show blame in the editor gutter</strong>. It is off by default and
+is kept with the vault&#39;s Git settings.</li>
+</ol>
+<p>If the vault is not a folder vault, git is not installed or the folder is not a repository, the Git settings
+page says why the column has nothing to show.</p>
+<h2 id="what-you-see">What you see</h2>
+<ul>
+<li>The first line of each run of lines that one commit last changed shows a short age: <code>5m</code>, <code>3h</code>, <code>3d</code>, <code>2w</code>,
+<code>2mo</code>, <code>1y</code>.</li>
+<li>Hover the age for the author, the commit message and when it was.</li>
+<li>Lines you changed since the last commit read <strong>now</strong>, in italics.</li>
+<li>When you edit, the labels hide, and they come back about two seconds after you stop typing, once the note
+is saved. Arkenda waits for the save, so the lines always match the file.</li>
+<li>A very long file is cut: a <strong>…</strong> closes the labels, and the lines after it have no blame.</li>
+<li>A note git does not track yet (new, or in an ignored folder) has no labels.</li>
+</ul>
+<h2 id="without-the-mouse-or-the-screen">Without the mouse or the screen</h2>
+<p>The column is decoration for the eyes. To hear who changed a line, put the cursor on it and run
+<strong>Git: who changed this line</strong> from the command palette: it reads out the author, the message and the age.
+The Details pane of the note also shows <strong>Last changed by</strong>, whether or not the column is on. High contrast
+and forced colours are followed.</p>
+<h2 id="what-it-reads">What it reads</h2>
+<p>It runs <code>git blame</code> on the open note&#39;s file, read only, one note at a time, on this device. Nothing leaves it.
+Author names are those of the commits (the <code>.mailmap</code> file is not applied).</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Local-first notes in plain Markdown. Free to use.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Product</h2><ul>
+      <li><a href="../index.html#whats-new">Features</a></li>
+      <li><a href="../download.html">Download</a></li>
+      <li><a href="../playground/">Playground</a></li>
+      <li><a href="../changelog.html">Changelog</a></li>
+    </ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../plugins/index.html">Plugin guide</a></li>
+      <li><a href="../plugins/api.html">Plugin API</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></li>
+    </ul></div>
+    <div><h2>About</h2><ul>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">License</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Releases on GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

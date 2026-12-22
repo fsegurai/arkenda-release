@@ -1,0 +1,1 @@
+import{na as A}from"./main-M2HRFGWF.js";var o=new A(`ARKENDA_TERMINAL_PORT`);export{o as t};

@@ -1,0 +1,1 @@
+import{st as Me}from"./chunk-BfD5Esla.js";import{Ya as No,et as s,ft as w}from"./main-M2HRFGWF.js";function f(p){let t={path:`/todos`,label:`views.todos`,icon:`todo`,command:`todos`};return No(p,()=>w({todo:Me})),s.update(o=>[...o.filter(e=>e.path!==t.path),t]),()=>s.update(o=>o.filter(e=>e!==t))}export{f as installTodos};

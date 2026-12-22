@@ -1,0 +1,1 @@
+import{zn as f}from"./main-M2HRFGWF.js";var t={key:`arkenda:note-strip-cursor`,version:0,defaults:!0,migrate:[],validate:f};export{t};

@@ -1,0 +1,1 @@
+import{ua as Bo}from"./main-M2HRFGWF.js";var t=Bo(!1);function n(){return t.set(!0),()=>t.set(!1)}export{t as n,n as t};

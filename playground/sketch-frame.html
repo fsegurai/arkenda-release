@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arkenda sketch frame</title>
+<!--
+  Runs one live sketch (a p5.js or three.js script written in a note). The app loads this page in
+  <iframe sandbox="allow-scripts"> (never allow-same-origin, forms, popups, modals or top-navigation), so it has an
+  opaque origin: no access to the app's DOM, cookies, localStorage or IndexedDB. The policy below allows exactly this
+  inline bootstrap (by hash) and the scripts it creates from blob: URLs made inside this frame (the libraries and the
+  sketch), so a sketch cannot load a script from anywhere else ('strict-dynamic' is left out on purpose: it would let
+  one; see rewrite() for how module code finds its library). Nothing can connect anywhere
+  (connect-src 'none'), nothing can load from the network (default-src 'none'; images only from data: and blob:), no
+  frames, workers or plugins. style-src 'unsafe-inline' is needed because p5 and three set inline styles on the canvas
+  and inject a stylesheet; with every network source closed a style can load nothing. The page only obeys messages from
+  window.parent. Known limit: a sandboxed frame can still navigate itself to an address the app's frame-src allows (the
+  parent CSP governs that), so a sketch must not be treated as unable to make any request. When the script changes, update its hash (scripts/sketch-frame.spec.ts checks it).
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8lvUHnEEcLPl4UhTiE4dIPzz6QMEmkw7dEyrfL8uT2A=' blob:; img-src data: blob:; style-src 'unsafe-inline'; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}canvas{display:block}</style>
+</head>
+<body>
+<script>
+'use strict';
+(function () {
+  var VERSION = 1;
+  var MAX_ERROR = 500;
+  var MAX_LIBRARIES = 8;
+  var MAX_NAME = 64;
+  var MAX_TEXT = 16 * 1024 * 1024;
+  var parentWindow = window.parent;
+  var nativeRequest = window.requestAnimationFrame.bind(window);
+  var nativeCancel = window.cancelAnimationFrame.bind(window);
+  var createUrl = URL.createObjectURL.bind(URL);
+  var revokeUrl = URL.revokeObjectURL.bind(URL);
+  var paused = false;
+  var started = false;
+  var stopped = false;
+  var reported = false;
+  var urls = [];
+  var waiting = new Map();
+  var nextHandle = 1;
+  var counted = 0;
+  var windowStart = -1;
+
+  /**
+   * Network doors `connect-src 'none'` does not close in every engine (WebRTC's ICE and STUN reach out on their own),
+   * and the ones it does (WebSocket, EventSource, sendBeacon) as a second lock: each is replaced by a value no sketch
+   * can set again, before any sketch code exists. The frame has no second realm to take them back from (frame-src 'none').
+   */
+  function lock(target, name) {
+    try { Object.defineProperty(target, name, { value: undefined, writable: false, configurable: false }); } catch (e) {}
+  }
+  ['RTCPeerConnection', 'webkitRTCPeerConnection', 'mozRTCPeerConnection', 'RTCDataChannel', 'RTCSessionDescription',
+    'webkitRTCSessionDescription', 'RTCIceCandidate', 'WebSocket', 'EventSource'].forEach(function (name) { lock(window, name); });
+  if (typeof Navigator === 'function') lock(Navigator.prototype, 'sendBeacon');
+
+  function post(message) {
+    message.v = VERSION;
+    try { parentWindow.postMessage(message, '*'); } catch (e) {}
+  }
+
+  /** The error's message only (no stack), with script URLs hidden, at most 500 characters. */
+  function fail(value) {
+    if (reported) return;
+    reported = true;
+    var text = value && value.message !== undefined ? value.message : value;
+    post({ type: 'error', message: String(text).replace(/blob:[^\s'"()]+/g, 'sketch').slice(0, MAX_ERROR) });
+  }
+
+  /** Frames per second, at most once a second, counted from the animation frames this page runs. */
+  function tick(time) {
+    if (windowStart < 0) { windowStart = time; counted = 0; return; }
+    counted++;
+    var elapsed = time - windowStart;
+    if (elapsed >= 1000) {
+      post({ type: 'frame', fps: Math.round((counted * 1000) / elapsed) });
+      windowStart = time;
+      counted = 0;
+    }
+  }
+
+  /** Animation frames wait while the sketch is paused: its loop stops without the sketch knowing. */
+  function schedule(handle) {
+    var entry = waiting.get(handle);
+    if (!entry || entry.native !== null) return;
+    entry.native = nativeRequest(function (time) {
+      var current = waiting.get(handle);
+      if (!current) return;
+      waiting.delete(handle);
+      tick(time);
+      current.callback(time);
+    });
+  }
+  window.requestAnimationFrame = function (callback) {
+    if (typeof callback !== 'function') throw new TypeError('requestAnimationFrame needs a function');
+    var handle = nextHandle++;
+    waiting.set(handle, { callback: callback, native: null });
+    if (!paused && !stopped) schedule(handle);
+    return handle;
+  };
+  window.cancelAnimationFrame = function (handle) {
+    var entry = waiting.get(handle);
+    if (!entry) return;
+    waiting.delete(handle);
+    if (entry.native !== null) nativeCancel(entry.native);
+  };
+
+  function pause() {
+    if (paused) return;
+    paused = true;
+    waiting.forEach(function (entry) {
+      if (entry.native === null) return;
+      nativeCancel(entry.native);
+      entry.native = null;
+    });
+  }
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    windowStart = -1;
+    waiting.forEach(function (entry, handle) { schedule(handle); });
+  }
+  function stop() {
+    stopped = true;
+    pause();
+    waiting.clear();
+    urls.forEach(revokeUrl);
+    urls = [];
+    document.body.textContent = '';
+  }
+
+  function isKind(value) { return value === 'classic' || value === 'module'; }
+  function isText(value) { return typeof value === 'string' && value.length <= MAX_TEXT; }
+  function isPlain(value) { return !!value && typeof value === 'object' && !Array.isArray(value); }
+
+  /** Checks a run message; the libraries by name, or null when it is not well formed. */
+  function read(message) {
+    var libraries = message.libraries;
+    var sketch = message.sketch;
+    if (!Array.isArray(libraries) || libraries.length > MAX_LIBRARIES) return null;
+    if (!isPlain(sketch) || !isKind(sketch.kind) || !isText(sketch.code)) return null;
+    var byName = Object.create(null);
+    for (var i = 0; i < libraries.length; i++) {
+      var library = libraries[i];
+      if (!isPlain(library) || typeof library.name !== 'string') return null;
+      if (library.name.length === 0 || library.name.length > MAX_NAME || byName[library.name]) return null;
+      if (!isKind(library.kind) || !isText(library.code)) return null;
+      byName[library.name] = library;
+    }
+    var map = message.importMap;
+    if (map !== undefined) {
+      if (!isPlain(map)) return null;
+      var specifiers = Object.keys(map);
+      if (specifiers.length > MAX_LIBRARIES) return null;
+      for (var j = 0; j < specifiers.length; j++) {
+        var target = byName[map[specifiers[j]]];
+        if (specifiers[j].length === 0 || specifiers[j].length > MAX_NAME || !target || target.kind !== 'module') return null;
+      }
+    }
+    return byName;
+  }
+
+  function blobUrl(code) {
+    var url = createUrl(new Blob([code], { type: 'text/javascript' }));
+    urls.push(url);
+    return url;
+  }
+
+  /** Adds a script from a blob URL made in this frame; calls back when it has run (or failed to load). */
+  function addScript(kind, url, done) {
+    var script = document.createElement('script');
+    if (kind === 'module') script.type = 'module';
+    script.onload = function () { done(true); };
+    script.onerror = function () { fail('A script could not be loaded'); done(false); };
+    script.src = url;
+    document.head.appendChild(script);
+  }
+
+  /**
+   * Module code names a library by a bare specifier ('three'). An import map would do that, but an inline import map
+   * is a script the policy cannot hash (its blob URLs change on every run) and 'strict-dynamic', which would allow
+   * it, would also let a sketch load a script from the network. So the specifiers the run message maps are replaced,
+   * in module code, by the blob URL of the library they name: `from 'x'`, `import 'x'` and `import('x')`.
+   */
+  function rewrite(code, specifiers) {
+    return code.replace(/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)(["'])([^"'\\\n]*)\2/g, function (whole, lead, quote, name) {
+      return Object.prototype.hasOwnProperty.call(specifiers, name) ? lead + quote + specifiers[name] + quote : whole;
+    });
+  }
+
+  function start(message) {
+    if (started || stopped) return;
+    started = true;
+    var byName = read(message);
+    if (!byName) { fail('The sketch could not be started'); return; }
+    var map = message.importMap || {};
+    var specifiers = Object.create(null);
+    var queue = [];
+    // A module library is a blob URL only an import reaches; it may import the mapped libraries listed before it.
+    message.libraries.forEach(function (library) {
+      if (library.kind === 'classic') { queue.push(library); return; }
+      var url = blobUrl(rewrite(library.code, specifiers));
+      Object.keys(map).forEach(function (specifier) { if (map[specifier] === library.name) specifiers[specifier] = url; });
+    });
+    var sketch = message.sketch;
+    queue.push({ kind: sketch.kind, code: sketch.kind === 'module' ? rewrite(sketch.code, specifiers) : sketch.code });
+    (function next() {
+      var item = queue.shift();
+      if (!item) { if (!reported) post({ type: 'running' }); return; }
+      addScript(item.kind, blobUrl(item.code), function (ok) { if (ok) next(); });
+    })();
+  }
+
+  window.addEventListener('error', function (event) { fail(event.error || event.message); });
+  window.addEventListener('unhandledrejection', function (event) { fail(event.reason); });
+  window.addEventListener('message', function (event) {
+    var message = event.data;
+    if (event.source !== parentWindow || !isPlain(message) || message.v !== VERSION) return;
+    if (message.type === 'run') start(message);
+    else if (message.type === 'pause') pause();
+    else if (message.type === 'resume') resume();
+    else if (message.type === 'stop') stop();
+  });
+  post({ type: 'ready' });
+  // A heartbeat once a second: the app shows "Not responding" when a visible sketch stops sending it (a busy loop).
+  setInterval(function () { if (!stopped) post({ type: 'beat' }); }, 1000);
+})();
+</script>
+</body>
+</html>

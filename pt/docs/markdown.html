@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Markdown reference · Arkenda</title>
+<meta name="description" content="Guias para usar o Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/markdown.html">
+<link rel="alternate" hreflang="es" href="../../es/docs/markdown.html">
+<link rel="alternate" hreflang="pt-BR" href="markdown.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Início do Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Recursos</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guias</a></li><li><a href="../download.html">Baixar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Português (Brasil)"><span class="gl" aria-hidden="true"></span><span>PT</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/markdown.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><a class="lang" href="../../es/docs/markdown.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><span class="lang" lang="pt-BR" aria-current="true">Português (Brasil)</span></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todos os guias</a><p class="notice" lang="pt-BR">Esta página está disponível apenas em inglês.</p>
+  <article class="prose" lang="en">
+<h1 id="markdown-reference">Markdown reference</h1>
+<p>A note is a Markdown text, optionally starting with a block of frontmatter. This page lists every syntax Arkenda
+shows in the preview, with the source you type and what it renders as. A note never changes because of how it is
+shown: the file is always the Markdown you wrote, so a syntax your device does not render shows as the text you typed.</p>
+<p>Three kinds of syntax are covered:</p>
+<ul>
+<li><strong>Built in:</strong> CommonMark and GitHub Flavored Markdown (GFM), plus the links, callouts, tasks, footnotes and other
+syntax below that are always on.</li>
+<li><strong>Extensions:</strong> optional syntax you can turn on or off in <strong>Settings ▸ Editor ▸ Markdown extensions</strong>. They are
+<a href="#the-extensions-at-a-glance">listed in one table</a>, with the default of each.</li>
+<li><strong>Plugins:</strong> math, diagrams and emoji, added by built-in plugins (<strong>Settings ▸ Plugins</strong>).</li>
+</ul>
+<h2 id="commonmark-and-gfm">CommonMark and GFM</h2>
+<p>The usual Markdown works as everywhere else:</p>
+<pre><code class="language-markdown"># Heading 1
+###### Heading 6
+
+**bold**, *italic*, ~~strikethrough~~ and `inline code`
+
+&gt; A quote.
+
+- A bullet
+  - A nested bullet
+
+1. A numbered item
+2. Another
+
+[A link](https://example.com) and ![alt text](https://example.com/picture.png)
+
+---
+
+| Left | Right |
+| :--- | ----: |
+| a    |     1 |
+</code></pre>
+<p>It renders as headings, styled text, a block quote, bullet and numbered lists, a link, an image, a horizontal rule
+and a table. Fenced blocks (<code>```</code> and <code>~~~</code>) and inline code are literal: nothing inside them is read as a link,
+tag or task. <code>==highlighted==</code> text is shown with a marker; a line that is only <code>[toc]</code> becomes the note&#39;s table of
+contents, linked to its headings (<code>[toc:2]</code> lists the first two levels).</p>
+<h2 id="frontmatter-and-properties">Frontmatter and properties</h2>
+<p>A note may start with one YAML block between two <code>---</code> lines. Write only the keys that are set:</p>
+<pre><code class="language-markdown">---
+tags: [project, ideas]
+status: in-progress
+pinned: true
+due: 2026-11-01
+---
+The body starts here.
+</code></pre>
+<p>Its keys are the note&#39;s properties. Arkenda reads <code>tags</code>, <code>pinned</code>, <code>status</code>,
+<code>type</code>, <code>start</code>, <code>end</code>, <code>due</code>, <code>allDay</code>, <code>created</code> and <code>id</code> (the note&#39;s id, written by the app: never change it). Any
+other key with a text, number, checkbox or list-of-text value is kept and shown as a custom property. Editing a note&#39;s
+properties changes only those lines of the block; keys the app does not know stay untouched.</p>
+<h2 id="wikilinks-and-embeds">Wikilinks and embeds</h2>
+<pre><code class="language-markdown">See [[Meeting notes]], [[Meeting notes|the meeting]], [[Meeting notes#Decisions]]
+or one line: [[Meeting notes#^budget]].
+
+![[Meeting notes]]
+![[diagram.png]]
+</code></pre>
+<ul>
+<li><code>[[Note]]</code> links to the note with that title; <code>[[Note|alias]]</code> shows the alias; <code>[[Note#Heading]]</code> links to a heading.</li>
+<li><code>[[Note#^id]]</code> links to the line of that note that ends with <code> ^id</code> (letters, digits and dashes).</li>
+<li><code>![[Note]]</code> shows another note, or an attachment such as an image, in place.</li>
+<li>A <code>#tag</code> in the text (letters, digits, <code>_</code>, <code>-</code> and <code>/</code> for nesting, as in <code>#project/alpha</code>) is a tag when it follows
+a space, a <code>(</code> or the start of a line. The <code>tags</code> key of the frontmatter holds the same kind of value.</li>
+</ul>
+<h3 id="renaming-a-note">Renaming a note</h3>
+<p>Links name a note by its title, so renaming a note would leave the links to its old title unresolved. When you rename
+a note that other notes link to, Arkenda counts those links first and, after the rename, offers <strong>Update links</strong>:
+&quot;Renamed. 5 links in 3 notes still use the old title.&quot; Nothing is written until you choose it; let the message go to
+keep the links as they are.</p>
+<ul>
+<li><strong>What changes:</strong> only the target of each link and embed that named the old title, in any case: <code>[[Old]]</code>,
+<code>[[Old|alias]]</code>, <code>[[Old#Heading]]</code>, <code>[[Old#^id]]</code> and <code>![[Old]]</code> become <code>[[New title]]</code>, <code>[[New title|alias]]</code> and
+so on. The alias, the heading, the block id and the <code>!</code> stay, and so does everything else in the note. Links inside
+code are not links and are left alone. The new title is written as you typed it.</li>
+<li><strong>Who owns the old title:</strong> when two notes share a title, the most recently updated one is the one the links reach.
+Renaming the other one offers nothing, and nothing is offered when the old title only changed in case.</li>
+<li><strong>One batch, with Undo:</strong> the update is one batch. Each note&#39;s earlier text is first kept as a version (shown in the History panel),
+the note is written only after that, and a note edited while the update ran is read again,
+never overwritten. A note whose version cannot be kept is left as it is and reported. A message then says
+&quot;Updated 5 links in 3 notes&quot; with <strong>Undo</strong>, which puts every note of the batch back to its text before the update;
+a note you edited since is restored too, and its current text stays in its history.</li>
+<li><strong>Where it applies:</strong> renaming from the note header, a tab, the title bar or the phone&#39;s note band, in the browser
+vault and in a folder vault alike. Links inside whiteboard cards are not rewritten. Renames made by an AI assistant
+through the local MCP server are silent: they offer nothing.</li>
+</ul>
+<h2 id="callouts-alerts">Callouts (alerts)</h2>
+<pre><code class="language-markdown">&gt; [!TIP]
+&gt; Save often.
+</code></pre>
+<p>It renders as a coloured box with a title in the app&#39;s language. The types are <code>note</code>, <code>tip</code>,
+<code>important</code>, <code>warning</code>, <code>caution</code>, <code>success</code>, <code>info</code>, <code>question</code>, <code>danger</code>, <code>example</code> and <code>quote</code>. The editor&#39;s <code>[!</code>
+completion and insert menu write them for you.</p>
+<h2 id="tasks">Tasks</h2>
+<pre><code class="language-markdown">- [ ] Open task
+- [x] Done task 📅 2026-11-01 ✅ 2026-10-30
+</code></pre>
+<p>A list item with a checkbox is a task, shown as a box you can tick in the preview. Tasks in code blocks are not tasks.
+<code>📅 YYYY-MM-DD</code> (also <code>📆</code>, <code>🗓</code>) is the due date, <code>⏳ YYYY-MM-DD</code> (also <code>⌛</code>) the scheduled date and
+<code>✅ YYYY-MM-DD</code> the done date.</p>
+<h2 id="footnotes">Footnotes</h2>
+<pre><code class="language-markdown">This needs a source[^1].
+
+[^1]: The footnote text.
+</code></pre>
+<p>The reference becomes a numbered link to the footnote text. A footnote reference is never read as a superscript.</p>
+<h2 id="math-diagrams-and-emoji-plugins">Math, diagrams and emoji (plugins)</h2>
+<p>These are added by built-in plugins, so they follow the plugin&#39;s switch in <strong>Settings ▸ Plugins</strong>.</p>
+<!-- generated:markdown-plugins -->
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Syntax</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Math</td>
+<td><code>$formula$</code></td>
+<td>Inline math in LaTeX syntax, drawn with KaTeX. The dollar signs touch the formula.</td>
+<td><code>The area is $\pi r^2$.</code></td>
+</tr>
+<tr>
+<td>Math</td>
+<td><code>$$ ⏎ formula ⏎ $$</code></td>
+<td>A block of math on its own lines, centred.</td>
+<td><code>$$ ⏎ \int_0^1 x^2\,dx = \tfrac{1}{3} ⏎ $$</code></td>
+</tr>
+<tr>
+<td>Diagrams</td>
+<td><code>```mermaid</code></td>
+<td>A Mermaid diagram (flowchart, sequence, Gantt and the other Mermaid types) drawn in the preview.</td>
+<td><code>```mermaid ⏎ flowchart LR ⏎   A --&gt; B ⏎ ```</code></td>
+</tr>
+<tr>
+<td>Emoji</td>
+<td><code>:shortcode:</code></td>
+<td>A shortcode between colons is shown as the emoji it names.</td>
+<td><code>Shipped :rocket:</code></td>
+</tr>
+</tbody></table>
+<!-- /generated:markdown-plugins --><ul>
+<li><strong>Math</strong> is drawn with KaTeX: inline between single dollar signs touching the formula, or in a centred block on
+its own lines.</li>
+<li><strong>Diagrams</strong> are <a href="https://mermaid.js.org">Mermaid</a> diagrams (flowchart, sequence, Gantt and the other Mermaid
+types) drawn in the preview. Settings ▸ Editor ▸ Markdown extensions ▸ <strong>Save diagrams</strong> adds SVG and PNG buttons
+to each drawn diagram.</li>
+<li><strong>Emoji</strong> shows a <code>:shortcode:</code> between colons as the emoji it names.</li>
+</ul>
+<h2 id="the-extensions-at-a-glance">The extensions at a glance</h2>
+<p>Every extension below can be turned on or off in <strong>Settings ▸ Editor ▸ Markdown extensions</strong> (the page also lists
+a sample of each, an insert-menu entry for the blocks that have one, and a switch for keeping a choice on this device
+only). Each one loads only while it is on. With one off, or on a device or app that does not know it, the syntax
+shows as plain Markdown. The table is generated from Arkenda&#39;s own list of extensions, so it matches the app.</p>
+<!-- generated:markdown-extensions -->
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Group</th>
+<th>Default</th>
+<th>What it adds</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Spoilers</td>
+<td>Blocks</td>
+<td>On</td>
+<td>A block whose body is hidden until the reader reveals it; <code>title:</code> names the hidden part.</td>
+<td><code>```spoiler ⏎ title: Ending ⏎ --- ⏎ The butler did it. ⏎ ```</code></td>
+</tr>
+<tr>
+<td>Tabs</td>
+<td>Blocks</td>
+<td>On</td>
+<td>Tabbed content: each tab starts with a <code>label:</code> line and tabs are separated by <code>---</code>.</td>
+<td><code>```tabs ⏎ label: One ⏎  ⏎ First tab ⏎ --- ⏎ label: Two ⏎  ⏎ Second tab ⏎ ```</code></td>
+</tr>
+<tr>
+<td>Accordions</td>
+<td>Blocks</td>
+<td>On</td>
+<td>A collapsible section with a <code>title:</code>, closed until the reader opens it.</td>
+<td><code>```accordion ⏎ title: Details ⏎ --- ⏎ Opens and closes. ⏎ ```</code></td>
+</tr>
+<tr>
+<td>Kanban blocks</td>
+<td>Blocks</td>
+<td>On</td>
+<td>A board of columns (<code>## Column</code>) holding cards (<code>- Card</code>), with <code>@person</code> and <code>!priority</code> marks.</td>
+<td><code>```kanban ⏎ ## To do ⏎ - Draft @ana !high ⏎  ⏎ ## Done ⏎ - Outline ⏎ ```</code></td>
+</tr>
+<tr>
+<td>Slides</td>
+<td>Blocks</td>
+<td>On</td>
+<td>A presentation: slides separated by <code>---</code> after a <code>title:</code> header, shown by the slide player.</td>
+<td><code>```presentation ⏎ title: Review ⏎ --- ⏎ # First slide ⏎ --- ⏎ ## Second slide ⏎ ```</code></td>
+</tr>
+<tr>
+<td>Code block titles and marked lines</td>
+<td>Blocks</td>
+<td>On</td>
+<td>Code blocks with a <code>title=&quot;...&quot;</code>, highlighted lines (<code>{2}</code> or <code>{1,3-4}</code>) and <code>showLineNumbers</code> after the language.</td>
+<td><code>```ts title=&quot;app.ts&quot; {2} showLineNumbers ⏎ const a = 1; ⏎ const b = 2; ⏎ ```</code></td>
+</tr>
+<tr>
+<td>Lettered and Roman lists</td>
+<td>Blocks</td>
+<td>On</td>
+<td>Lettered (<code>a.</code>) and Roman (<code>i.</code>) ordered lists besides the numbered ones.</td>
+<td><code>a. First ⏎ b. Second ⏎  ⏎ i. One ⏎ ii. Two</code></td>
+</tr>
+<tr>
+<td>YouTube and X cards</td>
+<td>Blocks</td>
+<td>Off</td>
+<td>A video or post URL alone on a line becomes an embedded card (YouTube, X).</td>
+<td><code>https://www.youtube.com/watch?v=…</code></td>
+</tr>
+<tr>
+<td>Smart typography</td>
+<td>Inline text</td>
+<td>On</td>
+<td>Straight quotes, <code>--</code>, <code>---</code> and <code>...</code> become curly quotes, dashes and an ellipsis when shown.</td>
+<td><code>&quot;Quotes&quot; -- dashes --- and...</code></td>
+</tr>
+<tr>
+<td>Inserted, superscript and subscript text</td>
+<td>Inline text</td>
+<td>On</td>
+<td>Inserted text (<code>++text++</code>), superscript (<code>x^2^</code>) and subscript (<code>H~2~O</code>).</td>
+<td><code>++inserted++ x^2^ H~2~O</code></td>
+</tr>
+<tr>
+<td>Merged table cells</td>
+<td>Tables</td>
+<td>On</td>
+<td>Tables with a <code>[Caption]</code> line before them and merged cells (<code>||</code> joins a cell with the next one).</td>
+<td><code>[Sales] ⏎ | Region || Total | ⏎ | ------ | --- | ----- | ⏎ | North  | Q1  | 10    |</code></td>
+</tr>
+<tr>
+<td>Timelines</td>
+<td>Diagrams and maps</td>
+<td>On</td>
+<td>A vertical timeline: events separated by <code>---</code>, each with a <code>date:</code> and a <code>##</code> title.</td>
+<td><code>```timeline ⏎ --- ⏎ date: &quot;2026-01-01&quot; ⏎  ⏎ ## Launch ⏎ ```</code></td>
+</tr>
+<tr>
+<td>Maps</td>
+<td>Diagrams and maps</td>
+<td>On</td>
+<td>A map block placed by <code>lat:</code> and <code>lon:</code> (and <code>zoom:</code>); it loads when the reader asks, by default.</td>
+<td><code>```map ⏎ lat: 9.9281 ⏎ lon: -84.0907 ⏎ zoom: 12 ⏎ ```</code></td>
+</tr>
+<tr>
+<td>Save diagrams</td>
+<td>Diagrams and maps</td>
+<td>On</td>
+<td>A <code>mermaid</code> fenced block becomes a diagram in exported pages.</td>
+<td><code>```mermaid ⏎ graph LR ⏎   A --&gt; B ⏎ ```</code></td>
+</tr>
+</tbody></table>
+<!-- /generated:markdown-extensions --><h2 id="blocks">Blocks</h2>
+<h3 id="spoilers">Spoilers</h3>
+<pre><code class="language-markdown">```spoiler
+title: Ending
+---
+The butler did it.
+```
+</code></pre>
+<p>A block whose text stays hidden until you click it or activate it with the keyboard. <code>title:</code> names the hidden part.</p>
+<h3 id="tabs">Tabs</h3>
+<pre><code class="language-markdown">```tabs
+label: One
+
+First tab
+---
+label: Two
+
+Second tab
+```
+</code></pre>
+<p>Sections shown as tabs, one at a time; each section starts with a <code>label:</code> line and sections are separated by <code>---</code>.
+The selected tab is not saved.</p>
+<h3 id="accordions">Accordions</h3>
+<pre><code class="language-markdown">```accordion
+title: Details
+---
+Opens and closes.
+```
+</code></pre>
+<p>A titled block that opens and closes. Besides <code>title:</code>, a block can name <code>expanded:</code> (open at first), <code>group:</code> (opening
+one closes the others of the group) and <code>variant:</code>.</p>
+<h3 id="kanban-blocks">Kanban blocks</h3>
+<pre><code class="language-markdown">```kanban
+## To do
+- Draft @ana !high
+
+## Done
+- Outline
+```
+</code></pre>
+<p>A board inside a note: one column per <code>##</code> heading, one card per list item. A card can carry <code>@person</code>, a priority
+such as <code>!high</code>, <code>due:</code> and <code>#tag</code>; a column heading can carry <code>{color: …, wip: 3, collapsed}</code>. The block shows as a
+board, a table or a list. Cards cannot be moved in the preview, so the board never shows what the note does not say.
+(The <a href="kanban-board.html">Kanban board</a> view of your notes by status is a different feature.)</p>
+<h3 id="slides">Slides</h3>
+<pre><code class="language-markdown">```presentation
+title: Review
+---
+# First slide
+---
+## Second slide
+```
+</code></pre>
+<p>A presentation: the first section holds the deck&#39;s <code>title:</code>, then slides separated by <code>---</code>, shown one at a time with
+previous and next, an overview and full screen. It never plays by itself.</p>
+<h3 id="code-block-titles-and-marked-lines">Code block titles and marked lines</h3>
+<pre><code class="language-markdown">```ts title=&quot;app.ts&quot; {2} showLineNumbers
+const a = 1;
+const b = 2;
+```
+</code></pre>
+<p>A code block with a title (<code>title=&quot;app.ts&quot;</code> or <code>[app.ts]</code>), highlighted lines (<code>{1,4-6}</code>, also <code>mark=</code>, <code>ins=</code>,
+<code>del=</code> and <code>focus=</code>), line numbers (<code>showLineNumbers</code>), <code>[!code …]</code> line comments and <code>::: code-group</code> tabs. Every
+block gets a header row with its title (or the language&#39;s name). With the extension off, the extra words are ignored
+and the block is plain code.</p>
+<h3 id="lettered-and-roman-lists">Lettered and Roman lists</h3>
+<pre><code class="language-markdown">a. First
+b. Second
+
+i. One
+ii. Two
+</code></pre>
+<p>Ordered lists numbered with letters (<code>a.</code>, <code>A)</code>) or Roman numerals (<code>i.</code>, <code>IV.</code>); numbers that skip are kept as
+written. With the extension off, such a list is a paragraph.</p>
+<h3 id="youtube-and-x-cards-embeds">YouTube and X cards (Embeds)</h3>
+<pre><code class="language-markdown">https://www.youtube.com/watch?v=…
+</code></pre>
+<p>A YouTube video or a post on X linked alone on its paragraph or list item (a bare link, or <code>[text](url)</code> alone on its
+line) shows as a card; a click plays the video or shows the post in a sandboxed frame. The note keeps the plain link.
+This extension (listed as <strong>YouTube and X cards</strong>) is <strong>off by default</strong>, because it contacts video sites. A link inside a sentence or a table cell stays a link.</p>
+<h2 id="inline-text">Inline text</h2>
+<h3 id="smart-typography">Smart typography</h3>
+<pre><code class="language-markdown">&quot;Quotes&quot; -- dashes --- and...
+</code></pre>
+<p>Curly quotes, en and em dashes (<code>--</code>, <code>---</code>) and an ellipsis (<code>...</code>) in the rendered note; the file keeps what you
+typed. Code, math and diagrams are left alone. <code>(:name:)</code> symbol shortcodes such as <code>(:check:)</code> come with it.</p>
+<h3 id="inserted-superscript-and-subscript">Inserted, superscript and subscript</h3>
+<pre><code class="language-markdown">++inserted++ x^2^ H~2~O
+</code></pre>
+<p>Inserted text, superscript and subscript, with no spaces inside. <code>~~strike~~</code> stays strikethrough.</p>
+<h2 id="tables-merged-cells-and-captions">Tables: merged cells and captions</h2>
+<pre><code class="language-markdown">[Sales]
+| Region || Total |
+| ------ | --- | ----- |
+| North  | Q1  | 10    |
+</code></pre>
+<p>A <code>[Caption]</code> line right above a table gives it a caption; <code>||</code> joins a cell with the next one (it spans two columns)
+and a cell ending in <code>^^</code> merges into the cell above. Plain tables keep working. With the extension off, a merged
+cell shows as an empty cell or <code>^^</code>.</p>
+<h2 id="diagrams-and-maps">Diagrams and maps</h2>
+<h3 id="timelines">Timelines</h3>
+<pre><code class="language-markdown">```timeline
+---
+date: &quot;2026-01-01&quot;
+
+## Launch
+```
+</code></pre>
+<p>Dated events along a line: events are separated by <code>---</code>, each with a <code>date:</code> and a <code>##</code> title. Dates and controls
+follow the app&#39;s language.</p>
+<h3 id="maps">Maps</h3>
+<pre><code class="language-markdown">```map
+lat: 9.9281
+lon: -84.0907
+zoom: 12
+```
+</code></pre>
+<p>A map of the place from OpenStreetMap. By default a map waits for a click (<strong>Load map</strong>) before it fetches any tile.
+The <a href="maps.html">Maps guide</a> covers several places, routes, areas, the picker and what a map sends.</p>
+<h2 id="comments">Comments</h2>
+<p>Comments sit beside a note, never inside its text: select text, a section or the whole note and write in the Comments
+panel. There is no comment syntax to type, and a note&#39;s Markdown never contains its comments. The older typed comment
+syntax (a <code>comments</code> fence and <code>:::comment</code>) is retired and shows as plain text. See <a href="comments.html">Comments</a>.</p>
+<h2 id="what-the-exports-do-with-each-syntax">What the exports do with each syntax</h2>
+<p>A note exports as a web page (HTML), as a PDF (printed from that page), as plain text, and a zip can carry the
+note&#39;s own Markdown file, the files it links to and the notes it links to. The Markdown file is your note unchanged,
+so every syntax is kept exactly as typed.</p>
+<p>The HTML page is made by the same renderer as the preview, then made static: nothing active or remote stays in it.
+The PDF is that page printed, and the plain-text export is that page without its markup (math as its source, a diagram
+as a <code>[diagram]</code> placeholder). What the page shows for each syntax:</p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>In the exported page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CommonMark and GFM, tables, code</td>
+<td>Rendered, with code highlighted.</td>
+</tr>
+<tr>
+<td>Wikilinks</td>
+<td>A link to the exported page of the note, when that note is exported; otherwise text.</td>
+</tr>
+<tr>
+<td>Callouts, tasks, footnotes, <code>==highlight==</code>, <code>[toc]</code></td>
+<td>Rendered; the table of contents links to the page&#39;s headings.</td>
+</tr>
+<tr>
+<td>Frontmatter</td>
+<td>Not shown in the body; the tags of the note appear in the page header.</td>
+</tr>
+<tr>
+<td>Math</td>
+<td>Rendered as MathML, which the browser draws without extra fonts.</td>
+</tr>
+<tr>
+<td>Diagrams (Mermaid)</td>
+<td>Drawn as inline SVG. The SVG and PNG buttons of <strong>Save diagrams</strong> are not in the page.</td>
+</tr>
+<tr>
+<td>Emoji shortcodes</td>
+<td>The emoji.</td>
+</tr>
+<tr>
+<td>Maps</td>
+<td>Not drawn (an export contacts no tile server): a map block&#39;s places are written as text, a heading and a list; a block that does not parse stays code.</td>
+</tr>
+<tr>
+<td>Spoilers, tabs, accordions, kanban blocks, slides, timelines</td>
+<td>Not rendered: the block stays a code block with its source.</td>
+</tr>
+<tr>
+<td>Code block titles and marked lines</td>
+<td>The block is plain code; the extra words are ignored.</td>
+</tr>
+<tr>
+<td>Lettered and Roman lists, merged cells, inserted, superscript and subscript text, smart typography</td>
+<td>Not applied: the characters show as typed (a lettered list is a paragraph).</td>
+</tr>
+<tr>
+<td>Embeds (YouTube and X)</td>
+<td>The link stays a plain link: exports, print and the editor are unchanged.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Not part of the note&#39;s Markdown; the page has a Comments section only when you choose to include comments.</td>
+</tr>
+</tbody></table>
+<h2 id="for-ai-assistants">For AI assistants</h2>
+<p>The MCP server&#39;s <code>markdown_guide</code> tool gives an assistant the same reference as data: the basics, every extension
+with its purpose, its syntax and whether it is on in the open vault, and the syntax of the plugins you chose to share.
+See <a href="mcp.html">MCP server</a>.</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locais em Markdown simples. Grátis.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Produto</h2><ul>
+      <li><a href="../index.html#whats-new">Recursos</a></li>
+      <li><a href="../download.html">Baixar</a></li>
+      <li><a href="../../playground/">Experimente</a></li>
+      <li><a href="../changelog.html">Novidades</a></li>
+    </ul></div>
+    <div><h2>Desenvolvedores</h2><ul>
+      <li><a href="../plugins/index.html">Guia de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Sobre</h2><ul>
+      <li><a href="../privacy.html">Privacidade</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licença</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Relatar um problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versões no GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

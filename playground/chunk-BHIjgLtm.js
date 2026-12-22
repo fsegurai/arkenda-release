@@ -1,0 +1,1 @@
+import{t as m}from"./chunk-CTio8ZEj.js";import"./main-M2HRFGWF.js";export{m as sanitizeSvg};

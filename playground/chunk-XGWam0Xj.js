@@ -1,0 +1,1 @@
+import{Ar as n,Fr as o,Z as K,an as Xe,fn as Z,jn as ce,xr as le}from"./chunk-BfD5Esla.js";var i={booklet:n,"booklet-grip":ce,"booklet-up":Z,"booklet-down":K,"booklet-remove":Xe,"booklet-close":Xe,"booklet-expand":le,"booklet-warning":o};export{i as t};

@@ -1,0 +1,3 @@
+import{t as P}from"./chunk-COSisLmk.js";import{u as x}from"./chunk-qivGxrH4.js";import"./chunk-U7jriOQT.js";import{Pi as Oe,pr as x$1}from"./main-M2HRFGWF.js";async function u(o,{editor:e,note:t}){if(e){let{state:i}=e,a=i.selection.ranges.filter(r=>!r.empty).map(r=>i.sliceDoc(r.from,r.to)).join(`
+
+`);return a.trim()?P(a,{frontmatter:!1}):P(i.doc.toString())}if(!t)return``;let l=(await o.get(x$1).get(t))?.body??``;return P(l)}async function g(o,e){let t=await u(o,e);return o.get(x).start(t,o.get(Oe).getActiveLang())}export{g as readAloudFrom,u as readAloudText};

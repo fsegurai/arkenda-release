@@ -1,0 +1,1 @@
+import{Wt as U}from"./chunk-BfD5Esla.js";var t={"panel-history":U};export{t};

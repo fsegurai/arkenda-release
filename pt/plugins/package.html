@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>The package and release · Arkenda</title>
+<meta name="description" content="Como criar um plugin para o Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../plugins/package.html">
+<link rel="alternate" hreflang="es" href="../../es/plugins/package.html">
+<link rel="alternate" hreflang="pt-BR" href="package.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Início do Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Recursos</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins" aria-current="page">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace</a></li><li><a href="../index.html#docs">Guias</a></li><li><a href="../download.html">Baixar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Português (Brasil)"><span class="gl" aria-hidden="true"></span><span>PT</span></summary>
+  <ul>
+    <li><a class="lang" href="../../plugins/package.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><a class="lang" href="../../es/plugins/package.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><span class="lang" lang="pt-BR" aria-current="true">Português (Brasil)</span></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Guia de plugins</a><p class="notice" lang="pt-BR">Esta página está disponível apenas em inglês.</p>
+  <article class="prose" lang="en">
+<h1 id="the-package-and-release">The package and release</h1>
+<p>A package is a <code>.zip</code> (or, in developer mode, a folder) holding the manifest, one bundle and a few
+assets. Arkenda reads it without running it, checks every file, and installs it only when it passes.</p>
+<h2 id="layout">Layout</h2>
+<pre><code class="language-text">reading-time/
+  arkenda-plugin.json   ← the manifest, at the root or inside one top folder
+  dist/main.js          ← the manifest&#39;s `entry`, the only code allowed
+  release.json          ← signed packages only
+  README.md, styles.css, icon.png …   ← optional assets
+</code></pre>
+<ul>
+<li>A package whose files all sit in one top folder is read from inside that folder.</li>
+<li><code>arkenda-plugin.json</code> must be there and be JSON (<code>missing-manifest</code>, <code>manifest-not-json</code>).</li>
+<li>The file named by <code>entry</code> must be there (<code>missing-entry</code>).</li>
+<li><code>release.json</code>, when present, must be JSON and exactly <code>{ &quot;catalog&quot;: …, &quot;revocations&quot;?: … }</code>
+(<code>release-not-json</code>, <code>release-file-invalid</code>).</li>
+<li>A manifest of kind <code>snippet-pack</code> is a <a href="#snippet-packs">snippet pack</a>: it needs a <code>snippets.json</code>
+(<code>missing-data</code>), and has no <code>entry</code>. A manifest of kind <code>theme</code> is a <a href="#theme-packages">theme package</a>: it needs a
+<code>theme.json</code> (<code>missing-data</code>), and has no <code>entry</code> either.</li>
+<li>A manifest of another kind than <code>plugin</code>, <code>snippet-pack</code> or <code>theme</code> (a font…) is refused with <code>not-a-plugin</code>:
+only plugins, snippet packs and theme packages can be installed in this version.</li>
+</ul>
+<h2 id="files">Files</h2>
+<p>Allowed: the manifest, <code>release.json</code>, the entry and assets with one of these extensions:
+<code>.css</code>, <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.webp</code>, <code>.gif</code>, <code>.woff2</code>, <code>.md</code>, <code>.txt</code> (<code>PLUGIN_ASSET_EXTENSIONS</code>).
+Anything else is refused (<code>file-not-allowed</code>), including any other <code>.js</code>, <code>.mjs</code> or <code>.json</code> file.</p>
+<p>Also refused:</p>
+<ul>
+<li>paths that are absolute or contain <code>..</code>, <code>\</code>, a drive letter or a control character (<code>unsafe-path</code>);</li>
+<li>symbolic links (<code>symlink</code>);</li>
+<li>two names that differ only by case (<code>duplicate</code>).</li>
+</ul>
+<p><code>__MACOSX/</code> and <code>.DS_Store</code> are skipped.</p>
+<h2 id="zip">Zip</h2>
+<p>Plain zip with deflate (or stored) files. Refused: no zip directory (<code>not-a-zip</code>); zip64, split or
+encrypted archives, or another compression method (<code>unsupported-zip</code>); a file whose bytes do not
+match its size or checksum (<code>corrupt</code>).</p>
+<h2 id="limits">Limits</h2>
+<!-- generated:package-limits --><p><code>PLUGIN_PACKAGE_LIMITS</code>: Size limits of a plugin package, checked before and while it is unpacked.</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>maxPackageBytes</code></td>
+<td>5 MB</td>
+<td>The <code>.zip</code> file, or the sum of the files of a folder.</td>
+</tr>
+<tr>
+<td><code>maxUnpackedBytes</code></td>
+<td>5 MB</td>
+<td>Every file once unpacked; a zip declaring more is refused before anything is inflated.</td>
+</tr>
+<tr>
+<td><code>maxFiles</code></td>
+<td>64</td>
+<td>Files in the package, folders not counted.</td>
+</tr>
+<tr>
+<td><code>maxAssetBytes</code></td>
+<td>1 MB</td>
+<td>One asset (any file other than the manifest, <code>release.json</code> and the entry).</td>
+</tr>
+<tr>
+<td><code>maxPathLength</code></td>
+<td>200</td>
+<td>Characters of a path inside the package.</td>
+</tr>
+</tbody></table>
+<!-- /generated:package-limits --><p>A zip that declares more than the unpacked limit is refused before anything is inflated.</p>
+<h2 id="integrity">Integrity</h2>
+<p>The manifest&#39;s <code>integrity</code> is <code>sha256-</code> plus the base64 SHA-256 of the entry&#39;s bytes. The install
+refuses a bundle that does not match (<code>bundle-mismatch</code>), and the app checks the bytes again each
+time it loads the plugin into the sandbox.</p>
+<h2 id="signing">Signing</h2>
+<p>Signed packages carry <code>release.json</code> and show as <strong>Verified</strong>. Three documents are signed:</p>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Signed by</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Catalog (allowlist)</td>
+<td>Registry key</td>
+<td>Every reviewed plugin and release, plus publisher keys.</td>
+</tr>
+<tr>
+<td>Revocation list (denylist)</td>
+<td>Registry key</td>
+<td>Plugin versions every device must disable.</td>
+</tr>
+<tr>
+<td>Release statement</td>
+<td>Publisher key</td>
+<td><code>id</code>, <code>publisher</code>, <code>version</code>, <code>apiVersion</code>, <code>integrity</code>, sorted <code>permissions</code>.</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Algorithm:</strong> Ed25519 through WebCrypto. A signature is <code>{ &quot;kid&quot;, &quot;sig&quot; }</code> (<code>sig</code>: base64 of 64
+bytes).</li>
+<li><strong>Bytes signed:</strong> the canonical JSON (RFC 8785, <code>canonicalJson</code>) of the document without its
+<code>signature</code> field.</li>
+<li><strong>Key rotation:</strong> each trusted key has a <code>kid</code> and an optional <code>notAfter</code> date, after which it is
+refused.</li>
+<li><strong>Document types:</strong> each document carries a <code>type</code> (<code>arkenda-plugin-catalog</code>,
+<code>arkenda-plugin-revocations</code>, <code>arkenda-plugin-release</code>); a signature never verifies a document of
+another type.</li>
+<li><strong>The install gate</strong> (<code>verifyRelease</code>): the catalog signature, the publisher signature of the
+release (with that publisher&#39;s keys from the catalog only), the bundle against <code>integrity</code>, the
+revocation list, then compatibility. The installed manifest must match its catalog release
+exactly (<code>publisher</code>, <code>version</code>, <code>apiVersion</code>, <code>permissions</code>, <code>integrity</code>); the fields the publisher
+does not sign (<code>entry</code>, <code>contributes</code>, <code>platforms</code>…) are covered by the registry&#39;s signature of the
+catalog.</li>
+</ul>
+<p><strong>Development packages</strong> have no <code>release.json</code>. They install only with developer mode on (per
+device, off by default), show as <strong>Development</strong>, and are never offered to your other devices.</p>
+<blockquote>
+<p><strong>Not available yet:</strong> the app ships no registry key, so every signed package is refused today.
+Use development packages until the registry exists.</p>
+</blockquote>
+<h2 id="revocation">Revocation</h2>
+<p>A revocation list names plugin versions with a small semver subset: <code>*</code>, <code>1.2.3</code>, <code>^1.2.3</code>,
+<code>~1.2.3</code>, <code>&gt;=1.2.3</code>, <code>&lt;1.2.3</code>, space-separated comparators that must all match, and <code>||</code>
+alternatives. Build suffixes (<code>+build</code>) are ignored. A pre-release (<code>2.0.0-beta.1</code>) is revoked when
+either reading of it matches (as its release or as just below it): the kill switch errs on the safe
+side.</p>
+<p>At startup, and each time the Installed tab opens, installed plugins are checked against the device&#39;s
+last verified revocation list: a revoked plugin is turned off, shown with a banner, and cannot be
+installed again (<code>revoked</code>).</p>
+<h2 id="installing">Installing</h2>
+<p>Settings ▸ Extensions ▸ Plugins ▸ Marketplace ▸ <strong>Install from file…</strong> (a <code>.zip</code>), or <strong>Install
+development package…</strong> (a folder, in developer mode). Arkenda verifies the package, then shows a
+review: every permission and what it means, the hosts it may ask for, and what it adds. Permissions
+are granted later, when the user turns it on.</p>
+<ul>
+<li>The bundle is stored on this device only, keyed by <code>id@version</code>.</li>
+<li>The installed list and the on/off flag sync with the vault; other devices must fetch and verify
+the bundle themselves, and show &quot;Not downloaded on this device&quot; until then.</li>
+<li>The same or a newer version replaces the installed one; an older one is refused (<code>downgrade</code>).</li>
+<li>An id that belongs to an installed extension of another kind (a plugin and a snippet pack) is refused
+(<code>kind-mismatch</code>): uninstall the other one first.</li>
+<li>A built-in plugin&#39;s id cannot be installed (<code>built-in</code>).</li>
+<li><strong>Uninstall</strong> turns the plugin off, removes it from the installed list and its storage on every
+device, and deletes its bundle from this device. Built-in plugins can only be turned off.</li>
+</ul>
+<h2 id="snippet-packs">Snippet packs</h2>
+<p>A snippet pack is a package of <code>kind: &quot;snippet-pack&quot;</code>: data only, no code, no sandbox and no permissions. It
+installs through the same gate as a plugin (signed by the registry and the publisher, or unsigned in developer mode),
+and its review dialog shows its kind and how many snippets it adds. Its snippets appear read-only in Settings ▸ Editor
+▸ Snippets, grouped under the pack&#39;s name; a user can copy one into their own snippets to change it. Uninstalling
+removes them, an update replaces them (after the changelog review), and a revocation turns them off.</p>
+<pre><code class="language-text">team-rituals/
+  arkenda-plugin.json   ← kind: &quot;snippet-pack&quot;, no entry, integrity, permissions or contributes
+  snippets.json         ← the data file, always this name
+  release.json          ← signed packages only
+  README.md             ← optional assets (.md and .txt only)
+</code></pre>
+<p>The manifest is the usual <a href="manifest.html">manifest</a> of a data kind (<code>schemaVersion: 2</code>, <code>kind</code>, id, name, version,
+publisher…). The data file is a JSON object with <code>schemaVersion: 1</code> and 1 to 500 snippets:</p>
+<pre><code class="language-json">{
+  &quot;schemaVersion&quot;: 1,
+  &quot;snippets&quot;: [
+    {
+      &quot;id&quot;: &quot;standup&quot;,
+      &quot;label&quot;: &quot;Daily standup&quot;,
+      &quot;description&quot;: &quot;Yesterday, today, blockers.&quot;,
+      &quot;trigger&quot;: &quot;;standup&quot;,
+      &quot;text&quot;: &quot;## Standup {{date}}\n\n- Yesterday: \n- Today: \n- Blockers: &quot;
+    },
+    { &quot;id&quot;: &quot;retro&quot;, &quot;label&quot;: &quot;Retro&quot;, &quot;text&quot;: &quot;### Went well\n\n### To improve\n\n[[Team notes]]&quot; }
+  ]
+}
+</code></pre>
+<p><code>id</code> (lowercase letters, digits and dashes) and <code>trigger</code> (no spaces) are unique inside the pack; <code>description</code> and
+<code>trigger</code> are optional; any other key is refused (<code>unknown-field</code>). The text may use the snippet variables and fields
+(<code>{{date}}</code>, <code>{{field:Name}}</code>…) like a snippet of your own.</p>
+<!-- generated:snippet-pack-limits --><p><code>SNIPPET_PACK_LIMITS</code>: The limits of a pack: the model&#39;s own (<code>SNIPPET_LIMITS</code>) and a cap on the whole file.</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>count</code></td>
+<td>500</td>
+<td>Snippets in a pack.</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>20,000</td>
+<td>Characters of one snippet&#39;s text.</td>
+</tr>
+<tr>
+<td><code>bytes</code></td>
+<td>1 MB</td>
+<td>Bytes of the data file.</td>
+</tr>
+</tbody></table>
+<!-- /generated:snippet-pack-limits --><p>A label is at most 80 characters, a description 160, a trigger 32 and an id 64.</p>
+<h3 id="what-a-text-may-hold">What a text may hold</h3>
+<p>A pack cannot make the app fetch or run anything, so every text (label, description, trigger and body) is plain text or
+Markdown, and is refused when it holds:</p>
+<ul>
+<li><strong>HTML</strong> (<code>html</code>): a <code>&lt;</code> followed by a letter, <code>/</code>, <code>!</code> or <code>?</code>: tags, comments and declarations, and so an
+autolink such as <code>&lt;https://…&gt;</code>. <code>a &lt; b</code> is fine.</li>
+<li><strong>A script or data address</strong> (<code>script</code>): <code>javascript:</code> or <code>vbscript:</code> (even with whitespace inside), and <code>data:</code>,
+<code>file:</code>, <code>blob:</code>, <code>about:</code>, <code>filesystem:</code> or <code>view-source:</code> followed by something.</li>
+<li><strong>A URL with a host</strong> (<code>url</code>): anything of the form <code>scheme://…</code> (<code>http://</code>, <code>https://</code>, <code>ftp://</code>, <code>ws://</code>…) and a
+link target that starts with <code>//</code>. A note renders a bare address as an embed card and an image address as a
+request, so a pack carries none.</li>
+<li><strong>A character reference</strong> (<code>entity</code>): <code>&amp;#58;</code>, <code>&amp;#x3a;</code> and any other numeric reference, and a named one
+(<code>&amp;colon;</code>, <code>&amp;sol;</code>…) inside a link or image address. A renderer decodes them there, so they can spell an address
+the rules above would not see (<code>https&amp;#58;//host/x.png</code>). The same rules also run on an address with its
+percent-encoding decoded. Elsewhere, <code>&amp;amp;</code> and the like are fine.</li>
+<li><strong>Hidden or reordering characters</strong> (<code>control</code>): control characters other than tab and line breaks, direction
+overrides and line separators.</li>
+</ul>
+<p>Relative links, wikilinks (<code>[[Note]]</code>), <code>mailto:</code> and <code>tel:</code> stay. Code is shown as written, so <code>&lt;</code> inside a code
+span or a fenced code block is fine (<code>Array&lt;string&gt;</code>); a real tag in prose is still refused.</p>
+<h3 id="data-file-codes">Data file codes</h3>
+<p>Every problem of <code>snippets.json</code> is reported as <code>&lt;path&gt;: &lt;message&gt; [&lt;code&gt;]</code> (<code>pack-invalid</code> in the app):</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>not-json</code>, <code>too-large</code></td>
+<td>The file is not UTF-8 JSON, or is over 1 MB.</td>
+</tr>
+<tr>
+<td><code>type</code>, <code>required</code>, <code>unknown-field</code></td>
+<td>A value of the wrong type, a missing key, a key the format does not have.</td>
+</tr>
+<tr>
+<td><code>unsupported-schema-version</code></td>
+<td><code>schemaVersion</code> is not 1.</td>
+</tr>
+<tr>
+<td><code>empty</code>, <code>too-many</code>, <code>too-long</code></td>
+<td>No snippets, more than 500, or a text over its limit.</td>
+</tr>
+<tr>
+<td><code>duplicate</code></td>
+<td>Two snippets share an <code>id</code> or a <code>trigger</code>.</td>
+</tr>
+<tr>
+<td><code>invalid-id</code>, <code>invalid-trigger</code>, <code>invalid-text</code>, <code>invalid-value</code></td>
+<td>A malformed id, a trigger with spaces, a blank text, or another bad value.</td>
+</tr>
+<tr>
+<td><code>html</code>, <code>entity</code>, <code>script</code>, <code>url</code>, <code>control</code></td>
+<td>The text rules above.</td>
+</tr>
+</tbody></table>
+<h3 id="check-sign-and-publish">Check, sign and publish</h3>
+<p><code>plugin-check path/to/team-rituals</code> and the registry tool&#39;s <code>check</code> read the data file and report each problem as
+<code>snippets.json &lt;path&gt;: &lt;message&gt; [&lt;code&gt;]</code>. <code>sign-release</code> signs the release as for a plugin, with the hash of
+<code>snippets.json</code> as its integrity and no permissions, and <code>build</code> lists the pack in the catalog v2 with
+<code>&quot;kind&quot;: &quot;snippet-pack&quot;</code> (a plugin&#39;s entry has no <code>kind</code>). The catalog v1 does not list packs, so an app that
+reads only v1 never takes one for a plugin.</p>
+<h2 id="theme-packages">Theme packages</h2>
+<p>A theme package is a package of <code>kind: &quot;theme&quot;</code>: data only, no code, no sandbox and no permissions. It installs through
+the same gate as a plugin and a snippet pack (signed by the registry and the publisher, or unsigned in developer
+mode), and its review dialog shows its kind and the names of the themes it adds. Its app themes appear in
+Settings ▸ Appearance next to the built-in ones, and its editor themes in the editor theme gallery, exactly as if a
+plugin had registered them with <code>appearance.registerTheme</code> and <code>appearance.registerEditorTheme</code>; a theme&#39;s id is
+<code>&lt;package id&gt;:&lt;theme id&gt;</code>. Uninstalling removes them (if one was in use, the default theme shows, as when a plugin&#39;s
+theme goes), an update replaces them (after the changelog review), and a revocation turns them off.</p>
+<pre><code class="language-text">dusk-themes/
+  arkenda-plugin.json   ← kind: &quot;theme&quot;, no entry, integrity, permissions or contributes
+  theme.json            ← the data file, always this name
+  release.json          ← signed packages only
+  README.md             ← optional assets (.md and .txt only)
+</code></pre>
+<p>The manifest is the usual <a href="manifest.html">manifest</a> of a data kind (<code>schemaVersion: 2</code>, <code>kind</code>, id, name, version,
+publisher…). The data file is a JSON object with <code>schemaVersion: 1</code>, and <code>themes</code> and/or <code>editorThemes</code>, at least one
+entry in all:</p>
+<pre><code class="language-json">{
+  &quot;schemaVersion&quot;: 1,
+  &quot;themes&quot;: [
+    {
+      &quot;id&quot;: &quot;dusk&quot;,
+      &quot;label&quot;: &quot;Dusk&quot;,
+      &quot;mode&quot;: &quot;both&quot;,
+      &quot;tokens&quot;: { &quot;--ark-color-bg&quot;: &quot;#ffffff&quot;, &quot;--ark-color-text&quot;: &quot;#17171c&quot;, &quot;--ark-color-accent&quot;: &quot;#3366cc&quot; },
+      &quot;darkTokens&quot;: { &quot;--ark-color-bg&quot;: &quot;#141416&quot;, &quot;--ark-color-text&quot;: &quot;#ececf0&quot;, &quot;--ark-color-accent&quot;: &quot;#88aaff&quot; },
+      &quot;contrastTokens&quot;: { &quot;--ark-color-text&quot;: &quot;#000000&quot; },
+      &quot;layout&quot;: &quot;write&quot;
+    }
+  ],
+  &quot;editorThemes&quot;: [
+    {
+      &quot;id&quot;: &quot;dusk-code&quot;,
+      &quot;label&quot;: &quot;Dusk code&quot;,
+      &quot;mode&quot;: &quot;dark&quot;,
+      &quot;ui&quot;: {
+        &quot;background&quot;: &quot;#141416&quot;,
+        &quot;foreground&quot;: &quot;#ececf0&quot;,
+        &quot;selection&quot;: &quot;#2a3550&quot;,
+        &quot;cursor&quot;: &quot;#88aaff&quot;,
+        &quot;activeLine&quot;: &quot;#1c1c20&quot;
+      },
+      &quot;syntax&quot;: {
+        &quot;comment&quot;: &quot;#7a7a88&quot;,
+        &quot;keyword&quot;: &quot;#88aaff&quot;,
+        &quot;string&quot;: &quot;#99cc99&quot;,
+        &quot;number&quot;: &quot;#e0a060&quot;,
+        &quot;function&quot;: &quot;#c8a0e8&quot;,
+        &quot;link&quot;: &quot;#66bbdd&quot;
+      }
+    }
+  ]
+}
+</code></pre>
+<p>Each entry is checked by the very rules a plugin&#39;s registration goes through, so what <a href="surfaces.html#themes">Themes</a> and
+<a href="surfaces.html#editor-themes">Editor themes</a> say applies unchanged: an app theme is token values of the allowlist
+(<code>THEME_TOKENS</code>) with an optional dark set, Contrast More set and layout, an editor theme is colours only, and text must
+reach 4.5:1 contrast on its background. A package has no fonts, images or stylesheets: a value is refused when it holds
+<code>url()</code>, <code>@import</code> (any <code>@</code>), <code>expression(</code>, <code>image()</code>, <code>attr()</code>, a semicolon, a brace, a backslash or a comment, when
+it is a <code>var()</code> of anything but another colour token of the theme, or when its token is not on the allowlist. An unknown
+field is refused too, in the file and in each entry. <code>id</code> (lowercase letters, digits and dashes, up to 64) is unique
+inside its list; a <code>label</code> is 1 to 64 characters.</p>
+<!-- generated:theme-pack-limits --><p><code>THEME_PACK_LIMITS</code>: The limits of a package: the broker&#39;s own for editor themes, the same count for app themes, and a cap on the file.</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>themes</code></td>
+<td>16</td>
+<td>App themes in a package.</td>
+</tr>
+<tr>
+<td><code>editorThemes</code></td>
+<td>16</td>
+<td>Editor themes in a package (<code>PLUGIN_EDITOR_THEMES_MAX</code>, what one plugin may register).</td>
+</tr>
+<tr>
+<td><code>bytes</code></td>
+<td>256 KB</td>
+<td>Bytes of the data file.</td>
+</tr>
+</tbody></table>
+<!-- /generated:theme-pack-limits --><h3 id="theme-data-file-codes">Theme data file codes</h3>
+<p>Every problem of <code>theme.json</code> is reported as <code>&lt;path&gt;: &lt;message&gt; [&lt;code&gt;]</code> (<code>pack-invalid</code> in the app):</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>not-json</code>, <code>too-large</code></td>
+<td>The file is not UTF-8 JSON, or is over 256 KB.</td>
+</tr>
+<tr>
+<td><code>type</code>, <code>required</code>, <code>unknown-field</code></td>
+<td>A value of the wrong type, a missing key, a key the format does not have.</td>
+</tr>
+<tr>
+<td><code>unsupported-schema-version</code></td>
+<td><code>schemaVersion</code> is not 1.</td>
+</tr>
+<tr>
+<td><code>empty</code>, <code>too-many</code></td>
+<td>No theme at all or an empty list, or more entries than the limit.</td>
+</tr>
+<tr>
+<td><code>duplicate</code></td>
+<td>Two themes of a list share an <code>id</code>.</td>
+</tr>
+<tr>
+<td><code>invalid-theme</code>, <code>invalid-editor-theme</code></td>
+<td>An entry the plugin API would refuse: its message says which field and why.</td>
+</tr>
+<tr>
+<td><code>invalid-value</code></td>
+<td>Another bad value.</td>
+</tr>
+</tbody></table>
+<h3 id="check-sign-and-publish-1">Check, sign and publish</h3>
+<p><code>plugin-check path/to/dusk-themes</code> and the registry tool&#39;s <code>check</code> read the data file and report each problem as
+<code>theme.json &lt;path&gt;: &lt;message&gt; [&lt;code&gt;]</code>. <code>sign-release</code> signs the release as for a plugin, with the hash of <code>theme.json</code>
+as its integrity and no permissions, and <code>build</code> lists the package in the catalog v2 with <code>&quot;kind&quot;: &quot;theme&quot;</code>. The catalog
+v1 does not list theme packages, so an app that reads only v1 never takes one for a plugin.</p>
+<h2 id="publishing">Publishing</h2>
+<p>The marketplace reads one registry, the GitHub repository
+<a href="https://github.com/fsegurai/arkenda-marketplace"><code>fsegurai/arkenda-marketplace</code></a>, served from
+<code>https://fsegurai.github.io/arkenda-marketplace/</code>. You do not open a pull request: you sign a release, host the package over https and
+submit the link, and a maintainer imports it:</p>
+<ol>
+<li><p>Build your package and check it with <code>plugin-check</code> (<a href="testing.html">Testing</a>); it must pass with no error.</p>
+</li>
+<li><p>Get the registry tool, <code>arkenda-registry.js</code> (it runs with Bun), from
+<code>https://fsegurai.github.io/arkenda-marketplace/tools/arkenda-registry.js</code>, and make your publisher key (once):</p>
+<pre><code class="language-sh">curl -fsSLO https://fsegurai.github.io/arkenda-marketplace/tools/arkenda-registry.js
+bun arkenda-registry.js publisher-key --publisher your-id --name &quot;Your Name&quot;
+</code></pre>
+<p>It prints your public publisher entry, which you submit, and your private key. Keep the key (and its <code>kid</code>) in a password
+manager or a CI secret; it never goes in an issue, a pull request or a chat.</p>
+</li>
+<li><p>Sign each release with it (<a href="#signing">Signing</a>):</p>
+<pre><code class="language-sh">ARKENDA_PUBLISHER_SIGNING_KEY=… ARKENDA_PUBLISHER_KID=… \
+  bun arkenda-registry.js sign-release path/to/package-folder --plugin your-plugin-id
+</code></pre>
+<p>It checks the package, signs the release statement and verifies the result as the app does, then prints the
+<code>publisherSignature</code> that you submit with the release.</p>
+</li>
+<li><p>Zip the package folder and host the zip over https (a release asset, your site, a bucket; at most 5 MiB) until the
+maintainer has imported it. The import takes a copy, because the app installs bundles only from the registry.
+Then submit the link through the repository&#39;s
+<a href="https://github.com/fsegurai/arkenda-marketplace/issues/new?template=plugin-submission.yml">Plugin submission</a> issue form:
+the package URL, plugin id and version, the <code>publisherSignature</code>, for a new publisher its entry (public keys only: never
+paste a private key), for a new plugin its entry, and the box accepting section 5 of the license. Pull requests opened on
+GitHub are not merged: the repository is a read-only mirror. The repository&#39;s contributing guide has the details.</p>
+</li>
+<li><p>Optionally give the release day (<code>YYYY-MM-DD</code>) in the form: the community site uses it to sort by recently updated and for
+its feed. It is not part of the signed catalog.</p>
+</li>
+<li><p>The maintainer goes through the <a href="contributing.html#review-checklist">review checklist</a> and runs the import (https only, size
+cap, the same package checks as <code>plugin-check</code>, the bundle&#39;s integrity and your signature). It opens a pull request in the
+maintainers&#39; repository; once that is approved the registry signs the new catalog and lists the plugin.</p>
+</li>
+</ol>
+<p>The app trusts the registry&#39;s public key from 1.0 on, so an imported release installs as <strong>Verified</strong> on every
+device. A package installed from a zip or a folder stays a development package, never offered to other devices.</p>
+<h2 id="error-codes">Error codes</h2>
+<p>Every code the app and <code>plugin-check</code> report for a package, and the
+section that explains it:</p>
+<!-- generated:package-errors --><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Codes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#limits">Limits</a></td>
+<td><code>too-large</code>, <code>too-many-files</code>, <code>unpacked-too-large</code>, <code>file-too-large</code></td>
+</tr>
+<tr>
+<td><a href="#zip">Zip</a></td>
+<td><code>not-a-zip</code>, <code>unsupported-zip</code>, <code>corrupt</code></td>
+</tr>
+<tr>
+<td><a href="#files">Files</a></td>
+<td><code>unsafe-path</code>, <code>symlink</code>, <code>duplicate</code>, <code>file-not-allowed</code></td>
+</tr>
+<tr>
+<td><a href="#layout">Layout</a></td>
+<td><code>missing-manifest</code>, <code>manifest-not-json</code>, <code>missing-entry</code>, <code>release-not-json</code>, <code>release-file-invalid</code></td>
+</tr>
+<tr>
+<td><a href="#snippet-packs">Snippet packs</a></td>
+<td><code>missing-data</code>, <code>pack-invalid</code></td>
+</tr>
+<tr>
+<td><a href="#theme-packages">Theme packages</a></td>
+<td><code>missing-data</code>, <code>pack-invalid</code></td>
+</tr>
+<tr>
+<td><a href="#signing">Signing</a></td>
+<td><code>unsigned</code>, <code>catalog-invalid</code>, <code>catalog-signature</code>, <code>not-in-catalog</code>, <code>version-not-in-catalog</code>, <code>publisher-mismatch</code>, <code>api-version-mismatch</code>, <code>permissions-mismatch</code>, <code>integrity-mismatch</code>, <code>publisher-signature</code></td>
+</tr>
+<tr>
+<td><a href="#integrity">Integrity</a></td>
+<td><code>bundle-mismatch</code></td>
+</tr>
+<tr>
+<td><a href="#revocation">Revocation</a></td>
+<td><code>revocations-invalid</code>, <code>revoked</code></td>
+</tr>
+<tr>
+<td><a href="versioning.html#compatibility">Compatibility</a> (versioning.md)</td>
+<td><code>incompatible</code></td>
+</tr>
+<tr>
+<td><a href="manifest.html#kind">Kind</a> (manifest.md)</td>
+<td><code>not-a-plugin</code></td>
+</tr>
+<tr>
+<td><a href="#installing">Installing</a></td>
+<td><code>built-in</code>, <code>downgrade</code>, <code>kind-mismatch</code>, <code>unexpected</code></td>
+</tr>
+</tbody></table>
+<!-- /generated:package-errors --><p>Manifest errors link to the <a href="manifest.html#fields">manifest reference</a>.</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locais em Markdown simples. Grátis.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Produto</h2><ul>
+      <li><a href="../index.html#whats-new">Recursos</a></li>
+      <li><a href="../download.html">Baixar</a></li>
+      <li><a href="../../playground/">Experimente</a></li>
+      <li><a href="../changelog.html">Novidades</a></li>
+    </ul></div>
+    <div><h2>Desenvolvedores</h2><ul>
+      <li><a href="../plugins/index.html">Guia de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Sobre</h2><ul>
+      <li><a href="../privacy.html">Privacidade</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licença</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Relatar um problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versões no GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

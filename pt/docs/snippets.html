@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Snippets · Arkenda</title>
+<meta name="description" content="Guias para usar o Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/snippets.html">
+<link rel="alternate" hreflang="es" href="../../es/docs/snippets.html">
+<link rel="alternate" hreflang="pt-BR" href="snippets.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Início do Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Recursos</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guias</a></li><li><a href="../download.html">Baixar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Português (Brasil)"><span class="gl" aria-hidden="true"></span><span>PT</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/snippets.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><a class="lang" href="../../es/docs/snippets.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><span class="lang" lang="pt-BR" aria-current="true">Português (Brasil)</span></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todos os guias</a><p class="notice" lang="pt-BR">Esta página está disponível apenas em inglês.</p>
+  <article class="prose" lang="en">
+<h1 id="snippets">Snippets</h1>
+<p>A snippet is a block of Markdown you write once and insert anywhere: a meeting template, a signature, a table you
+always use. Open <strong>Settings ▸ Editor ▸ Manage snippets</strong> to see them all.</p>
+<h2 id="where-they-live">Where they live</h2>
+<p>Snippets are part of the vault: they sync with it. In a folder vault they are in <code>.arkenda/snippets.json</code>; in a
+browser vault, in the vault&#39;s shared data. Each snippet keeps its name, text, trigger, folder, description and
+whether it is a note template. Snippets saved by an earlier version are kept as they are and moved to the new format
+the first time the vault is read.</p>
+<p>Limits: 500 snippets, 100 folders (a name of up to 60 characters), a name of up to 80 characters, a description of up
+to 160, a trigger of up to 32 (no spaces), 20 000 characters of text and 50 fields to fill.</p>
+<h2 id="the-manager">The manager</h2>
+<p>The list (left) has a search that reads names, triggers, folders, descriptions and text, folder chips, and ↑ / ↓
+buttons (or Alt+↑ / Alt+↓ on a row) to change the order. The editor (right) has the name, trigger, folder,
+description, the <strong>Use as note template</strong> switch, the text (variables and fields are highlighted), a live preview
+with the cursor or the first field marked, and the list of fields. On a phone the list and the editor take turns.</p>
+<h2 id="variables">Variables</h2>
+<p>Write them in the text between double braces; they are replaced when the snippet is inserted.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{{date}}</code>, <code>{{time}}</code></td>
+<td>Today&#39;s date (<code>2026-10-07</code>) and the time (<code>14:05</code>)</td>
+</tr>
+<tr>
+<td><code>{{date+7d}}</code>, <code>{{date-1w}}</code>, <code>{{date+1m}}</code>, <code>{{date+1y}}</code></td>
+<td>The date moved by days (<code>d</code>), weeks (<code>w</code>), months (<code>m</code>) or years (<code>y</code>)</td>
+</tr>
+<tr>
+<td><code>{{time+2h}}</code>, <code>{{time-5m}}</code></td>
+<td>The time moved by hours (<code>h</code>) or minutes (<code>m</code>)</td>
+</tr>
+<tr>
+<td><code>{{date:dddd D MMMM YYYY}}</code></td>
+<td>A date in a format of your own (below)</td>
+</tr>
+<tr>
+<td><code>{{weekday}}</code>, <code>{{weekday+1d}}</code></td>
+<td>The name of the day</td>
+</tr>
+<tr>
+<td><code>{{title}}</code>, <code>{{notebook}}</code></td>
+<td>The note&#39;s title and its notebook&#39;s name</td>
+</tr>
+<tr>
+<td><code>{{selection}}</code></td>
+<td>The text selected when the snippet is inserted</td>
+</tr>
+<tr>
+<td><code>{{clipboard}}</code></td>
+<td>The clipboard&#39;s text (where the app cannot read the clipboard, a field to type it in)</td>
+</tr>
+<tr>
+<td><code>{{uuid}}</code></td>
+<td>A new random id</td>
+</tr>
+<tr>
+<td><code>{{cursor}}</code></td>
+<td>Where the cursor goes (after the last field, when there are fields)</td>
+</tr>
+<tr>
+<td><code>\{{</code></td>
+<td>A literal <code>{{</code></td>
+</tr>
+</tbody></table>
+<p>Format tokens: <code>YYYY YY MMMM MMM MM M dddd ddd DD D HH H hh h mm m ss s A a</code>; text in <code>[brackets]</code> is kept as typed.
+Anything else between braces stays as typed.</p>
+<h2 id="fields-to-fill">Fields to fill</h2>
+<ul>
+<li><code>{{field:Name}}</code> is a blank, <code>{{field:Name=default}}</code> starts with a default and <code>{{field:Name=A|B|C}}</code> is a list.</li>
+<li>When a snippet with fields is inserted, the first field&#39;s text is selected: type to replace it, <strong>Tab</strong> for the next
+field, <strong>Shift+Tab</strong> for the previous one, <strong>Esc</strong> to keep what is there. <strong>Up</strong> and <strong>Down</strong> change the choice of
+a list. After the last field the cursor goes to <code>{{cursor}}</code>.</li>
+<li>A name written twice is one field: type it once and the other places follow.</li>
+<li>On a phone a bar above the keyboard has <strong>Previous</strong>, <strong>Next</strong> and <strong>Done</strong>.</li>
+</ul>
+<h2 id="inserting">Inserting</h2>
+<ul>
+<li><strong>Trigger:</strong> type the trigger (for example <code>;sig</code>) and press Space or Tab. A small hint appears when the word is a
+complete trigger. Undo (Ctrl/Cmd+Z) right after returns to what you typed, and the next Space is a plain space.</li>
+<li><strong>The <code>/</code> menu</strong>, the <strong>+</strong> button and the toolbar&#39;s Insert menu: the snippets that match come first, with their folder.
+In the <code>/</code> menu the highlighted snippet&#39;s text shows under the list (not on a phone), and <strong>Ctrl/Cmd+E</strong> opens it in
+the manager.</li>
+<li><strong>The palette:</strong> type <code>;</code> (then part of a name) in the command palette and choose a snippet, or run <strong>Insert snippet…</strong>
+from the commands.</li>
+</ul>
+<h2 id="snippet-packs">Snippet packs</h2>
+<p>A <a href="../plugins/package.html#snippet-packs">snippet pack</a> is a set of snippets you install from the plugin market (Settings ▸
+Plugins &amp; labs). Its snippets show in the manager and in the insert menus with a <strong>Pack</strong> badge, and they are
+read-only: choose <strong>Copy to my snippets</strong> to get one you can change.</p>
+<h2 id="commands">Commands</h2>
+<p>These are in the command palette (and in Settings ▸ Workspace ▸ Names, commands &amp; menus and Settings ▸ Workspace ▸ Keyboard shortcuts, where you can rename them or give them keys):
+<strong>Insert snippet…</strong>, <strong>New note from template…</strong>, <strong>New snippet from selection</strong> (with text selected in a note) and
+<strong>Manage snippets</strong>.</p>
+<h2 id="note-templates">Note templates</h2>
+<p>Turn on <strong>Use as note template</strong> to offer a snippet as the starting text of a new note. Its variables are filled in
+for the new note; fields start at their defaults. Run <strong>New note from template…</strong> from the command palette, choose a
+template, and the note is created in the list you are in and opened. <strong>New note</strong> itself is unchanged: it makes a blank
+note at once.</p>
+<h2 id="import-and-export">Import and export</h2>
+<p><strong>Export JSON</strong> saves <code>arkenda-snippets.json</code>. <strong>Import JSON</strong> reads that file (new ids are added, existing ones replaced) or a
+VS Code snippet file: <code>${1:name}</code> becomes a field, <code>$0</code> the cursor, <code>$TM_SELECTED_TEXT</code> the selection,
+<code>$CURRENT_YEAR</code> and its relatives a date, and the <code>prefix</code> becomes the trigger with a <code>;</code> before it.</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locais em Markdown simples. Grátis.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Produto</h2><ul>
+      <li><a href="../index.html#whats-new">Recursos</a></li>
+      <li><a href="../download.html">Baixar</a></li>
+      <li><a href="../../playground/">Experimente</a></li>
+      <li><a href="../changelog.html">Novidades</a></li>
+    </ul></div>
+    <div><h2>Desenvolvedores</h2><ul>
+      <li><a href="../plugins/index.html">Guia de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Sobre</h2><ul>
+      <li><a href="../privacy.html">Privacidade</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licença</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Relatar um problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versões no GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

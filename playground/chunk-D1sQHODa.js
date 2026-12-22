@@ -1,0 +1,1 @@
+var o=t=>`app:format-${t}`;var n=t=>t.startsWith(o(``));var r=`app:toggle-terminal`;var i=t=>`app:layout-${t}`;var s=t=>`app:profile-${t}`;var p=t=>`app:status-${t}`;var e=t=>`app:go-${t.replace(/^\//,``)}`;var a=t=>`app:${t}`;export{o as a,s as c,n as i,e as n,p as o,i as r,r as s,a as t};

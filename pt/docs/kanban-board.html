@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kanban board · Arkenda</title>
+<meta name="description" content="Guias para usar o Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/kanban-board.html">
+<link rel="alternate" hreflang="es" href="../../es/docs/kanban-board.html">
+<link rel="alternate" hreflang="pt-BR" href="kanban-board.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Início do Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Recursos</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guias</a></li><li><a href="../download.html">Baixar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Português (Brasil)"><span class="gl" aria-hidden="true"></span><span>PT</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/kanban-board.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><a class="lang" href="../../es/docs/kanban-board.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><span class="lang" lang="pt-BR" aria-current="true">Português (Brasil)</span></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todos os guias</a><p class="notice" lang="pt-BR">Esta página está disponível apenas em inglês.</p>
+  <article class="prose" lang="en">
+<h1 id="kanban-board">Kanban board</h1>
+<p>The <strong>Kanban board</strong> shows your notes in columns, one column per status. It is a different way to look at notes you
+already have: a card is a note, and its column is the note&#39;s <code>status</code>. Nothing new is stored. A move writes the same
+<code>status</code> line in the note&#39;s frontmatter that the note&#39;s own status control writes, and a note moved on the board
+moves in the note list and everywhere else.</p>
+<p>The board is on by default, with a switch at the end of <strong>Settings ▸ Workspace</strong> (<strong>Kanban board</strong>; a device that turned it off keeps it off). <strong>Kanban</strong> appears among
+your views (under <strong>More</strong> until you pin it to the sidebar) and in the command palette.</p>
+<p>Three things share the word <em>kanban</em> and nothing else: this <strong>board</strong> of your notes by status, the <code>```kanban</code> <strong>block</strong> inside one note (Settings ▸ Editor ▸ Markdown extensions), and the <strong>Kanban widgets</strong> you can place on a whiteboard.</p>
+<h2 id="what-it-shows">What it shows</h2>
+<ul>
+<li>One column for each status in <strong>Settings ▸ Workspace ▸ Statuses</strong>, in that order, then <strong>No status</strong> last. An empty status keeps
+its column, so there is always somewhere to drop a card.</li>
+<li>A note whose status is not in the list gets a column of its own, with the status in italics.</li>
+<li>Every note outside the trash, as a card: its title, when it was updated and up to three tags. Selecting a card opens
+the note.</li>
+<li>Each column shows 20 cards and adds 20 more as you scroll to its end, or when you choose <strong>Show more</strong>. The number
+in the column header is always the full count.</li>
+</ul>
+<h2 id="moving-a-card">Moving a card</h2>
+<table>
+<thead>
+<tr>
+<th>How</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mouse</td>
+<td>Drag the card to another column and let go. Escape cancels the drag.</td>
+</tr>
+<tr>
+<td>Keyboard</td>
+<td>Focus the card and press <strong>Alt+Left</strong> or <strong>Alt+Right</strong> to move it one column; the focus stays on the card.</td>
+</tr>
+<tr>
+<td>Touch</td>
+<td>Press and hold the card, then drag it. A sideways swipe scrolls the columns instead.</td>
+</tr>
+<tr>
+<td>Move to…</td>
+<td>Choose the <strong>⋯</strong> button on a card (or right-click it) and pick a status from the list; the current one is checked. <strong>Clear status</strong> moves it to No status.</td>
+</tr>
+<tr>
+<td>Notebook</td>
+<td>Drag a card onto a notebook in the sidebar to move the note to that notebook. Its status does not change.</td>
+</tr>
+</tbody></table>
+<p>A card never moves until the note has been written. If the write is refused, the card stays where it is and the board
+says so.</p>
+<h3 id="undo">Undo</h3>
+<p>After a move, a message at the bottom of the screen says <strong>Moved “Title” to Done</strong> with <strong>Undo</strong>; it stays for six
+seconds. <strong>Ctrl+Z</strong> (<strong>Cmd+Z</strong> on a Mac) undoes the last move while the board has the focus and you are not typing in
+a field. Undo writes the earlier status back, and does nothing if the note has changed since, so it never overwrites a
+newer edit.</p>
+<h2 id="narrowing-the-board">Narrowing the board</h2>
+<p>The toolbar has two choices, both remembered on this device:</p>
+<ul>
+<li><strong>Notebook:</strong> <strong>All notebooks</strong> first, then your notebooks. A notebook includes its sub-notebooks. A notebook that no
+longer exists reads as All notebooks.</li>
+<li><strong>Hide No status:</strong> drops the No status column and its notes, which is useful in a large vault where most notes have
+no status yet.</li>
+</ul>
+<p>While either is on, the count reads &quot;9 of 42 notes&quot;.</p>
+<h2 id="on-a-phone">On a phone</h2>
+<p>On a phone the board shows one column per screen. Swipe sideways to go to the next column, or choose a chip at the top:
+each chip is a column with its note count, and the one you are on is highlighted. The first time, a hint says <strong>Hold a
+card to move it</strong>; choose <strong>Got it</strong> to dismiss it for good. The <strong>⋯</strong> button on every card opens <strong>Move to…</strong> as a
+sheet, which needs no drag at all.</p>
+<h2 id="high-contrast-and-screen-readers">High contrast and screen readers</h2>
+<p>While you drag, the column under the card gets a visible edge and a <strong>Drop here</strong> label in high contrast and in the
+operating system&#39;s forced colours, so the target never relies on a tint alone. The column colours are only decoration:
+every column also has its name and count. Moves made with the keyboard or the menu are announced with the new status.</p>
+<h2 id="not-the-same-as">Not the same as</h2>
+<p>Three things in Arkenda are called kanban, and they are separate:</p>
+<ul>
+<li><strong>This board:</strong> all your notes in columns by status, a view over the notes you already have.</li>
+<li><strong>The Markdown <code>kanban</code> block:</strong> a board written inside one note, with a column for each heading and a card for each
+list item. See Settings ▸ Editor ▸ Markdown extensions.</li>
+<li><strong>The whiteboard&#39;s Kanban widget:</strong> a board you draw on a whiteboard, with its own cards. It is part of that
+whiteboard.</li>
+</ul>
+<p>They share no data: moving a card on one never changes the others.</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locais em Markdown simples. Grátis.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Produto</h2><ul>
+      <li><a href="../index.html#whats-new">Recursos</a></li>
+      <li><a href="../download.html">Baixar</a></li>
+      <li><a href="../../playground/">Experimente</a></li>
+      <li><a href="../changelog.html">Novidades</a></li>
+    </ul></div>
+    <div><h2>Desenvolvedores</h2><ul>
+      <li><a href="../plugins/index.html">Guia de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Sobre</h2><ul>
+      <li><a href="../privacy.html">Privacidade</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licença</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Relatar um problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versões no GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>The editor · Arkenda</title>
+<meta name="description" content="Guias para usar o Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/editor.html">
+<link rel="alternate" hreflang="es" href="../../es/docs/editor.html">
+<link rel="alternate" hreflang="pt-BR" href="editor.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Início do Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Recursos</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guias</a></li><li><a href="../download.html">Baixar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Português (Brasil)"><span class="gl" aria-hidden="true"></span><span>PT</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/editor.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><a class="lang" href="../../es/docs/editor.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><span class="lang" lang="pt-BR" aria-current="true">Português (Brasil)</span></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todos os guias</a><p class="notice" lang="pt-BR">Esta página está disponível apenas em inglês.</p>
+  <article class="prose" lang="en">
+<h1 id="the-editor">The editor</h1>
+<p>A note is a Markdown file, and the editor shows it as Markdown: the marks (<code>#</code>, <code>**</code>, <code>[[</code>) stay visible but dimmed, so
+what you see is what is saved. The preview shows the same note rendered. This page is the tour of the editor itself;
+the syntax it writes is in the <a href="markdown.html">Markdown reference</a> and the keys are in
+<a href="keyboard-shortcuts.html">Keyboard shortcuts</a>.</p>
+<h2 id="editor-split-and-preview">Editor, split and preview</h2>
+<p><img src="../../files/wiki/1.0.0/content/images/editor-modes.png" alt="The note in split view: the Markdown on the left, the preview on the right, the view switch at the top right of the tab row."></p>
+<p>The view switch sits at the right of the tab row, with three buttons: <strong>Editor</strong>, <strong>Split</strong> (the Markdown and the
+preview side by side) and <strong>Preview</strong>. <code>Ctrl+Alt+P</code> (<code>Cmd+Alt+P</code> on a Mac) steps through the three. The choice is
+remembered on this device.</p>
+<ul>
+<li><strong>Split</strong> highlights the preview block that holds the editor&#39;s cursor and scrolls it into view; a click on a block in
+the preview moves the cursor to its line. <strong>Settings ▸ Editor ▸ Preview and images ▸ Scroll the editor and the
+preview together</strong> turns the scrolling together on or off.</li>
+<li><strong>Preview</strong> has no formatting toolbar. Its own row has the view switch on the left and <strong>Find</strong>, <strong>Export</strong>,
+<strong>Details</strong> and <strong>…</strong> (the note&#39;s menu) on the right; in a narrow pane Find and Export move into <strong>…</strong>.</li>
+<li><strong>On a phone</strong> there is no split. One button in the note&#39;s header switches to the other view. A note you open shows
+its preview, and a new note opens in the editor; this choice is for the note you are in and is not saved as the
+device&#39;s view. See <a href="phone-and-tablet.html">Phones and tablets</a>.</li>
+</ul>
+<p><img src="../../files/wiki/1.0.0/content/images/editor-phone.png" alt="The note on a phone: the preview fills the screen, with the status and notebook chips under the header, and a pencil button at the top that switches to the editor."></p>
+<h2 id="the-toolbar-and-the-selection-bar">The toolbar and the selection bar</h2>
+<p><img src="../../files/wiki/1.0.0/content/images/editor-toolbar.png" alt="The formatting toolbar with the Text style menu open, listing Normal text, Headings 1 to 6, Quote and Code block with their keys."></p>
+<p>On a computer or a tablet, the row under the tabs has undo and redo, <strong>Normal text ▾</strong> (the block style at the cursor),
+bold, italic and <strong>•••</strong> (strikethrough, inline code, highlight, subscript, superscript, clear formatting), <strong>Lists ▾</strong>,
+link, <code>[[</code> note link, image or file, table and emoji, <strong>Callout ▾</strong>, <strong>+ Insert ▾</strong>, your plugins&#39; buttons, <strong>⋯</strong> and
+<strong>Details</strong>. When the pane gets narrow, buttons fold from the right into <strong>⋯</strong>. A button&#39;s tooltip shows its key. Where
+the device has an on-device speech engine, a microphone button (<strong>Dictate</strong>) is added at the end of the row.</p>
+<p>Choose what the row shows, in which order, and what each dropdown lists in <strong>Settings ▸ Editor ▸ Toolbar buttons</strong>.
+The row is described in more detail in <a href="desktop-layout.html#the-toolbar-row">The desktop layout</a>.</p>
+<p>Select text and a smaller bar shows above it with the most used formatting; <code>Alt+F10</code> moves the focus into it. Turn it
+off in <strong>Settings ▸ Editor ▸ Options ▸ Show formatting on selection</strong>
+(<a href="desktop-layout.html#the-selection-bar">The selection bar</a>). <strong>Comment</strong> is a button of the same bar.</p>
+<p>On a phone, the toolbar is a row above the on-screen keyboard while you type: a <strong>/</strong> button for the slash menu, the
+buttons for the text or the list at the cursor, <strong>All tools</strong> (the whole toolbar in a sheet) and <strong>Hide keyboard</strong>.</p>
+<h2 id="the-slash-menu-and-block-actions">The slash menu and block actions</h2>
+<p><img src="../../files/wiki/1.0.0/content/images/editor-slash.png" alt="The slash menu open under a &quot;/&quot;, with a filter field and the Basic blocks: headings, quote, code block, table, divider."></p>
+<p>Type <code>/</code> at the start of a line, or after a space, and a menu of blocks opens at the cursor. Keep typing to filter it,
+move with <code>↑</code> and <code>↓</code>, and press <code>Enter</code> (or click) to insert; <code>Tab</code> goes to the next group and <code>Esc</code> closes the menu
+and keeps what you typed. On a phone it opens as a sheet above the keyboard bar. The groups are <strong>Recently used</strong>,
+<strong>Basic</strong>, <strong>Lists</strong>, <strong>Media</strong>, <strong>Embeds</strong>, <strong>Plugins</strong> and <strong>Snippets</strong> (your <a href="snippets.html">snippets</a>). The same list
+is behind <strong>+ Insert</strong> in the toolbar and <code>Ctrl+/</code>.</p>
+<p>Point at a line on a computer and two handles show in its margin. <strong>+</strong> (<strong>Add a block below</strong>) opens the same menu.
+<strong>⋮⋮</strong> (<strong>Block actions</strong>, also <code>Ctrl+Alt+/</code>) offers <strong>Turn into</strong>, <strong>Duplicate</strong>, <strong>Move up</strong>, <strong>Move down</strong>,
+<strong>Format code block</strong> on a code block, <strong>Copy link to heading</strong> on a heading, and <strong>Delete</strong>.</p>
+<h2 id="completion">Completion</h2>
+<p>A list opens as you type these; <code>Enter</code> takes the highlighted entry and <code>Esc</code> closes the list. <code>Ctrl+Space</code> opens it
+by hand.</p>
+<p>![Typing [<a href="../../files/wiki/1.0.0/content/images/editor-wikilink.png">Bu lists the note Budget and, below it, Create note &quot;Bu&quot;.</a></p>
+<ul>
+<li><strong>Note links.</strong> After <code>[[</code>, the titles of your notes, the ones you opened lately first. <code>#</code> after the title lists that
+note&#39;s headings, <code>#^</code> lists its lines (choosing <strong>Link to this line</strong> marks the line with an id), and <code>|</code> starts the
+alias. The last entry, <strong>Create note &quot;…&quot;</strong>, makes the note and keeps the link. A title with a character a link cannot
+hold is shown as <strong>Can&#39;t be linked</strong>.</li>
+</ul>
+<p>![Typing <a href="../../files/wiki/1.0.0/content/images/editor-alert.png">! at the start of a line lists the alert types: Note, Tip, Important, Warning, Caution and more, each with its colour.</a></p>
+<ul>
+<li><strong>Alerts.</strong> <code>[!</code> at the start of a line (or of a quote) lists the eleven alert types. Choosing one writes
+<code>&gt; [!TIP]</code>, for example, and puts the cursor on the alert&#39;s first line. The <a href="markdown.html#callouts-alerts">Markdown reference</a>
+has the syntax.</li>
+<li><strong>Code.</strong> After the opening fence of a code block, <code>```t</code> lists the languages the preview highlights. Inside
+the block, the language&#39;s own completion appears (CSS properties, HTML tags, the names in scope for JavaScript…).</li>
+<li><strong>Emoji.</strong> In a note, use the emoji button of the toolbar or <strong>Emoji</strong> in the slash menu (a phone uses its own
+keyboard&#39;s emoji). Typing <code>:</code> and a shortcode (<code>:ro</code>) completes in the small Markdown boxes, such as the comment box,
+not in the note itself.</li>
+</ul>
+<h2 id="find-and-replace">Find and replace</h2>
+<p><img src="../../files/wiki/1.0.0/content/images/editor-find.png" alt="The find bar open with the replace row, the Match case, Whole word and Regular expression buttons, the scope chips and a count &quot;2 of 2&quot;."></p>
+<p><code>Ctrl+F</code> opens find; <code>Ctrl+H</code> (or <code>Ctrl+Alt+F</code>) opens it with the replace row. With text selected, the selection
+becomes the query. <code>Enter</code> and <code>Shift+Enter</code> go to the next and the previous match, and <code>Esc</code> closes the bar.</p>
+<ul>
+<li><strong>Match case</strong> (<code>Alt+C</code>), <strong>Match whole word</strong> (<code>Alt+W</code>), <strong>Use regular expression</strong> (<code>Alt+R</code>), <strong>Preserve case</strong>
+(<code>Alt+P</code>) and <strong>Find in selection</strong> (<code>Alt+L</code>).</li>
+<li>The chips <strong>All</strong>, <strong>Text</strong>, <strong>Headings</strong>, <strong>Code</strong>, <strong>Links</strong> and <strong>Tasks</strong> limit the search to that part of the
+Markdown.</li>
+<li><strong>Replace</strong> changes the current match and <strong>Replace all</strong> changes them all. With a regular expression, <strong>Replace
+all</strong> first lists the matches (&quot;Replace N matches?&quot;) and waits for <strong>Replace all</strong> or <strong>Cancel</strong>.</li>
+<li><strong>Search in vault ↗</strong> takes the query to the search of every note (<code>Ctrl+Shift+F</code>).</li>
+</ul>
+<p>In the preview, Find searches the rendered text and cannot replace.</p>
+<h2 id="tabs-and-panes">Tabs and panes</h2>
+<p><img src="../../files/wiki/1.0.0/content/images/editor-panes.png" alt="Two note panes side by side, each with its own tab row, view switch and toolbar."></p>
+<p>Each open note is a tab. The tab&#39;s menu has <strong>Split right</strong>, <strong>Split down</strong>, <strong>Maximize pane</strong>, <strong>Restore panes</strong>,
+<strong>Pin tab</strong>, <strong>Move to the next pane</strong>, <strong>Rename…</strong> and <strong>Close tab</strong>. Drag a tab onto another pane to move it there, or
+to a pane&#39;s edge to split that side; a window holds up to four panes on the desktop and two on a tablet. <code>Ctrl+Alt+\</code>
+splits right and <code>Ctrl+Alt+Shift+\</code> splits down. <code>Ctrl+W</code> closes a tab, <code>Ctrl+Shift+T</code> reopens it and <code>Ctrl+Tab</code>
+moves to the next one (the web has <code>Alt</code> forms of some of these). Wrapping, pinned tabs and the <code>Ctrl+Tab</code> order are in
+<strong>Settings ▸ Editor ▸ Tabs</strong>. The full list is in <a href="keyboard-shortcuts.html#tabs-and-panes">Keyboard shortcuts</a>, and the
+layout in <a href="desktop-layout.html#split-panes">The desktop layout</a>.</p>
+<h2 id="the-markdown-map">The Markdown map</h2>
+<p><img src="../../files/wiki/1.0.0/content/images/editor-minimap.png" alt="The editor with a narrow map of the whole note at its right edge, and a tip naming the section under the pointer."></p>
+<p>The map is a small picture of the whole note along the editor&#39;s right edge. Click it or drag on it to scroll the note;
+the mouse wheel over it scrolls the editor, and pointing at it names the section under the pointer. It is on by default
+where the window is wide, off on a phone, and it hides on its own when the editor pane is too narrow for it, as in a
+split view. <strong>Settings ▸ Editor ▸ Markdown map</strong> turns it on or off, turns the section name off, and sets the width
+(48 to 160 px).</p>
+<h2 id="tables">Tables</h2>
+<p><img src="../../files/wiki/1.0.0/content/images/editor-table.png" alt="The cursor in a table: a bar above it with buttons to insert and delete rows and columns, align, and tidy the table."></p>
+<p>While the cursor is in a Markdown table, a bar shows above it with buttons to insert and delete rows and
+columns, to align a column left, centre or right, and <strong>Tidy table</strong>. <code>Tab</code> and <code>Shift+Tab</code> move between cells (and
+tidy the table), and <code>Tab</code> in the last cell adds a row. Each change is one undo
+step. Merged cells and captions belong to extended tables, see
+<a href="markdown.html#tables-merged-cells-and-captions">Tables: merged cells and captions</a>.</p>
+<p>In the preview, pointing at (or tapping) a cell shows a handle left of its row and one above its column with the same
+actions, and a <strong>+</strong> after the last row and column adds one.</p>
+<h2 id="links-and-paste">Links and paste</h2>
+<ul>
+<li><strong>Insert a link</strong> with the toolbar&#39;s link button or <code>Ctrl+K</code>; <code>[[</code> links to a note.</li>
+<li><strong>Paste a file or a screenshot</strong> and it is attached to the note, as with drag and drop: see <a href="media.html">Media</a>.</li>
+<li><strong>Paste a web link</strong> and, with <strong>Page titles for pasted links</strong> on (Settings ▸ Editor; off by default), it becomes
+<code>[Page title](url)</code> once the title is read. The paste is two undo steps, so one <code>Ctrl+Z</code> gives back the plain link,
+and the hint beside it offers <strong>Undo title</strong> and, for a YouTube or X link while embeds are on, <strong>Show as card</strong>. On the
+desktop app the app contacts the site of each pasted link to read its title; in the browser only links to apps are
+named. <code>Ctrl+Shift+V</code> pastes the plain text, and so does any paste inside code or a link.</li>
+</ul>
+<h2 id="comments">Comments</h2>
+<p>Select text and choose <strong>Comment</strong> in the selection bar, or press <code>Ctrl+Shift+M</code>. Comments sit beside the note, not in
+its Markdown. See <a href="comments.html">Comments</a>.</p>
+<h2 id="history">History</h2>
+<p>The <strong>History</strong> plugin (on by default) keeps the earlier versions of the open note. Run <strong>Show note history</strong> in the command
+palette (<code>Ctrl+Shift+P</code>) to show its panel, by default in the right sidebar (a section below the others; <strong>Give History its own tab</strong> puts it on a tab of its own). While you edit, a version of the earlier text is kept at most every ten minutes. Versions are grouped by day; choose one to compare it
+with the current text, side by side if you like. <strong>Copy</strong> copies the version, <strong>Restore this version</strong> puts it back
+(the text it replaces is kept as a version too, and <strong>Undo</strong> brings it back), and you can pick single lines to restore.
+<strong>Name this version</strong> gives it a name you can filter by. With the <strong>Git</strong> plugin on in a folder vault that is a git repository, its commits are listed too, and a filter
+picks <strong>Arkenda versions</strong> or <strong>Commits</strong>.</p>
+<p><img src="../../files/wiki/1.0.0/content/images/editor-history.png" alt="The History panel in the right sidebar listing four versions of the note under Today, with the diff of the selected one against the current text and the Restore this version button."></p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locais em Markdown simples. Grátis.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Produto</h2><ul>
+      <li><a href="../index.html#whats-new">Recursos</a></li>
+      <li><a href="../download.html">Baixar</a></li>
+      <li><a href="../../playground/">Experimente</a></li>
+      <li><a href="../changelog.html">Novidades</a></li>
+    </ul></div>
+    <div><h2>Desenvolvedores</h2><ul>
+      <li><a href="../plugins/index.html">Guia de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Sobre</h2><ul>
+      <li><a href="../privacy.html">Privacidade</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licença</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Relatar um problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versões no GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

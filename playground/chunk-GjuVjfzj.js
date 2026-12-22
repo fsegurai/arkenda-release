@@ -1,0 +1,1 @@
+import{Dn as W,Nn as _,Oa as I,Qo as ie,Ra as Ku,kn as j,ls as mn,wn as I$1,ya as Fh}from"./main-M2HRFGWF.js";var l=class t{list=_(j);paused=W();_document=I(mn);constructor(){Ku(()=>{let o=this.list().filter(e=>e.enabled);Fh(()=>I$1(this._document,o))})}static ɵfac=function(e){return new(e||t)};static ɵprov=ie({token:t,factory:t.ɵfac,providedIn:`root`})};export{l as t};

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sync between your devices · Arkenda</title>
+<meta name="description" content="Guides for using Arkenda.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prose.css">
+<link rel="alternate" hreflang="en" href="sync.html">
+<link rel="alternate" hreflang="es" href="../es/docs/sync.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/docs/sync.html">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Arkenda home"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html#whats-new">Features</a></li><li><a href="../index.html#platforms">Platforms</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Docs</a></li><li><a href="../download.html">Download</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Language: English"><span class="gl" aria-hidden="true"></span><span>EN</span></summary>
+  <ul>
+    <li><span class="lang" lang="en" aria-current="true">English</span></li>
+    <li><a class="lang" href="../es/docs/sync.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><a class="lang" href="../pt/docs/sync.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← All docs</a>
+  <article class="prose" lang="en">
+<h1 id="sync-between-your-devices">Sync between your devices</h1>
+<p>Arkenda syncs a vault between the devices you paired, with no account and no server of ours in the middle. Turn
+it on in <strong>Settings ▸ Sync &amp; data</strong> (its <strong>Set up sync</strong> guide names this device, turns sync on and leads to
+pairing), pair the other device with a code, and from then on the devices find each other
+on their own. This page says how they reach each other and what each path can see.</p>
+<h2 id="settings--sync--data">Settings ▸ Sync &amp; data</h2>
+<p>One page holds everything about sync; the longer parts have a page of their own, opened from a row:</p>
+<ul>
+<li><strong>Sync status:</strong> the status card (<strong>Sync off · no devices paired</strong>, or <strong>Syncing with 2 devices · last synced 2 min
+ago</strong>), the devices connected now with the path each one uses, and the <strong>Sync this vault with my devices</strong> switch.
+While nothing is paired, <strong>Set up sync</strong> guides you: name this device, turn on sync, pair a device.</li>
+<li><strong>Devices</strong> (a page of its own): <strong>This device</strong> (name, ID, where its keys are kept), <strong>Paired devices</strong>,
+<strong>Pair a device</strong> (a code, a QR code with its steps, devices nearby on the network, incoming requests) and <strong>Shared
+with you</strong>.</li>
+<li><strong>What syncs where:</strong> the vault (notes, notebooks, tags and attachments, with the statuses and snippets), appearance
+and shortcuts (they follow the vault when <strong>Same look on every device</strong> is on, in Settings ▸ Appearance), and what
+stays on this device: experiments, plugin profiles, the layout and the window.</li>
+<li><strong>Battery</strong> (the Android app): <strong>Save battery</strong>.</li>
+<li><strong>Cloud mirror</strong> (the apps) and <strong>Storage</strong>: each opens its own page with <strong>Manage</strong>.</li>
+<li><strong>LocalSend</strong> (the apps): see <a href="localsend.html">LocalSend</a>.</li>
+<li><strong>Export</strong> and <strong>Import</strong> of the vault.</li>
+<li><strong>Advanced</strong>, a fold at the end: <strong>Sync sources</strong> (devices, an external folder, the cloud mirror, with their state
+and actions), <strong>What this browser keeps</strong> (partial sync), <strong>Local network</strong> (the desktop app), <strong>Media on mobile
+data</strong>, <strong>Live presence</strong>, <strong>Connections over the internet</strong> (the apps) and <strong>Advanced</strong> (your own relay and STUN
+servers, the short code lookup server).</li>
+<li>Before sync is on, each section is still shown, says why it is inactive and offers <strong>Turn on sync</strong>.</li>
+<li>Old links still land on the right place: <code>/settings/devices#lan</code> opens the Advanced fold.</li>
+</ul>
+<h2 id="what-a-sync-brings-and-what-came-of-it">What a sync brings, and what came of it</h2>
+<p>When a device connects, the Sync status card shows what it brings to this device, and the device&#39;s row on
+Devices shows the same in one line:</p>
+<ul>
+<li><strong>Before and during:</strong> <strong>Notes: 12 / 40</strong> and <strong>Attachments: 3 / 9</strong>, with <strong>Attachment data: 1.2 MB of 4 MB</strong>,
+a progress bar, and what is arriving now (notes first, then attachments). The activity island shows the same
+numbers while the sync runs. Attachment sizes are known before their transfer starts (this device asks the other
+for them as it asks for the attachments; an older version of the app states each size only as its transfer
+starts). Notes are counted, never sized: a note has no size before it travels.</li>
+<li><strong>Notes changed: 3</strong> shows next to the notes when the sync also changed notes this device already had: an edit
+made on the other device, or a note created there while both were connected.</li>
+<li><strong>After:</strong> what was received, and every item that was not, with its reason: a note the other device no longer
+had, an attachment it does not have (it arrives once a device that has it connects), an attachment refused
+because it was damaged, too large or could not be stored, a change refused (outside what this device keeps, or
+from a read-only member), a connection that was lost, or a sync that stopped with an error.</li>
+</ul>
+<p>The numbers count <strong>what is missing on this device</strong>, not the size of the other device&#39;s vault: the notes the other
+device&#39;s copy of the vault adds here, and the attachments the notes reference that this device lacks. They come
+from the messages a sync already exchanges (plus one short question about the attachments&#39; sizes; no note is read to
+count it), and they belong to one connection: a new connection with the device replaces them. The last summary of
+each paired device is kept on this device only (never in the vault, never synced), so it shows again after a restart
+until the next connection; turning sync off clears them, and removing a device clears its own. A device with nothing
+to bring and nothing failed shows no line.</p>
+<h2 id="the-sync-status">The sync status</h2>
+<p>The status bar, the sync dot (phone and tablet) and the title bar show where sync stands, and the panel of the
+indicator says what it means. The states you will meet most:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>What it means</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Synced</strong></td>
+<td>Nothing is waiting to be exchanged.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Syncing · 12 left</strong></td>
+<td>A sync runs; the number is what is still to arrive or leave, notes and attachments.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Offline</strong></td>
+<td>Devices are paired but none is connected now. Your changes are kept and sent at the next connection.</td>
+<td><strong>Retry now</strong> dials every path at once.</td>
+</tr>
+<tr>
+<td><strong>No device reachable</strong></td>
+<td>Paired devices exist, but none answers.</td>
+<td>Open Arkenda on another device, or check that it is online.</td>
+</tr>
+<tr>
+<td><strong>Sync paused</strong></td>
+<td>You paused sync (for 1 hour, until tomorrow, or until you resume). Other devices keep syncing with each other.</td>
+<td><strong>Resume now</strong>.</td>
+</tr>
+<tr>
+<td><strong>Sync stopped</strong>, <strong>Update needed</strong>, <strong>Removed from sync</strong></td>
+<td>Sync stopped with an error; the panel says which, in plain words. A paired device runs another version, or this device was removed on another device.</td>
+<td><strong>Retry now</strong> when a new try can help, else <strong>Check devices</strong>.</td>
+</tr>
+<tr>
+<td><strong>Sync off</strong>, <strong>Sync on · no devices</strong>, <strong>This device only</strong></td>
+<td>Sync is off, nothing is paired yet, or the vault was never synced.</td>
+<td><strong>Turn on sync</strong>, <strong>Pair a device</strong>.</td>
+</tr>
+</tbody></table>
+<p>The panel of the status bar&#39;s indicator also names the path the sync runs on (<strong>Sync path: on this network</strong>,
+<strong>direct over the internet</strong>, <strong>through an internet relay</strong>, <strong>through the signaling relay</strong>, <strong>with a sync code</strong>
+or <strong>through your mirror</strong>), and keeps naming the last one between two syncs.</p>
+<p><strong>A device that goes away leaves the count within seconds.</strong> Connected devices send each other a tiny message when
+they have had nothing else to send for 5 s, and a device that hears nothing from the other for 20 s takes it for
+gone and closes the connection (it reconnects on its own when the other comes back). On battery or on mobile data
+the wait is 60 s and the message goes every 15 s, so a phone&#39;s radio can sleep; each device tells the other which
+wait it uses. The message is a few bytes and is never sent while a sync is exchanging anything else. A browser tab
+in the background tells the other devices at once that it now waits 5 minutes (a hidden tab&#39;s timers may run only
+once a minute), so it stays connected; when it is shown again it tells them its normal wait at once.</p>
+<h2 id="pairing-a-device-step-by-step">Pairing a device, step by step</h2>
+<p>While a pairing code is shown, the Devices page lists the steps, the one to do now in bold:</p>
+<ol>
+<li>On the other device, open <strong>Settings ▸ Sync &amp; data ▸ Devices</strong> and choose <strong>Pair a device ▸ Scan or paste a code from another device</strong>.</li>
+<li>Scan this QR code with it, or paste the code there.</li>
+<li>Over the internet only: paste the answer code the other device shows, then choose <strong>Connect</strong>. (On the same
+Wi-Fi there is no answer code.)</li>
+<li>On the same Wi-Fi: check that both screens show the same six digits, then confirm. Over the internet there are no
+digits to compare: the code itself carries a one-time secret that both devices must prove.</li>
+</ol>
+<p>The device that enters the code shows the same steps from its side: <strong>Show a code on this device</strong> on a paired device, scan
+or paste it and <strong>Continue</strong>, hand back the answer code if one appears, then (on the same Wi-Fi) compare the six digits.</p>
+<h3 id="a-short-code-instead-of-the-qr">A short code instead of the QR</h3>
+<p>On the desktop and Android apps, a pairing code also comes with a <strong>short code</strong> of eight letters and digits, like
+<code>K7Q2-9XMP</code>, shown big beside the QR code and the long code. On the new device (also the desktop or Android app),
+open <strong>Pair a device ▸ Scan or paste a code from another device</strong> and type it in the eight boxes. Spaces, dashes and
+lowercase are fine; the alphabet has no I, L, O or U, and an O is read as 0, an I or L as 1. Pasting a whole code
+into any box fills them all.</p>
+<ul>
+<li><strong>How it finds the other device.</strong> On the same network the new device looks for the code over the LAN first. If it
+does not find it there, it looks up a small sealed note that the showing device published for this code, which
+names the routes to reach it (a throwaway internet address made for this one code, never the device&#39;s own, and
+its LAN addresses), and connects to those. The note is readable only with the code, is cleared when the code ends,
+and lives for 5 minutes at most. By default it is kept on n0&#39;s public iroh server; to use your own, set
+<strong>Settings ▸ Sync &amp; data ▸ Advanced ▸ Advanced ▸ Short code lookup server</strong> (an <code>https://</code> address of an
+<code>iroh-dns-server</code>; empty means n0&#39;s).</li>
+<li><strong>The short code is not a password.</strong> It only finds the showing device. What proves that the right two devices are
+talking is the same as for a LAN pairing: the showing device shows <strong>Allow</strong> or <strong>Deny</strong>, and both screens show the
+same six digits. <strong>Confirm on the new device only if the other device really shows these same six digits.</strong> If the
+other device shows nothing, or different digits, choose <strong>Codes differ</strong>: someone else may have answered the
+code. Three denials or mismatches end the code on the showing device.</li>
+<li><strong>Where it works.</strong> The desktop and Android apps show and take short codes. The web and iOS have no iroh, so
+they show and take the long code and the QR only; typing a short code there says so. An older Arkenda (0.5.x)
+never shows a short code, and the long code and the QR work with every version.</li>
+<li><strong>When it does not.</strong> <em>No device is showing this code</em> means nothing answers to it: a typo, or the code ended; the
+same message appears when the lookup server cannot be reached. <em>Could not reach the device</em> means the code was
+found but the device did not answer. With no internet, an Android phone showing a code cannot be found (it does not
+announce itself on the network); a desktop shows a nameless announcement on the LAN and can be found there. In
+every case, use the QR code or the long code.</li>
+</ul>
+<h2 id="a-devices-connection-details">A device&#39;s connection details</h2>
+<p><strong>Connection details</strong>, in the <strong>…</strong> menu of each paired device on the Devices page, opens what this device knows about it:</p>
+<ul>
+<li><strong>Last sync:</strong> connected now, or when it was last seen.</li>
+<li><strong>Path:</strong> the one the connection uses now, or <strong>Not connected</strong>.</li>
+<li><strong>Ways to reach this device</strong> (the same network, direct, an internet relay, your signaling relay, your mirror), each
+<strong>Working</strong>, <strong>Not working</strong>, <strong>Not tried yet</strong> or <strong>Not available</strong>, with the reason in plain words — no relay is
+set up, the device has not shared its address yet, the connection was lost, the two devices run versions that
+cannot sync — and when the next try is. A reason with no words of its own still shows its code: a failure is
+never hidden.</li>
+<li><strong>Test connection:</strong> with the device connected, it measures a round trip (<strong>Answered in 42 ms · on this
+network</strong>); otherwise it tries every path now and says whether the device could be reached, the reasons staying
+in the list below it.</li>
+</ul>
+<h3 id="windows-firewall-blocks-this-computer">Windows Firewall blocks this computer</h3>
+<p>The first time Arkenda installed from the website (not the Microsoft Store) listens for your devices, Windows
+Defender Firewall asks whether to allow it. Closing or cancelling that window blocks Arkenda, and Windows does not
+ask again: your other devices then cannot reach this computer, and their health says so. While sync is on, the
+Devices page on Windows says <strong>Windows Firewall blocks incoming connections to Arkenda</strong> and offers:</p>
+<ul>
+<li><strong>Allow in firewall:</strong> Windows asks once for an administrator&#39;s permission, then Arkenda removes its own block
+rules and adds one rule, <strong>Arkenda</strong>, that lets it receive connections on every network. If you cancel that
+prompt, nothing changes and you can try again.</li>
+<li><strong>Open Windows Firewall settings:</strong> Windows&#39; own <strong>Allow an app through Windows Firewall</strong> page, to tick Arkenda
+for <strong>Private</strong> (and <strong>Public</strong>, if you sync on such networks) yourself.</li>
+</ul>
+<p>When Windows has no rule for Arkenda on the network you are on (you allowed it on Private networks only and joined a
+Public one, for example), the page says <strong>Windows Firewall has no rule that lets your other devices connect to Arkenda
+on this network</strong> instead, with the same two choices. Nothing shows when Windows Firewall is off for that network.</p>
+<p>The Microsoft Store version needs none of this: its package declares the rules.</p>
+<h2 id="the-paths-in-order">The paths, in order</h2>
+<p>Each device tries the paths below for each paired device, from the top, and keeps the first one that works.
+A session that is running is never dropped for a better path: a better one is taken when the current one fails,
+or at the next session.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>When it works</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Same network (LAN)</strong></td>
+<td>Both devices on the same Wi-Fi or wired network.</td>
+<td>The apps (desktop, Android). A browser can&#39;t use it.</td>
+</tr>
+<tr>
+<td><strong>iroh, direct</strong></td>
+<td>Over the internet, when the two networks let a direct connection through (hole punching).</td>
+<td>The apps.</td>
+</tr>
+<tr>
+<td><strong>iroh, through a relay</strong></td>
+<td>Over the internet, when no direct connection gets through; see <a href="#relays">Relays</a>.</td>
+<td>The apps.</td>
+</tr>
+<tr>
+<td><strong>WebRTC through your signaling relay</strong></td>
+<td>Only when you added a relay of your own (Settings ▸ Sync &amp; data ▸ Advanced ▸ Advanced).</td>
+<td>The apps and the browser.</td>
+</tr>
+<tr>
+<td><strong>Your S3 mirror, store-and-forward</strong></td>
+<td>When you set up a mirror and the other device is offline; see <a href="#the-s3-mirror">The mirror</a>.</td>
+<td>The apps.</td>
+</tr>
+</tbody></table>
+<ul>
+<li>The apps try the same network first, iroh 3 s later, and your signaling relay 10 s after that, only for a
+device iroh may not reach. A browser has only the signaling relay (or a code), so it starts there.</li>
+<li>When a path fails, the device tries again after a random wait that grows up to 30 s, and starts over at once
+after a success, when the network comes back, when the device wakes or when the app comes to the front.
+On a phone with a low battery it waits longer.</li>
+<li>Settings ▸ Sync &amp; data ▸ Devices shows the path each device is on, such as <strong>Connected · on this network</strong> or
+<strong>through an internet relay</strong>; the status card lists the devices connected now with theirs.</li>
+<li>A change that was half sent when the network dropped carries on from where it stopped: a note&#39;s text is merged,
+never sent twice, and a large file resumes from its last piece.</li>
+</ul>
+<h2 id="relays">Relays</h2>
+<ul>
+<li><strong>iroh&#39;s relays are public, and on by default.</strong> They are run by n0, the makers of iroh, and the apps use them
+only when two devices can&#39;t connect directly. A relay passes on encrypted traffic; it can&#39;t read it.</li>
+<li><strong>Router port mapping</strong> (Settings ▸ Sync &amp; data ▸ Advanced ▸ Connections over the internet, with <strong>Allow router port mapping</strong>) lets this device ask your router to
+open one port while sync runs, so more connections are direct. Off: no port is opened, and devices still
+connect, sometimes through a relay. It applies to this device only.</li>
+<li><strong>The short code lookup server</strong> is optional too: by default a short code&#39;s sealed note is published on n0&#39;s
+public iroh server (<code>dns.iroh.link</code>) only while the code is shown. It sees that a note appeared and was read, and
+the two addresses that did it, but not what the note says.</li>
+<li><strong>Your own signaling relay</strong> is optional. It only helps two devices find each other; the notes then travel over
+the direct WebRTC connection. The apps reach only the relays built into them.</li>
+</ul>
+<h2 id="pairing-carries-the-route">Pairing carries the route</h2>
+<p>Pairing proves the two devices trust each other, and it also hands over each device&#39;s iroh address. So two
+devices paired once on the same Wi-Fi find each other later on different networks, with no relay of your own and
+no new code. The address is only a hint: trust still comes from the pairing and from each session&#39;s handshake.</p>
+<h2 id="the-s3-mirror">The S3 mirror</h2>
+<p>When you set up an S3 mirror (your own bucket), it does two jobs:</p>
+<ul>
+<li><strong>A backup of your files</strong> for a folder vault.</li>
+<li><strong>Store-and-forward:</strong> each device also leaves its changes in the bucket, sealed and signed, in a hidden folder
+(<code>.arkenda-sync/</code>). A device that was offline reads them when it comes back and merges them, even when the
+device that wrote them is off by then. The log is compacted, so it doesn&#39;t grow without bound.</li>
+</ul>
+<p><strong>Notes travel by one channel.</strong> While sync runs, notes reach your other devices only through sync (live, or the
+store-and-forward log); the file mirror then only backs them up and never pulls a note from the bucket over the
+one you have. That keeps a note from arriving twice, with doubled text or a conflict copy.</p>
+<h3 id="set-up-a-bucket">Set up a bucket</h3>
+<p>The mirror lives in <strong>Settings ▸ Sync &amp; data ▸ Cloud mirror</strong> (choose <strong>Manage</strong>; the apps, for a folder vault). Fill in where the
+bucket is and an access key that may read and write there, then <strong>Set up the mirror</strong>. The secret access key goes
+once to your system&#39;s keychain and is never shown again. <strong>Test the connection</strong> tells you whether the bucket
+answers and whether the provider enforces safe writes and deletes; if it ignores them (Backblaze B2 does), turn on
+the conditional writes option and save.</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Endpoint</th>
+<th>Region</th>
+<th>Also</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Amazon S3</td>
+<td><code>https://s3.&lt;region&gt;.amazonaws.com</code></td>
+<td>your bucket&#39;s, for example <code>us-east-1</code></td>
+<td>A bucket name with dots or capitals needs path-style addresses.</td>
+</tr>
+<tr>
+<td>Cloudflare R2</td>
+<td><code>https://&lt;account&gt;.r2.cloudflarestorage.com</code></td>
+<td><code>auto</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Backblaze B2</td>
+<td><code>https://s3.&lt;region&gt;.backblazeb2.com</code></td>
+<td>the one in the endpoint, for example <code>us-west-004</code></td>
+<td>Turn on &quot;The provider ignores conditional writes&quot;.</td>
+</tr>
+<tr>
+<td>Wasabi</td>
+<td><code>https://s3.&lt;region&gt;.wasabisys.com</code></td>
+<td>your bucket&#39;s, for example <code>us-east-1</code></td>
+<td></td>
+</tr>
+<tr>
+<td>MinIO (your own server)</td>
+<td><code>http://192.168.1.10:9000</code> or an <code>https</code> address</td>
+<td>any, for example <code>us-east-1</code></td>
+<td>Turn on path-style addresses. <code>http</code> is accepted only for <code>localhost</code> and private-network addresses; link-local and cloud-metadata addresses (169.254.x.x) are always refused.</td>
+</tr>
+</tbody></table>
+<p>Other S3-compatible services work the same way. The endpoint is only <code>scheme://host[:port]</code>: the bucket and the
+folder in it go in their own fields.</p>
+<p><strong>Turn it on.</strong> Setting up does not start mirroring. <strong>Mirror in the background</strong> (on this device only) runs a pass
+now and then one every 5 minutes. It is off until you turn it on (this switch, on the mirror page); pausing the mirror under <strong>Sync sources</strong> (Settings ▸ Sync &amp; data ▸ Advanced) stops it for that vault.</p>
+<p><strong>Encryption.</strong> A new mirror is encrypted unless you turn it off: the bucket then keeps only encrypted objects and
+names. Before anything is created, the page shows your <strong>recovery code</strong> and waits until you confirm that you saved
+it (&quot;I saved it: set up the mirror&quot;). It is the only copy of the key, so nothing is set up, and no key is made, until
+you confirm; closing the page first loses nothing. With encryption off the bucket keeps normal files and names, and
+the page says so.</p>
+<p><strong>A new device.</strong> The key travels only as the recovery code; paired devices do not hand it over. On the new device
+open the same vault and either set up the mirror with the same bucket and choose <strong>Recovery code</strong>, or, for a
+mirror already set up, open <strong>Encryption</strong> and enter the code under <strong>Use the recovery code</strong>. A typo in the code is
+refused, and a key you already hold is never replaced.</p>
+<p><strong>The delete guard.</strong> When a pass finds that more than 20% of the files (with at least 10 files) are gone on one
+side, it holds the deletes back and says &quot;Held back for safety&quot;. Nothing is deleted until you confirm with <strong>Delete
+them</strong>; files deleted on this device go to the trash.</p>
+<p><strong>Wi-Fi only (phones).</strong> Turn on <strong>Wi-Fi only</strong> on the Cloud mirror page and passes nobody asked for wait while the
+phone reports mobile data or a metered network; the page says &quot;Waiting for Wi-Fi&quot;. <strong>Sync now</strong> still runs. If the
+phone cannot tell what the network is, the pass runs.</p>
+<p><strong>If the clock is off.</strong> A server refuses requests signed with a clock that is far from its own. The page then
+says &quot;This device&#39;s clock differs from the server&#39;s. Correct the time and try again.&quot;, not that the credentials are
+wrong.</p>
+<p><strong>What stays in the bucket.</strong> Removing the mirror only forgets it on this device: its settings, the secret access
+key and the key. The objects already in the bucket, including the hidden <code>.arkenda-sync/</code> folder, are not deleted,
+and Arkenda offers no automatic delete. With the recovery code the bucket can be opened again.</p>
+<h2 id="localsend">LocalSend</h2>
+<p><strong>LocalSend</strong> (Settings ▸ Sync &amp; data, the desktop app and Android; off until you turn it on) exchanges notes, files
+and texts with the <a href="https://localsend.org">LocalSend</a> apps on the same network. It is not sync: nothing of your vault
+goes out unless you send it, and nothing comes in unless you accept it. The <a href="localsend.html">LocalSend guide</a> covers
+receiving, sending, the PIN and what it sends where.</p>
+<h2 id="transfers">Transfers</h2>
+<p><strong>Settings ▸ Sync &amp; data ▸ Transfers</strong> lists the audio, video and other large files this device is moving: uploads to and downloads from your S3 mirror, and files fetched from your other devices. It is a list of what is happening; it doesn&#39;t start anything by itself.</p>
+<ul>
+<li><strong>In progress:</strong> each file with its size and a progress bar. <strong>Pause</strong> holds a mirror upload or download at its next piece and leaves it alone until you press <strong>Resume</strong>. <strong>Cancel</strong> stops a file that is coming from another device, and it isn&#39;t asked for again until the next connection. A button appears only where Arkenda can really do it, so a file can show none.</li>
+<li><strong>Failed:</strong> a file that stopped with an error, with why. <strong>Retry</strong> runs the next mirror pass or asks your devices again. Arkenda also waits longer between tries when a destination keeps failing, so a mirror that is down isn&#39;t hammered.</li>
+<li><strong>Skipped for size:</strong> files that stay where they are because they are over a size limit, with the reason (&quot;Larger than this device&#39;s limit&quot; or &quot;Larger than the other device&#39;s limit&quot;) and a link to <strong>Media size limits</strong>.</li>
+<li><strong>Finished:</strong> what moved lately; <strong>Clear finished</strong> empties it.</li>
+</ul>
+<p>While files move, the activity island shows a <strong>Transfers</strong> entry with their combined progress; it opens this list. The list stays on this device (it never syncs and never enters your vault or the mirror), keeps the last week, and shows a transfer that was running when Arkenda closed as failed.</p>
+<p><strong>A large upload to your S3 mirror continues after a restart.</strong> Arkenda keeps, on this device only, the multipart upload it started, the parts already stored and the few encrypted bytes that straddle the last part (never a key). The next pass asks the bucket which parts it holds, checks that they are the ones Arkenda sent, and sends only the rest, so a 20 GiB video closed at 90 % does not start over. If the bucket no longer knows the upload, its parts differ, or the file changed in between, that file simply uploads again from the start. Pausing a transfer keeps its parts too. Uploads that a crashed run left in the bucket for over a week are cleaned up on a later pass. Where a mirror cannot resume (a provider that needs the emulated conditional writes), a restart still sends the file again.</p>
+<h2 id="media-size-limits">Media size limits</h2>
+<p><strong>Settings ▸ Sync &amp; data ▸ Media size limits</strong> sets, per device, how large a file of audio, video or any other type may be. Images keep their own limits (10 MB synced, 50 MB kept).</p>
+<ul>
+<li><strong>Largest file this device keeps:</strong> 2 GiB (the default), 4, 8 or 16 GiB. A larger file is refused when you add it. Lowering the limit never removes a file you already keep.</li>
+<li><strong>Largest file this device syncs:</strong> 100 MiB, 500 MiB (the default), 1, 2, 4, 8 or 16 GiB. A file over it stays on the device that holds it. A device never syncs more than it keeps.</li>
+<li><strong>A file syncs only when it fits both devices&#39; limits.</strong> Each device tells the other its sync limit when they connect, so a file over either one is never sent, and the <strong>Skipped for size</strong> list of Transfers says whose limit it was. A device on an older version counts as 500 MiB, which is what it has.</li>
+<li><strong>Files over 4 GiB</strong> sync between two devices of this version, up to 16 GiB and within both limits: the devices first agree on the file&#39;s list of pieces, checked as a whole, and send nothing until it matches. With a device on an older version, a file of more than 4,096 MiB stays where it is, whatever the limits say.</li>
+</ul>
+<p>The choices are not synced: each device has its own.</p>
+<h2 id="previews-of-audio-and-video">Previews of audio and video</h2>
+<p>The poster of a video and the waveform of a sound travel with the file&#39;s entry, even when the file itself does not (it is
+very large, or <strong>Sync media on Wi-Fi only</strong> holds it back), so the other device shows a preview of what it has not
+fetched yet. They go to the S3 mirror beside the file&#39;s entry, encrypted like it. They are small and checked on arrival;
+a device on an older version simply does not receive them, and its sync is unchanged.</p>
+<h2 id="media-on-mobile-data">Media on mobile data</h2>
+<p><strong>Sync media on Wi-Fi only</strong> (Settings ▸ Sync &amp; data ▸ Advanced ▸ Media on mobile data) is a switch per device:</p>
+<ul>
+<li><strong>On:</strong> audio and video travel only on Wi-Fi. On mobile data, or on a network the device can&#39;t name, they wait,
+and they leave as soon as the device is on Wi-Fi again.</li>
+<li><strong>Off:</strong> they also use mobile data.</li>
+<li>Images and note text always travel. The switch applies to sync and to the S3 mirror.</li>
+</ul>
+<h2 id="sync-in-the-background-phones">Sync in the background (phones)</h2>
+<p><strong>Save battery</strong> (Settings ▸ Sync &amp; data ▸ Battery) is a switch on the Android app only, for this
+device only, and it is on until you turn it off. Desktop and browsers have no such switch: their sync runs as before.</p>
+<ul>
+<li><strong>On:</strong> when Arkenda goes to the background, sync pauses: connections to your devices close, nothing is dialed,
+the internet endpoint (its relay connection and router port mapping) and the search for devices on this network
+(and the Wi-Fi lock it needs) stop, and the S3 mirror is no longer checked. Your edits are still saved on the
+phone and wait to be sent; changes not yet uploaded to your mirror are sent once on the way out. When you open
+Arkenda again, everything starts again and a sync runs at once. A pause in the middle of a transfer loses
+nothing and brings nothing twice: what was cut is sent at the next sync, a half-received file is never shown, and
+a large file goes on from where it stopped when you come back within 10 minutes. A pairing code still on screen keeps sync running until the code ends.</li>
+<li><strong>Off:</strong> sync keeps running in the background for as long as Android lets the app run, which uses more battery.</li>
+</ul>
+<h2 id="what-stays-end-to-end">What stays end-to-end</h2>
+<ul>
+<li><strong>Everything sync sends</strong> (note changes, files, media, live or through the store-and-forward log) is encrypted on
+the device that sends it and decrypted only on your paired devices. No relay (iroh&#39;s or yours) and no bucket can
+read it.</li>
+<li><strong>The store-and-forward log</strong> is sealed with the vault key and signed by the device that wrote it; a device
+opens frames only from devices it paired and hasn&#39;t removed, and skips a frame that was changed.</li>
+<li><strong>What others see:</strong> a relay sees that two addresses talk, when and how much; your bucket sees file names under
+<code>.arkenda-sync/</code> (a vault id, a device id, a sequence number), sizes and times. The backed-up files are
+encrypted only when the mirror is (its <strong>Encrypted</strong> switch, with a recovery code); otherwise the bucket keeps
+normal files and names. The <strong>Sync sources</strong> (Settings ▸ Sync &amp; data ▸ Advanced) list what this device contacts.</li>
+</ul>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Local-first notes in plain Markdown. Free to use.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Product</h2><ul>
+      <li><a href="../index.html#whats-new">Features</a></li>
+      <li><a href="../download.html">Download</a></li>
+      <li><a href="../playground/">Playground</a></li>
+      <li><a href="../changelog.html">Changelog</a></li>
+    </ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../plugins/index.html">Plugin guide</a></li>
+      <li><a href="../plugins/api.html">Plugin API</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></li>
+    </ul></div>
+    <div><h2>About</h2><ul>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">License</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Releases on GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

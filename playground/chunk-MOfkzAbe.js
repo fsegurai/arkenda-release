@@ -1,0 +1,1 @@
+import{na as A}from"./main-M2HRFGWF.js";var o=new A(`ARKENDA_SCREEN_CAPTURE`,{providedIn:`root`,factory:()=>null});var e=new A(`ARKENDA_DISPLAY_CAPTURE`,{providedIn:`root`,factory:()=>null});export{o as n,e as t};

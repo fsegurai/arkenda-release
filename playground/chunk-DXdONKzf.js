@@ -1,0 +1,1 @@
+import{na as A}from"./main-M2HRFGWF.js";var n=new A(`ARKENDA_MCP_HOST`,{providedIn:`root`,factory:()=>null});export{n as t};

@@ -1,0 +1,1 @@
+var t=null;function l(e,n){t={noteId:e,needle:n,at:Date.now()}}function r(e){let n=t;return!n||n.noteId!==e?null:(t=null,Date.now()-n.at<=1e4?n.needle:null)}export{r as n,l as t};

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Read aloud and dictation · Arkenda</title>
+<meta name="description" content="Guias para usar o Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/read-aloud-and-dictation.html">
+<link rel="alternate" hreflang="es" href="../../es/docs/read-aloud-and-dictation.html">
+<link rel="alternate" hreflang="pt-BR" href="read-aloud-and-dictation.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Início do Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Recursos</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guias</a></li><li><a href="../download.html">Baixar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Português (Brasil)"><span class="gl" aria-hidden="true"></span><span>PT</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/read-aloud-and-dictation.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><a class="lang" href="../../es/docs/read-aloud-and-dictation.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><span class="lang" lang="pt-BR" aria-current="true">Português (Brasil)</span></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todos os guias</a><p class="notice" lang="pt-BR">Esta página está disponível apenas em inglês.</p>
+  <article class="prose" lang="en">
+<h1 id="read-aloud-and-dictation">Read aloud and dictation</h1>
+<p>Arkenda can read a note to you (<strong>Read aloud</strong>) and type what you say into a note (<strong>Dictate</strong>). Both use your
+device&#39;s own speech engine, in the app&#39;s language, and <strong>neither sends audio or text to a speech service</strong>. Where
+the device has no on-device engine, the action is not offered.</p>
+<h2 id="read-aloud">Read aloud</h2>
+<p><strong>Read aloud</strong> reads the text you selected, or the whole note when nothing is selected. Run it from the command
+palette or from a note&#39;s <strong>…</strong> menu. The front matter and code blocks are left out, and the Markdown marks are not
+spoken: a link reads as its text and a picture as its description.</p>
+<ul>
+<li>A small player bar shows while it reads (<strong>Reading aloud · 3 of 40</strong>), with <strong>Play</strong>/<strong>Pause</strong> and <strong>Stop</strong>.
+<strong>Escape</strong> stops too, unless a dialog or menu is open and takes that Escape.</li>
+<li>Arkenda reads one sentence or two at a time. <strong>Pause</strong> stops the sentence being spoken, and <strong>Play</strong> reads that
+sentence again from its start.</li>
+<li>If a sentence fails, reading stops and a message tells you why: <strong>This device has no voice for this language.
+Add one in the system&#39;s speech settings.</strong>, or <strong>Reading aloud stopped: the system&#39;s voice did not answer.</strong></li>
+</ul>
+<h3 id="voice-and-language">Voice and language</h3>
+<p>Arkenda reads in the app&#39;s language (for example <code>es-CR</code>). It uses a voice installed on your device for exactly that
+language, else one for the same base language (<code>es</code>), and the system&#39;s default voice among them first. A voice that
+needs the internet is never used.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What reads</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Linux desktop</td>
+<td>speech-dispatcher (<code>spd-say</code>) where it is installed, else the voices the window&#39;s engine has</td>
+</tr>
+<tr>
+<td>Windows desktop</td>
+<td>The voices of Windows&#39; own speech settings</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Android&#39;s text-to-speech, with the voices installed on the phone</td>
+</tr>
+<tr>
+<td>The web</td>
+<td>The on-device voices of your browser</td>
+</tr>
+</tbody></table>
+<p>When none of these answers, Read aloud is not offered.</p>
+<h2 id="dictate">Dictate</h2>
+<p><strong>Dictate</strong> types what you say at the cursor of the open note. Start it from the <strong>Dictate</strong> button (a microphone,
+at the end of the toolbar row), or from the command palette. While it listens, the words you are saying show at the
+cursor, and each finished phrase is inserted there as one undo step.</p>
+<ul>
+<li>Press the button or run <strong>Dictate</strong> again, or press <strong>Escape</strong> in the editor, to stop. What was heard is still
+inserted. Silence also ends it (<strong>Nothing was heard. Dictation stopped.</strong>).</li>
+<li>Switching notes or closing the editor ends it, and a note you cannot edit does not offer it.</li>
+<li>The first time, your system or browser asks to use the microphone. If you refuse, you get <strong>Dictation could not
+use the microphone. Allow it and try again.</strong></li>
+</ul>
+<h3 id="language-and-the-speech-model">Language and the speech model</h3>
+<p>Arkenda dictates in the app&#39;s language, and tries a few close variants when the device lacks that exact one:
+English also tries <code>en-GB</code>; Spanish tries <code>es-ES</code>, <code>es-US</code>, <code>es-MX</code> and <code>es-419</code>; Portuguese uses <code>pt-BR</code>.</p>
+<p>When the device can download the language&#39;s speech model but does not have it yet, a message says <strong>Dictation needs
+this language&#39;s speech model on this device.</strong> with a <strong>Download</strong> button. After the download, dictation starts
+again. If no model is available, you get <strong>This device cannot dictate in this language.</strong></p>
+<h3 id="where-it-works">Where it works</h3>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Dictation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The web</td>
+<td>In browsers whose speech recognition can run on the device (Chrome&#39;s on-device mode). Other browsers have no <strong>Dictate</strong>.</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Android 12 and later with an on-device recognizer. Model downloads are offered on Android 13 and later.</td>
+</tr>
+<tr>
+<td>Desktop app</td>
+<td>Not offered for now.</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td>Not offered.</td>
+</tr>
+</tbody></table>
+<p>Arkenda never starts a recognizer that could send audio to the vendor&#39;s cloud: if the browser or phone cannot
+promise the audio stays on the device, there is no <strong>Dictate</strong> at all.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="editor.html">The editor</a> and its toolbar, where the microphone button lives.</li>
+<li><a href="desktop-layout.html#reading-aloud">The desktop layout</a> and <a href="phone-and-tablet.html">Phone and tablet</a> for the player
+bar on each.</li>
+</ul>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locais em Markdown simples. Grátis.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Produto</h2><ul>
+      <li><a href="../index.html#whats-new">Recursos</a></li>
+      <li><a href="../download.html">Baixar</a></li>
+      <li><a href="../../playground/">Experimente</a></li>
+      <li><a href="../changelog.html">Novidades</a></li>
+    </ul></div>
+    <div><h2>Desenvolvedores</h2><ul>
+      <li><a href="../plugins/index.html">Guia de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Sobre</h2><ul>
+      <li><a href="../privacy.html">Privacidade</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licença</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Relatar um problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versões no GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

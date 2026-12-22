@@ -1,0 +1,1 @@
+import{n as f,t as Q}from"./chunk-rfoAms1W.js";import"./chunk-DxIjhIPS.js";import"./chunk-MOfkzAbe.js";import"./chunk-CG4OQoQ1.js";import"./chunk-DWKK90X0.js";import"./main-M2HRFGWF.js";export{Q as installScreenRecording};

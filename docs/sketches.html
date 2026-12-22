@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Live sketches · Arkenda</title>
+<meta name="description" content="Guides for using Arkenda.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prose.css">
+<link rel="alternate" hreflang="en" href="sketches.html">
+<link rel="alternate" hreflang="es" href="../es/docs/sketches.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/docs/sketches.html">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Arkenda home"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html#whats-new">Features</a></li><li><a href="../index.html#platforms">Platforms</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Docs</a></li><li><a href="../download.html">Download</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Language: English"><span class="gl" aria-hidden="true"></span><span>EN</span></summary>
+  <ul>
+    <li><span class="lang" lang="en" aria-current="true">English</span></li>
+    <li><a class="lang" href="../es/docs/sketches.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><a class="lang" href="../pt/docs/sketches.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← All docs</a>
+  <article class="prose" lang="en">
+<h1 id="live-sketches">Live sketches</h1>
+<p>With <strong>Live sketches</strong> on, a fenced block whose language is <code>p5</code> or <code>three</code> gets a card under its code with a <strong>Run</strong>
+button. The sketch runs only after you press it. It is an option that is off by default and is kept on this device
+only: turn it on in <strong>Settings ▸ Editor ▸ Live sketches</strong>.</p>
+<h2 id="run-and-stop">Run and Stop</h2>
+<ul>
+<li><strong>Run</strong> starts the sketch in a frame under the block; the button becomes <strong>Stop</strong>, which removes the frame.</li>
+<li>One sketch runs at a time: pressing Run on another block stops the first one.</li>
+<li>A sketch pauses when its card scrolls out of view or the window is hidden, and continues when it is back. If the
+window stays hidden for 15 minutes the sketch is stopped to give its memory back.</li>
+<li>The line beside the button shows the frame rate, &quot;Paused&quot;, or why a sketch stopped.</li>
+<li>Insert ▸ <strong>p5.js sketch</strong> and <strong>three.js sketch</strong> add a starter block.</li>
+<li>If the first line of a sketch is a <code>//</code> comment, it names the canvas for screen readers.</li>
+</ul>
+<h2 id="three-examples">Three examples</h2>
+<p>A bouncing circle with p5:</p>
+<pre><code class="language-markdown">```p5
+// A circle bouncing between the walls
+let x = 50;
+let speed = 3;
+
+function setup() {
+  createCanvas(300, 150);
+}
+
+function draw() {
+  background(245);
+  x += speed;
+  if (x &lt; 20 || x &gt; width - 20) speed = -speed;
+  circle(x, height / 2, 40);
+}
+```
+</code></pre>
+<p>A pointer trail with p5:</p>
+<pre><code class="language-markdown">```p5
+// A trail that follows the pointer
+function setup() {
+  createCanvas(300, 150);
+  background(245);
+}
+
+function draw() {
+  noStroke();
+  fill(59, 130, 246, 80);
+  circle(mouseX, mouseY, 16);
+}
+```
+</code></pre>
+<p>A turning cube with three:</p>
+<pre><code class="language-markdown">```three
+// A blue cube that turns
+import * as THREE from &#39;three&#39;;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(320, 200);
+document.body.append(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf5f5f5);
+const camera = new THREE.PerspectiveCamera(50, 320 / 200, 0.1, 100);
+camera.position.set(2, 2, 3);
+camera.lookAt(0, 0, 0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.5), new THREE.DirectionalLight(0xffffff, 2));
+const cube = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ color: 0x3b82f6 }));
+scene.add(cube);
+
+renderer.setAnimationLoop(() =&gt; {
+  cube.rotation.y += 0.01;
+  renderer.render(scene, camera);
+});
+```
+</code></pre>
+<h2 id="what-the-sandbox-allows-and-what-it-does-not">What the sandbox allows, and what it does not</h2>
+<p>A sketch is code, and notes sync between your devices, so it never runs by itself and it runs in a closed frame.</p>
+<ul>
+<li><strong>It cannot</strong> reach the app, your vault, your notes, cookies or storage; use your camera or microphone, or load a script from anywhere. WebRTC, WebSocket, EventSource and <code>sendBeacon</code> are removed from the frame.</li>
+<li><strong>It can</strong> draw, animate, run its own code and use the p5.js or three.js library that comes with Arkenda
+(nothing is downloaded; after the first run it also works offline).</li>
+<li><strong>One limit, said plainly:</strong> a sketch cannot read anything over the network, but it can still send the frame to
+a page of an address the app already allows (an embed host such as YouTube or X, and on the desktop app any port of
+<code>127.0.0.1</code>, where the app&#39;s own media server answers). That sends a request; it cannot read the answer. Run only sketches you trust,
+as you would with any code, and keep the switch off if you do not use sketches.</li>
+<li>It has no memory or canvas-size limit of its own: a sketch that asks for too much can be stopped by the system.</li>
+</ul>
+<h2 id="not-responding">Not responding</h2>
+<p>The frame sends a heartbeat every second. If a sketch that is in view and running sends none for about 5 seconds
+(for example a loop that never ends), the card says <strong>Not responding. Stop it to close the sketch.</strong> Press <strong>Stop</strong>
+and the frame is removed. Where the system runs the frame on the same thread as the app, a loop that never ends
+freezes the app too and nothing can recover it until the loop is closed or you quit; this is why the feature is off
+by default. Motion settings (Settings ▸ Appearance ▸ Motion) do not stop a running sketch: only Stop does.</p>
+<h2 id="sizes">Sizes</h2>
+<p>The libraries ship with the app, even where the feature stays off: p5.js is about 1.0 MB and three.js about 2.1 MB
+(two files, not minified). They are read only when you press Run. p5.js is under the LGPL-2.1 and three.js under the
+MIT licence; their notices are in Settings ▸ About.</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Local-first notes in plain Markdown. Free to use.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Product</h2><ul>
+      <li><a href="../index.html#whats-new">Features</a></li>
+      <li><a href="../download.html">Download</a></li>
+      <li><a href="../playground/">Playground</a></li>
+      <li><a href="../changelog.html">Changelog</a></li>
+    </ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../plugins/index.html">Plugin guide</a></li>
+      <li><a href="../plugins/api.html">Plugin API</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></li>
+    </ul></div>
+    <div><h2>About</h2><ul>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">License</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Releases on GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

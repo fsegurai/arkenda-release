@@ -1,0 +1,1 @@
+import{J as pt}from"./chunk--WwHItoI.js";var a=3;function v(t,i=a){let r=t.filter(e=>e.title!==``).slice(0,i).map(e=>e.title);return{names:r,more:t.length-r.length}}var o=class extends Error{constructor(s){super(`${s.length} open notes are not saved`);this.notes=s;this.name=`UnsavedNotesError`}notes};pt.define();export{v as n,o as t};

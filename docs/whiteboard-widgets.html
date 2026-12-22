@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Whiteboard widgets, media and templates · Arkenda</title>
+<meta name="description" content="Guides for using Arkenda.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prose.css">
+<link rel="alternate" hreflang="en" href="whiteboard-widgets.html">
+<link rel="alternate" hreflang="es" href="../es/docs/whiteboard-widgets.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/docs/whiteboard-widgets.html">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Arkenda home"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html#whats-new">Features</a></li><li><a href="../index.html#platforms">Platforms</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Docs</a></li><li><a href="../download.html">Download</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Language: English"><span class="gl" aria-hidden="true"></span><span>EN</span></summary>
+  <ul>
+    <li><span class="lang" lang="en" aria-current="true">English</span></li>
+    <li><a class="lang" href="../es/docs/whiteboard-widgets.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><a class="lang" href="../pt/docs/whiteboard-widgets.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← All docs</a>
+  <article class="prose" lang="en">
+<h1 id="whiteboard-widgets-media-and-templates">Whiteboard widgets, media and templates</h1>
+<h2 id="insert-menu">Insert menu</h2>
+<p>The <strong>Insert</strong> button of the dock (the last entry of its flyout, &quot;Search everything to insert…&quot;), or the command
+palette&#39;s <strong>Whiteboard: Insert…</strong>, lists everything a board can add in one searchable menu: shapes, media, cards,
+widgets, diagrams, a mind map, a comment on the selection (when comments are on) and the templates, each with a small
+preview of what it places. The <strong>Diagrams</strong> group holds <strong>Mermaid diagram</strong> and four ready-made presets: <strong>Database</strong>,
+<strong>Server</strong>, <strong>Browser</strong> and <strong>Device</strong>.</p>
+<h2 id="emoji-icons-and-your-shape-library">Emoji, icons and your shape library</h2>
+<ul>
+<li><strong>Insert an emoji or icon</strong> (palette: <strong>Whiteboard: Insert emoji or icon</strong>) searches the <strong>Icons</strong> and <strong>Emoji</strong> lists; <strong>Enter</strong>
+places the one you picked in the middle of the view.</li>
+<li><strong>Save selection to library</strong> keeps the selected shapes as a reusable shape, and <strong>Insert from library</strong> searches your
+saved shapes (type a name to rename or delete one). The library is the same on every device, and boards that already
+use a shape keep their own copies when you delete it. A shape can hold up to 500 elements and 64 KB, and the library
+up to 100 shapes and 2 MB.</li>
+</ul>
+<h2 id="widgets">Widgets</h2>
+<p>Each widget is its own element type, so an older version of Arkenda opening the board keeps it as it is and shows a
+placeholder.</p>
+<ul>
+<li><strong>PDF card:</strong> one page of a PDF of your vault (or a file you add). The page is drawn only when the card is on screen.
+Use the arrows on the card to change the page, double-click it to open the PDF in the viewer at that page. Exported
+to SVG or PNG it is the page as a picture, or a labelled box when the page cannot be drawn.</li>
+<li><strong>Checklist:</strong> items you tick on the board, one per line (<code>[ ] item</code>). <strong>Checklist linked to a note</strong> shows the tasks
+of a note instead; ticking one writes only that task&#39;s line in the note.</li>
+<li><strong>Kanban:</strong> columns (<code>## Column</code>) and cards (<code>- card</code>). <strong>Kanban linked to a note</strong> shows the note&#39;s first kanban
+block; the arrows on a card move it between columns and
+rewrite only that block of the note.</li>
+<li><strong>Calendar:</strong> a month or a week of the vault&#39;s events and tasks with a date, read-only. Click a day to open its
+entry, or to choose one when the day holds several.</li>
+</ul>
+<p>On a published site, a checklist or kanban linked to a note the site does not publish, every calendar, and a PDF card
+whose file is not published are drawn as neutral boxes.</p>
+<h2 id="pictures-crop-mask-and-annotate">Pictures: crop, mask and annotate</h2>
+<p>Select a picture: the property bar offers <strong>Crop image</strong> and <strong>Annotate image</strong>, and, under Shape, a <strong>Mask</strong> (rounded
+rectangle, circle, diamond, triangle, hexagon or star).</p>
+<ul>
+<li><strong>Crop:</strong> drag the handles, or the inside of the crop to move it. Enter keeps it, Escape cancels, R resets it. The
+picture keeps its scale; only the box changes.</li>
+<li><strong>Mask:</strong> clips the picture to the shape on the board and in every export.</li>
+<li><strong>Annotate:</strong> draw with the pen or, with H, the highlighter; 1 to 6 pick a colour. The strokes belong to the picture,
+so they move and scale with it.</li>
+</ul>
+<h2 id="mind-maps-templates-and-note-links">Mind maps, templates and note links</h2>
+<ul>
+<li><strong>Mind map:</strong> Insert ▸ Mind map starts one. With a node selected, <strong>Tab</strong> adds a child and <strong>Enter</strong> a sibling, and
+the whole map is laid out again. <strong>Delete</strong> removes a node; a node with children asks first and removes the branch.</li>
+<li><strong>Templates:</strong> flowchart, mind map, retrospective, kanban sketch, weekly plan and slides. A template is placed at
+the middle of the view as one undo step.</li>
+<li><strong>Show note links</strong> (palette): dashed lines between note cards whose notes link to each other. They are computed
+from the vault, never saved, and a big board shows at most 200 lines.</li>
+</ul>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Local-first notes in plain Markdown. Free to use.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Product</h2><ul>
+      <li><a href="../index.html#whats-new">Features</a></li>
+      <li><a href="../download.html">Download</a></li>
+      <li><a href="../playground/">Playground</a></li>
+      <li><a href="../changelog.html">Changelog</a></li>
+    </ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../plugins/index.html">Plugin guide</a></li>
+      <li><a href="../plugins/api.html">Plugin API</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></li>
+    </ul></div>
+    <div><h2>About</h2><ul>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">License</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Releases on GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

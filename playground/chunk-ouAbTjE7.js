@@ -1,0 +1,1 @@
+import{Qo as ie,ua as Bo}from"./main-M2HRFGWF.js";Object.freeze({vault:`ark-sidebar-keeps-vault`,search:`ark-sidebar-keeps-search`,settings:`ark-sidebar-keeps-settings`});var n=class a{shown=Bo(!1);toolsInBar=Bo(!0);islandInBar=Bo(!1);static ɵfac=function(o){return new(o||a)};static ɵprov=ie({token:a,factory:a.ɵfac,providedIn:`root`})};export{n as t};

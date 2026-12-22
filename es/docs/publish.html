@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Publish notes as a website · Arkenda</title>
+<meta name="description" content="Guías para usar Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/publish.html">
+<link rel="alternate" hreflang="es" href="publish.html">
+<link rel="alternate" hreflang="pt-BR" href="../../pt/docs/publish.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Inicio de Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Funciones</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guías</a></li><li><a href="../download.html">Descargar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Español"><span class="gl" aria-hidden="true"></span><span>ES</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/publish.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><span class="lang" lang="es" aria-current="true">Español</span></li>
+    <li><a class="lang" href="../../pt/docs/publish.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todas las guías</a><p class="notice" lang="es">Esta página solo está disponible en inglés.</p>
+  <article class="prose" lang="en">
+<h1 id="publish-notes-as-a-website">Publish notes as a website</h1>
+<p>The <strong>Publish</strong> plugin turns the notes you choose into a static website and sends it to a repository on GitHub or
+GitLab, where Pages serves it. You decide what goes on the site, you see what will change before anything is sent,
+and you publish by hand: Arkenda never publishes on its own.</p>
+<p>Publish is a built-in plugin that is <strong>off by default</strong> and works only in the <strong>desktop</strong> apps (Linux, Windows,
+macOS) and on <strong>Android</strong>. The web version and iOS do not have it. Turn it on in <strong>Settings ▸ Plugins &amp; labs</strong>; its
+own page, <strong>Settings ▸ Plugins &amp; labs ▸ Publish</strong>, then holds your accounts and your sites.</p>
+<h2 id="sign-in">Sign in</h2>
+<p>Under <strong>Accounts</strong>, choose <strong>Add GitHub.com</strong>, <strong>Add GitLab.com</strong> or <strong>Add self-hosted GitLab…</strong>. Sign-in uses a
+one-time code: Arkenda shows a code and a page to open, you enter the code there and approve Arkenda. Arkenda never
+sees your password, and the access token stays in this device&#39;s keychain; the page of the app never reads it.</p>
+<ul>
+<li><strong>GitHub</strong> access is read and write on your repositories, including private ones, and turning Pages on. It
+does not reach your email or other settings.</li>
+<li><strong>GitLab</strong> access is the full API, because GitLab has no narrower choice that can create projects and turn on
+Pages.</li>
+<li><strong>Self-hosted GitLab</strong> needs GitLab 17.3 or later, an <code>https://</code> address reachable on the internet, and an
+application you created there (Preferences, Applications) with the <code>api</code> scope, not confidential. Paste its
+<strong>Application ID</strong>.</li>
+<li>An account shows <strong>Signed in</strong>, or <strong>Sign in again</strong> when the token expired or was revoked. <strong>Sign out</strong> removes
+the token from this device. GitHub cannot revoke the access from Arkenda, so it stays listed in
+<code>github.com/settings/applications</code> until you remove it there.</li>
+</ul>
+<p>A site remembers which account it uses, but not the token. On another device that has no sign-in for the account,
+the site is listed and says <strong>Sign in to GitHub as …</strong>; it cannot publish until you sign in there.</p>
+<h2 id="make-a-site">Make a site</h2>
+<p>A site is a repository, a branch and the notes you choose to publish there. Choose <strong>New site…</strong> under <strong>Sites</strong> and
+go through four steps (<strong>Edit</strong> on a site opens the same steps):</p>
+<ol>
+<li><strong>Where.</strong> Pick the account, then <strong>Create a new repo</strong> (a name and <strong>Public</strong>, <strong>Internal</strong> or <strong>Private</strong>;
+Arkenda creates it when you save) or <strong>Use an existing repo</strong> (search your repositories, or enter <code>owner/repo</code>).
+Then the branch and the folder:<ul>
+<li><strong>GitHub:</strong> the branch defaults to <code>gh-pages</code>, and the folder is <strong>/ (repo root)</strong> or <strong>/docs</strong>, the two
+folders GitHub Pages can serve. GitHub Pages on a private repository needs a paid GitHub plan.</li>
+<li><strong>GitLab:</strong> the site goes in <code>public/</code>, and Arkenda adds a small <code>.gitlab-ci.yml</code> with a <code>pages</code> job that
+serves it. If the repository already has its own <code>.gitlab-ci.yml</code>, Arkenda leaves it alone and tells you to add
+a <code>pages</code> job that publishes <code>public/</code> for your branch.</li>
+<li>Nothing changes in the repository until the first publish. Arkenda writes only to the branch and folder you
+chose.</li>
+</ul>
+</li>
+<li><strong>What.</strong> Tick <strong>Notebooks</strong> (with <strong>Include sub-notebooks</strong>, so notes added later to a ticked notebook are
+published next time), add <strong>Single notes</strong>, and tick <strong>Booklets</strong>. A note can be in several sites; a site needs at
+least one item.</li>
+<li><strong>Look.</strong> <strong>Site title</strong> (up to 120 characters), <strong>Theme</strong> (<strong>Auto</strong>, <strong>Light</strong> or <strong>Dark</strong>), <strong>Navigation</strong>
+(<strong>Sidebar tree</strong> or <strong>Top bar</strong>), <strong>Search</strong> (a box that runs in the reader&#39;s browser from a small index file),
+a <strong>Table of contents on each page</strong>, <strong>Ask search engines not to index it (noindex)</strong> (adds a <code>noindex</code> tag and a
+<code>robots.txt</code>; anyone with the link can still read the site), <strong>Include each note&#39;s Markdown source</strong> and the small
+<strong>&quot;Built with Arkenda&quot;</strong> footer. <strong>Properties (frontmatter)</strong> says how many keys are removed from the source;
+<strong>Keep properties</strong> shows custom properties on each page. It is off by default.</li>
+<li><strong>Privacy check.</strong> <strong>Check now</strong> reads your notes on this device, sends nothing, and tells you how many links to
+unpublished notes become plain text, how many embeds of unpublished notes are left out, and how many images are
+copied.</li>
+</ol>
+<p>Choose <strong>Save site</strong>. Other plugins can add output formats beside <strong>Website</strong> to the Look step; none is built in.</p>
+<h2 id="preview-and-publish">Preview and publish</h2>
+<p>Publishing always starts with a preview, which builds the site on this device and sends nothing. Start it from:</p>
+<ul>
+<li>the site&#39;s own card under <strong>Sites</strong> (<strong>Preview</strong>);</li>
+<li>the command palette: <strong>Publish site…</strong>;</li>
+<li>a notebook&#39;s menu or a booklet&#39;s <strong>…</strong> menu: <strong>Publish…</strong>. Arkenda opens Publish and finds the sites that hold
+it, or says it is in no site&#39;s selection.</li>
+</ul>
+<p>The preview lists the files <strong>Added</strong>, <strong>Changed</strong> and <strong>Removed</strong>, how many stay as they are, and
+<code>N to upload · N site</code>. It also warns about links that become plain text, embeds left out, images that are not on
+this device (they show a placeholder), and large files. Files over 50 MB get a warning, and files over 95 MB are
+not published. <strong>Sample page</strong> draws one page from your notes as it will look.</p>
+<p>Choose <strong>Publish</strong>. Arkenda checks the branch first, then sends one commit and turns Pages on if needed. Cancelling
+before the commit is sent leaves the site as it is. When it ends, it shows <strong>Your site is at</strong> the address; Pages
+may take a minute to update.</p>
+<p>Publishing is safe to repeat. Files that left the selection are removed from the site and stay in the repository
+history. Files Arkenda never wrote are never removed.</p>
+<p>If the branch changed outside Arkenda since your last publish (<strong>Repo changed outside Arkenda</strong>), or already holds
+content Arkenda did not publish (<strong>This branch already has content</strong>), publishing asks first. <strong>Overwrite…</strong> publishes
+on top of those commits: nothing is deleted from history, but the site stops showing their changes. <strong>Open repo</strong>
+lets you look first. An empty repository needs a first commit (a README, for example) before the first publish.</p>
+<h2 id="what-a-site-contains">What a site contains</h2>
+<ul>
+<li>One <code>.html</code> page for each note, with stable paths, a navigation tree, tags and (when turned on) <code>search.html</code> and
+its index. Internal links between published notes stay links; links to notes you did not publish become plain
+text, and an embed of an unpublished note shows a short placeholder.</li>
+<li>The images and files the published notes reference, in <code>assets/</code>. Nothing else from your vault is copied.</li>
+<li>Each note&#39;s Markdown source in <code>_source/</code>, when <strong>Include each note&#39;s Markdown source</strong> is on. The source carries
+the note&#39;s <code>id</code> and no other property unless <strong>Keep properties</strong> is on, and readers can download it.</li>
+<li>A <code>.nojekyll</code> file, so GitHub Pages serves <code>_source/</code>.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>A publish sends at most 20,000 files and 256 MB at once.</li>
+<li>A site holds up to 500 notebooks, 5,000 single notes and 500 booklets.</li>
+<li>Repository names use letters, digits, dots, dashes and underscores. Arkenda does not write under
+<code>.github/workflows</code>.</li>
+<li>Removing a site (<strong>Remove</strong>) forgets it in Arkenda only. The repository and the pages already published stay
+where they are.</li>
+</ul>
+<h2 id="sites-sync-with-the-vault">Sites sync with the vault</h2>
+<p>A site&#39;s settings (not the tokens) are stored with the vault, so your other devices list it. Each device needs its own
+sign-in to publish. The notes&#39; text is never sent to GitHub or GitLab until you publish.</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locales en Markdown simple. Gratis.</p></div>
+  <nav aria-label="Sitio" class="cols">
+    <div><h2>Producto</h2><ul>
+      <li><a href="../index.html#whats-new">Funciones</a></li>
+      <li><a href="../download.html">Descargar</a></li>
+      <li><a href="../../playground/">Pruébelo</a></li>
+      <li><a href="../changelog.html">Novedades</a></li>
+    </ul></div>
+    <div><h2>Desarrolladores</h2><ul>
+      <li><a href="../plugins/index.html">Guía de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Acerca de</h2><ul>
+      <li><a href="../privacy.html">Privacidad</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licencia</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Reportar un problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versiones en GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

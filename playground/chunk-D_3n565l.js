@@ -1,0 +1,1 @@
+import{n as s}from"./chunk-D0Cv_0M8.js";import{Qo as ie}from"./main-M2HRFGWF.js";var e=class t extends s{constructor(){super(!0)}static ɵfac=function(n){return new(n||t)};static ɵprov=ie({token:t,factory:t.ɵfac,providedIn:`root`})};export{e as t};

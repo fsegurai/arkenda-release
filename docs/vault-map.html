@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Vault map · Arkenda</title>
+<meta name="description" content="Guides for using Arkenda.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prose.css">
+<link rel="alternate" hreflang="en" href="vault-map.html">
+<link rel="alternate" hreflang="es" href="../es/docs/vault-map.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/docs/vault-map.html">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Arkenda home"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html#whats-new">Features</a></li><li><a href="../index.html#platforms">Platforms</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Docs</a></li><li><a href="../download.html">Download</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Language: English"><span class="gl" aria-hidden="true"></span><span>EN</span></summary>
+  <ul>
+    <li><span class="lang" lang="en" aria-current="true">English</span></li>
+    <li><a class="lang" href="../es/docs/vault-map.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><a class="lang" href="../pt/docs/vault-map.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← All docs</a>
+  <article class="prose" lang="en">
+<h1 id="vault-map">Vault map</h1>
+<p>The <strong>vault map</strong> draws your notes as dots and their links as lines. It reads only what the vault already knows
+(titles, tags, notebooks, status, dates, links), never the text of a note, and nothing leaves your device. Open it
+from the command palette (<strong>Open vault map</strong>) or its button; the full map is a tab. The map in the sidebar is a
+small, local one around the open note.</p>
+<h2 id="using-the-map">Using the map</h2>
+<p>Drag to move the map, scroll or pinch to zoom, drag a note to pin it, click a note to open it (<strong>Ctrl</strong> or <strong>Cmd</strong> and
+click, or the middle button, opens it in a new tab), and double-click a pinned note to unpin it. The arrow keys move
+between notes, <strong>Enter</strong> opens the selected one, <strong>/</strong> searches, <strong>Escape</strong> clears, <strong>+</strong> and <strong>-</strong> zoom and <strong>0</strong>
+fits the map. The <strong>Map | List</strong> switch shows the same notes as a list.</p>
+<p>The toolbar and <strong>Colours and filters</strong> also let you:</p>
+<ul>
+<li>switch between the whole <strong>Vault</strong> and the <strong>Local</strong> map around the open note, and lock the local map to one note;</li>
+<li>colour by <strong>Notebook</strong>, <strong>Tag</strong>, <strong>Type</strong> or <strong>Status</strong>, and filter by the same; notes the filters leave out are
+dimmed or hidden (<strong>Notes left out by the filters</strong>);</li>
+<li>choose what the map shows (notes, tags, notebooks, tasks, attachments, events, whiteboards, unresolved links) and
+which links it draws, and size notes by <strong>Links</strong> or <strong>Recent edits</strong>;</li>
+<li><strong>Focus</strong> on a note to see what is within a number of links of it (its <strong>Depth</strong>), or draw a <strong>Path</strong> between two
+notes (shift-click a note to select it);</li>
+<li>limit the map to notes created or edited between two dates (<strong>Dates</strong>, <strong>Timeline</strong>).</li>
+</ul>
+<h2 id="look-simple-or-universe">Look: Simple or Universe</h2>
+<p>The Universe look is part of Arkenda, with no switch to turn it on; the map starts in <strong>Simple</strong>. The <strong>Vault map sky</strong>
+setting is in Settings ▸ Appearance.</p>
+<p>In the toolbar, <strong>Look</strong> has two choices:</p>
+<ul>
+<li><strong>Simple</strong> is the graph: dots and lines, coloured by group. It is what you see until you choose otherwise.</li>
+<li><strong>Universe</strong> draws the same notes as a sky: each group is a <strong>galaxy</strong>, each note a <strong>star</strong> (bigger with more
+links), each link a line, and the galaxies carry their names.</li>
+</ul>
+<p>The choice is yours alone on each device, and it is kept on that device. Turning Universe on changes nothing in
+your notes. The sidebar&#39;s small map always stays Simple.</p>
+<h2 id="2d-and-3d">2D and 3D</h2>
+<p><strong>2D / 3D</strong> switches the view. In 3D each galaxy sits at its own depth, you turn the map by dragging or with the arrow
+keys, and a search flies to the note. 3D needs WebGL 2 on a graphics card; without it the map shows 2D and says why.
+On a phone the map always starts in 2D.</p>
+<h2 id="zoom-levels">Zoom levels</h2>
+<p>Zooming changes what the Universe shows, so a big vault stays readable:</p>
+<table>
+<thead>
+<tr>
+<th>Zoom</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Far out</td>
+<td>The galaxies and the bridges between them, with their names.</td>
+</tr>
+<tr>
+<td>In the middle</td>
+<td>The brightest stars (the notes with the most links) and the rest as dust.</td>
+</tr>
+<tr>
+<td>Close</td>
+<td>Every star, with its constellation lines.</td>
+</tr>
+</tbody></table>
+<h2 id="activity-window-and-how-recently-a-note-was-edited">Activity window and how recently a note was edited</h2>
+<p>A star&#39;s <strong>rim</strong> says how recently its note was edited. The key on the map (the <strong>Key</strong> button on a phone) names
+each tier in words next to its ring:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Words</th>
+<th>Ring</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Edited in the last day</td>
+<td><strong>Edited today</strong></td>
+<td>thick</td>
+</tr>
+<tr>
+<td>Edited within the window</td>
+<td><strong>Edited in the last 30 days</strong> (the number is your window)</td>
+<td>thin</td>
+</tr>
+<tr>
+<td>Anything older</td>
+<td><strong>Older</strong></td>
+<td>none</td>
+</tr>
+</tbody></table>
+<p>The <strong>window</strong> is <strong>7</strong>, <strong>30</strong> or <strong>90 days</strong>; choose it in the key. A warm haze marks places where many notes changed
+lately, and a star edited today pulses gently while the map is on screen and you are using it.</p>
+<p>The same words are given without colour or the ring:</p>
+<ul>
+<li>the <strong>hover card</strong> (and the card for the star you reach with the keyboard) ends with a line such as
+&quot;Edited today · 2 hours ago · thick ring&quot;;</li>
+<li>the <strong>List</strong> view (the <strong>Map | List</strong> switch) adds, on each row in the Universe look, a badge (&quot;Today&quot;, &quot;Last 30 days&quot;,
+&quot;Older&quot;) and how long ago, and a screen reader reads the full words, so the list is the way to hear every note&#39;s age;</li>
+<li>on a phone, tapping a star shows a card at the bottom with its age.</li>
+</ul>
+<h2 id="the-sky">The sky</h2>
+<p><strong>Settings ▸ Appearance ▸ Vault map sky</strong> sets the colours of the Universe on this device:</p>
+<ul>
+<li><strong>System</strong> follows the app: the dark sky in a dark theme, the star chart in a light one.</li>
+<li><strong>Dark sky</strong>: a night blue with white stars and an amber rim.</li>
+<li><strong>Star chart</strong>: a pale sheet with ink stars and an orange rim.</li>
+</ul>
+<p>The row shows a preview with a made-up constellation, never your notes.</p>
+<h2 id="high-contrast-and-forced-colours">High contrast and forced colours</h2>
+<p>With <strong>Settings ▸ Appearance ▸ Contrast ▸ More</strong>, or when the system asks for more contrast, the Universe drops the
+glow and the haze: a solid background, dashed galaxy outlines, one shape for each galaxy, and plain text-coloured
+rings. Under a Windows contrast theme (forced colours) the map is drawn the same way in the system&#39;s colours, and the
+key, the cards and the sky choices use the system&#39;s colours too. The sky setting is ignored in both.</p>
+<h2 id="motion-and-low-power">Motion and low power</h2>
+<ul>
+<li><strong>Motion</strong>: the pulse and the fly-to follow <strong>Settings ▸ Appearance ▸ Motion</strong>. Under <strong>Subtle</strong> or <strong>Off</strong> the rims
+stay still and the map moves to a note at once.</li>
+<li><strong>Resting</strong>: the pulse runs only while the map is on screen, and stops about ten seconds after you last touched it
+until you move, scroll or press a key on the map again. A map in another tab costs nothing.</li>
+<li><strong>Low power</strong>: when the device asks to save data, or the battery is low and not charging, opening the 3D map asks
+first. <strong>Use 2D (30 fps, no glow)</strong> keeps the battery going longer; <strong>Keep 3D</strong> continues.</li>
+<li><strong>Big vaults</strong>: from about 1,500 notes or 6,000 links the Universe is drawn in 2D on the canvas and the pulse is off.</li>
+</ul>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Local-first notes in plain Markdown. Free to use.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Product</h2><ul>
+      <li><a href="../index.html#whats-new">Features</a></li>
+      <li><a href="../download.html">Download</a></li>
+      <li><a href="../playground/">Playground</a></li>
+      <li><a href="../changelog.html">Changelog</a></li>
+    </ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../plugins/index.html">Plugin guide</a></li>
+      <li><a href="../plugins/api.html">Plugin API</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></li>
+    </ul></div>
+    <div><h2>About</h2><ul>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">License</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Releases on GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

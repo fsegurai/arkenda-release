@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Arkenda 1.0: your notes, on your devices</title>
+<meta name="description" content="Arkenda 1.0 is a local-first Markdown notes app with end-to-end encrypted device sync, on Linux, Windows, Android and the web. Free, no account.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site-sections.css">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="es" href="es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="pt/index.html">
+<script src="assets/site.js" defer></script>
+<script src="assets/download.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Arkenda home"><img src="assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="index.html#whats-new">Features</a></li><li><a href="index.html#platforms">Platforms</a></li><li><a href="index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/">Marketplace</a></li><li><a href="index.html#docs">Docs</a></li><li><a href="download.html">Download</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Language: English"><span class="gl" aria-hidden="true"></span><span>EN</span></summary>
+  <ul>
+    <li><span class="lang" lang="en" aria-current="true">English</span></li>
+    <li><a class="lang" href="es/index.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><a class="lang" href="pt/index.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero" id="top"><div class="wrap">
+  <a class="pill" href="#whats-new">Version 1.0 · What's new</a>
+  <h1>Arkenda <span class="accent">1.0</span></h1>
+  <p class="lead">Your notes, on your devices. Private, fast and yours: plain Markdown files, no account, and a window redesigned from the sidebar to Settings.</p>
+  <div class="btns">
+    <a class="btn primary" href="download.html" data-detect-label data-for-linux="Download for Linux" data-for-windows="Download for Windows" data-for-android="Download for Android" data-for-web="Use it in your browser">Download</a>
+    <a class="btn" href="playground/">Try it in your browser</a>
+  </div>
+  <p class="meta">Free · No account · Your files stay plain Markdown</p>
+  <div class="hero-shot"><div class="shot"><img class="l" src="media/shots/hero-light.webp" width="1600" height="1000" alt="Arkenda on the desktop: the sidebar with the Inbox and the vault map, the note list, a note and the Outline in the right sidebar"><img class="d" src="media/shots/hero-dark.webp" width="1600" height="1000" alt=""></div></div>
+  <div class="trailer reveal">
+    <video id="trailer" controls preload="none" muted playsinline poster="media/trailer-poster.jpg" aria-label="Arkenda 1.0 trailer">
+      <source src="media/trailer.mp4" type="video/mp4">
+      <track kind="captions" src="media/trailer.en.vtt" srclang="en" label="English" default>
+      <track kind="captions" src="media/trailer.es.vtt" srclang="es" label="Español">
+      <track kind="captions" src="media/trailer.pt.vtt" srclang="pt-BR" label="Português (Brasil)">
+      <a href="media/trailer.mp4">Download the Arkenda 1.0 trailer (MP4)</a>
+    </video>
+  </div>
+  <p class="trailer-cap">The 1.0 trailer · starts muted, captions on.</p>
+</div></section>
+
+<section id="whats-new"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">New in 1.0</span><h2>A redesigned window, the same quiet app</h2><p>Everything you knew carried over; the shell around it was rebuilt to stay out of your way.</p></div>
+  <div class="tile reveal"><div class="copy"><h3>A sidebar you shape</h3>
+    <p>Dock the sidebar, or hide it: rest the pointer on the window's edge and it floats over your note. Show, hide and reorder its sections (Views, Notebooks, Tags, the vault map, the calendar) from <em>Customize sidebars</em>.</p></div>
+    <div class="shot"><img class="l" src="media/shots/sidebar-light.webp" width="1600" height="1000" loading="lazy" alt="Arkenda on the desktop: the sidebar with the Inbox and the vault map, the note list, a note and the Outline in the right sidebar"><img class="d" src="media/shots/sidebar-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div></div>
+  <div class="tile flip reveal"><div class="copy"><h3>Tabs that keep up</h3>
+    <p>Pin tabs, let the row wrap or overflow into a list, drag a tab into a second pane, and open a terminal as a tab on the desktop.</p></div>
+    <div class="shot"><img class="l" src="media/shots/tabs-light.webp" width="1600" height="1000" loading="lazy" alt="A row of tabs wrapping onto a second line, with pinned tabs"><img class="d" src="media/shots/tabs-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div></div>
+  <div class="tile reveal"><div class="copy"><h3>Your look, your contrast</h3>
+    <p>Four app themes, each in light and dark: Arkenda, Glass, Nord and Sepia. Every theme has a high-contrast palette, and Arkenda follows your system setting by default.</p></div>
+    <div class="shot"><img class="l" src="media/shots/themes-light.webp" width="1600" height="1000" loading="lazy" alt="The Glass theme of Arkenda in light and dark"><img class="d" src="media/shots/themes-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div></div>
+  <div class="tile flip reveal"><div class="copy"><h3>Look closer at your media</h3>
+    <p>The image viewer has a filmstrip and a slideshow, one panel for Info and Comments, and <em>Annotate</em>, which can save a copy or replace the original. Everything runs on your device.</p></div>
+    <div class="shot"><img class="l" src="media/shots/viewer-light.webp" width="1600" height="1000" loading="lazy" alt="The image viewer annotating a picture"><img class="d" src="media/shots/viewer-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div></div>
+  <div class="tile reveal"><div class="copy"><h3>Phone and tablet, first-class</h3>
+    <p>A bottom bar, a search sheet, a keyboard bar above the keys and long-press menus: Arkenda on a phone is built for touch, not shrunk from the desktop.</p></div>
+    <div class="shot phone"><img class="l" src="media/shots/phone-light.webp" width="780" height="1688" loading="lazy" alt="The Inbox on a phone, with a list of captured items"><img class="d" src="media/shots/phone-dark.webp" width="780" height="1688" loading="lazy" alt=""></div></div>
+  <ul class="chips reveal" aria-label="And more"><li>Whiteboard</li><li>Kanban board</li><li>Todos and reminders</li><li>Calendar and Today</li><li>Maps</li><li>Media library</li><li>Read aloud and dictation</li><li>Publish as a website</li><li>MCP server</li><li>LocalSend</li></ul>
+</div></section>
+
+<section class="alt" id="private"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Local-first</span><h2>Your notes live on your devices, not on our servers</h2><p>Arkenda works offline and has no account to create. What you write is yours, in a form you can open without us.</p></div>
+  <ul class="cards"><li class="card reveal"><div class="ico" aria-hidden="true"><span class="gl i-file"></span></div><h3>Plain files on disk</h3><p>A folder vault keeps every note as a Markdown file you can open in any editor. In the browser, the vault stays in your browser.</p></li><li class="card reveal"><div class="ico" aria-hidden="true"><span class="gl i-shield"></span></div><h3>No account, no tracking</h3><p>Nothing to sign up for. Maps and similar features only reach out when you ask them to.</p></li><li class="card reveal"><div class="ico" aria-hidden="true"><span class="gl i-sync"></span></div><h3>End-to-end encrypted sync</h3><p>Pair devices with a code and they find each other, on your network or over the internet. No server of ours sits in the middle.</p></li><li class="card reveal"><div class="ico" aria-hidden="true"><span class="gl i-database"></span></div><h3>A backup you control</h3><p>Optionally mirror your vault to an S3 bucket of your own.</p></li></ul>
+  <div class="shot reveal sync-shot"><img class="l" src="media/shots/sync-light.webp" width="1600" height="1000" loading="lazy" alt="Settings, Sync and data: the sync status card and the devices connected now"><img class="d" src="media/shots/sync-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div>
+</div></section>
+
+<section id="platforms"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Platforms</span><h2>Wherever you write</h2><p>The same notes and the same sync on four platforms.</p></div>
+  <ul class="cards"><li class="card reveal"><h3>Linux</h3><p>.deb, .rpm, AppImage, and the Arch package.</p><span class="tag">x86_64</span></li><li class="card reveal"><h3>Windows</h3><p>An installer, or the Microsoft Store.</p><span class="tag">10 and 11 · x64</span></li><li class="card reveal"><h3>Android</h3><p>Phones and tablets, with the same vaults and sync.</p><span class="tag">arm64 · APK</span></li><li class="card reveal"><h3>Web</h3><p>Try the playground: the real app with a sample vault that stays in your browser.</p><span class="tag">Chrome, Edge, Firefox, Safari</span></li></ul>
+  <p class="hold reveal">macOS and iOS: not available yet.</p>
+</div></section>
+
+<section class="alt" id="plugins"><div class="wrap split">
+  <div class="reveal"><span class="eyebrow">Plugins and community</span><h2>Make it yours, then share it</h2>
+    <p>Plugins are small sandboxed packages: a manifest, a script and the permissions they ask for. They add panels, commands, widgets and even themes. Start from the guide, check your plugin, and share it through the plugin marketplace.</p>
+    <div class="btns start"><a class="btn primary" href="plugins/index.html">Plugin guide</a><a class="btn" href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></div></div>
+  <div class="shot"><img class="l" src="media/shots/plugins-light.webp" width="1600" height="1000" loading="lazy" alt="Settings, Plugins: the installed plugins and their switches"><img class="d" src="media/shots/plugins-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div>
+</div></section>
+
+<section id="docs"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Docs</span><h2>Guides for every corner</h2><p>Written for people, kept with each release.</p></div>
+  <ul class="cards"><li><a class="card reveal" href="docs/whats-new-in-1-0.html"><h3>What changed in 1.0</h3><p>Where things moved if you used 0.5.x, and what happens to your data.</p></a></li><li><a class="card reveal" href="docs/sync.html"><h3>Sync between devices</h3><p>How devices pair and reach each other, and what each path can see.</p></a></li><li><a class="card reveal" href="docs/markdown.html"><h3>Markdown and the editor</h3><p>Everything the editor writes, from tables to callouts.</p></a></li><li><a class="card reveal" href="docs/publish.html"><h3>Publish your notes</h3><p>Turn chosen notes into a static website on GitHub or GitLab Pages.</p></a></li><li><a class="card reveal" href="docs/mcp.html"><h3>MCP server</h3><p>Let an AI assistant on your computer read your notes, and change them only if you allow it.</p></a></li><li><a class="card reveal" href="docs/index.html"><h3>All guides</h3><p>The full documentation and the changelog.</p></a></li></ul>
+</div></section>
+
+<section class="final alt"><div class="wrap reveal">
+  <h2>Your notes deserve a home you own.</h2>
+  <p class="lead">Free to use. Plain Markdown. Works offline.</p>
+  <div class="btns"><a class="btn primary" href="download.html">Download Arkenda 1.0</a><a class="btn" href="playground/">Try it in your browser</a></div>
+</div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Local-first notes in plain Markdown. Free to use.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Product</h2><ul>
+      <li><a href="index.html#whats-new">Features</a></li>
+      <li><a href="download.html">Download</a></li>
+      <li><a href="playground/">Playground</a></li>
+      <li><a href="changelog.html">Changelog</a></li>
+    </ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="plugins/index.html">Plugin guide</a></li>
+      <li><a href="plugins/api.html">Plugin API</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></li>
+    </ul></div>
+    <div><h2>About</h2><ul>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">License</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Releases on GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

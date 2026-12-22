@@ -1,0 +1,1 @@
+import{Nn as _,Qo as ie,_s as ow,zn as f}from"./main-M2HRFGWF.js";var d={key:`arkenda:scroll-sync`,version:1,defaults:!0,migrate:[e=>e!==`off`],validate:f};var i=class e{_enabled=_(d);enabled=ow(()=>this._enabled());set(o){this._enabled.set(o)}static ɵfac=function(l){return new(l||e)};static ɵprov=ie({token:e,factory:e.ɵfac,providedIn:`root`})};export{i as t};

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Arkenda 1.0: sus notas, en sus dispositivos</title>
+<meta name="description" content="Arkenda 1.0 es una aplicación de notas en Markdown que guarda todo en su dispositivo, con sincronización cifrada de extremo a extremo, en Linux, Windows, Android y la web. Gratis, sin cuenta.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site-sections.css">
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/index.html">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/download.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Inicio de Arkenda"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="index.html#whats-new">Funciones</a></li><li><a href="index.html#platforms">Plataformas</a></li><li><a href="index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace</a></li><li><a href="index.html#docs">Guías</a></li><li><a href="download.html">Descargar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Español"><span class="gl" aria-hidden="true"></span><span>ES</span></summary>
+  <ul>
+    <li><a class="lang" href="../index.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><span class="lang" lang="es" aria-current="true">Español</span></li>
+    <li><a class="lang" href="../pt/index.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero" id="top"><div class="wrap">
+  <a class="pill" href="#whats-new">Versión 1.0 · Novedades</a>
+  <h1>Arkenda <span class="accent">1.0</span></h1>
+  <p class="lead">Sus notas, en sus dispositivos. Privadas, rápidas y suyas: archivos Markdown simples, sin cuenta y con una ventana rediseñada desde la barra lateral hasta los Ajustes.</p>
+  <div class="btns">
+    <a class="btn primary" href="download.html" data-detect-label data-for-linux="Descargar para Linux" data-for-windows="Descargar para Windows" data-for-android="Descargar para Android" data-for-web="Úsela en su navegador">Descargar</a>
+    <a class="btn" href="../playground/">Pruébelo en su navegador</a>
+  </div>
+  <p class="meta">Gratis · Sin cuenta · Sus archivos siguen siendo Markdown</p>
+  <div class="hero-shot"><div class="shot"><img class="l" src="../media/shots/hero-light.webp" width="1600" height="1000" alt="Arkenda en el escritorio: la barra lateral con la Bandeja y el mapa de la bóveda, la lista de notas, una nota y el Esquema en la barra lateral derecha"><img class="d" src="../media/shots/hero-dark.webp" width="1600" height="1000" alt=""></div></div>
+  <div class="trailer reveal">
+    <video id="trailer" controls preload="none" muted playsinline poster="../media/trailer-poster.jpg" aria-label="Tráiler de Arkenda 1.0">
+      <source src="../media/trailer.mp4" type="video/mp4">
+      <track kind="captions" src="../media/trailer.en.vtt" srclang="en" label="English">
+      <track kind="captions" src="../media/trailer.es.vtt" srclang="es" label="Español" default>
+      <track kind="captions" src="../media/trailer.pt.vtt" srclang="pt-BR" label="Português (Brasil)">
+      <a href="../media/trailer.mp4">Descargar el tráiler de Arkenda 1.0 (MP4)</a>
+    </video>
+  </div>
+  <p class="trailer-cap">El tráiler de 1.0 · empieza sin sonido y con subtítulos.</p>
+</div></section>
+
+<section id="whats-new"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Novedades de 1.0</span><h2>Una ventana rediseñada, la misma aplicación tranquila</h2><p>Todo lo que conocía se mantiene; la estructura que lo rodea se reconstruyó para no estorbarle.</p></div>
+  <div class="tile reveal"><div class="copy"><h3>Una barra lateral a su medida</h3>
+    <p>Fije la barra lateral u ocúltela: apoye el puntero en el borde de la ventana y flota sobre su nota. Muestre, oculte y reordene sus secciones (Vistas, Cuadernos, Etiquetas, el mapa de la bóveda, el calendario) desde <em>Personalizar barras laterales</em>.</p></div>
+    <div class="shot"><img class="l" src="../media/shots/sidebar-light.webp" width="1600" height="1000" loading="lazy" alt="Arkenda en el escritorio: la barra lateral con la Bandeja y el mapa de la bóveda, la lista de notas, una nota y el Esquema en la barra lateral derecha"><img class="d" src="../media/shots/sidebar-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div></div>
+  <div class="tile flip reveal"><div class="copy"><h3>Pestañas que le siguen el ritmo</h3>
+    <p>Fije pestañas, deje que la fila se ajuste o se desborde en una lista, arrastre una pestaña a un segundo panel y abra una terminal como pestaña en el escritorio.</p></div>
+    <div class="shot"><img class="l" src="../media/shots/tabs-light.webp" width="1600" height="1000" loading="lazy" alt="Una fila de pestañas que pasa a una segunda línea, con pestañas fijadas"><img class="d" src="../media/shots/tabs-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div></div>
+  <div class="tile reveal"><div class="copy"><h3>Su aspecto, su contraste</h3>
+    <p>Cuatro temas, cada uno en claro y oscuro: Arkenda, Glass, Nord y Sepia. Todos tienen una paleta de alto contraste, y Arkenda sigue el ajuste de su sistema de forma predeterminada.</p></div>
+    <div class="shot"><img class="l" src="../media/shots/themes-light.webp" width="1600" height="1000" loading="lazy" alt="El tema Glass de Arkenda en claro y oscuro"><img class="d" src="../media/shots/themes-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div></div>
+  <div class="tile flip reveal"><div class="copy"><h3>Vea más de cerca su multimedia</h3>
+    <p>El visor de imágenes tiene tira de miniaturas y presentación, un panel para Información y Comentarios, y <em>Anotar</em>, que puede guardar una copia o reemplazar el original. Todo se ejecuta en su dispositivo.</p></div>
+    <div class="shot"><img class="l" src="../media/shots/viewer-light.webp" width="1600" height="1000" loading="lazy" alt="El visor de imágenes anotando una imagen"><img class="d" src="../media/shots/viewer-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div></div>
+  <div class="tile reveal"><div class="copy"><h3>Teléfono y tableta, de primera</h3>
+    <p>Una barra inferior, una hoja de búsqueda, una barra de teclado sobre las teclas y menús con pulsación larga: Arkenda en el teléfono está hecha para el tacto, no es una versión reducida del escritorio.</p></div>
+    <div class="shot phone"><img class="l" src="../media/shots/phone-light.webp" width="780" height="1688" loading="lazy" alt="La Bandeja en un teléfono, con una lista de elementos capturados"><img class="d" src="../media/shots/phone-dark.webp" width="780" height="1688" loading="lazy" alt=""></div></div>
+  <ul class="chips reveal" aria-label="Y más"><li>Pizarra</li><li>Tablero Kanban</li><li>Tareas y recordatorios</li><li>Calendario y Hoy</li><li>Mapas</li><li>Biblioteca multimedia</li><li>Lectura en voz alta y dictado</li><li>Publicar como sitio web</li><li>Servidor MCP</li><li>LocalSend</li></ul>
+</div></section>
+
+<section class="alt" id="private"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Local primero</span><h2>Sus notas viven en sus dispositivos, no en nuestros servidores</h2><p>Arkenda funciona sin conexión y no hay que crear ninguna cuenta. Lo que usted escribe es suyo, en un formato que puede abrir sin nosotros.</p></div>
+  <ul class="cards"><li class="card reveal"><div class="ico" aria-hidden="true"><span class="gl i-file"></span></div><h3>Archivos simples en el disco</h3><p>Una bóveda de carpeta guarda cada nota como un archivo Markdown que puede abrir en cualquier editor. En el navegador, la bóveda se queda en su navegador.</p></li><li class="card reveal"><div class="ico" aria-hidden="true"><span class="gl i-shield"></span></div><h3>Sin cuenta, sin rastreo</h3><p>No hay nada que registrar. Los mapas y funciones similares solo se conectan cuando usted lo pide.</p></li><li class="card reveal"><div class="ico" aria-hidden="true"><span class="gl i-sync"></span></div><h3>Sincronización cifrada de extremo a extremo</h3><p>Vincule dispositivos con un código y se encuentran entre sí, en su red o por internet. Ningún servidor nuestro queda en medio.</p></li><li class="card reveal"><div class="ico" aria-hidden="true"><span class="gl i-database"></span></div><h3>Una copia de seguridad que usted controla</h3><p>Si lo desea, replique su bóveda en un bucket S3 propio.</p></li></ul>
+  <div class="shot reveal sync-shot"><img class="l" src="../media/shots/sync-light.webp" width="1600" height="1000" loading="lazy" alt="Ajustes, Sincronización y datos: la tarjeta del estado de la sincronización y los dispositivos conectados ahora"><img class="d" src="../media/shots/sync-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div>
+</div></section>
+
+<section id="platforms"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Plataformas</span><h2>Donde usted escriba</h2><p>Las mismas notas y la misma sincronización en cuatro plataformas.</p></div>
+  <ul class="cards"><li class="card reveal"><h3>Linux</h3><p>.deb, .rpm, AppImage y el paquete de Arch.</p><span class="tag">x86_64</span></li><li class="card reveal"><h3>Windows</h3><p>Un instalador o la Microsoft Store.</p><span class="tag">10 y 11 · x64</span></li><li class="card reveal"><h3>Android</h3><p>Teléfonos y tabletas, con las mismas bóvedas y sincronización.</p><span class="tag">arm64 · APK</span></li><li class="card reveal"><h3>Web</h3><p>Pruebe el playground: la aplicación real con una bóveda de ejemplo que se queda en su navegador.</p><span class="tag">Chrome, Edge, Firefox, Safari</span></li></ul>
+  <p class="hold reveal">macOS e iOS: todavía no están disponibles.</p>
+</div></section>
+
+<section class="alt" id="plugins"><div class="wrap split">
+  <div class="reveal"><span class="eyebrow">Plugins y comunidad</span><h2>Hágala suya y compártala</h2>
+    <p>Los plugins son paquetes pequeños dentro de un entorno aislado: un manifiesto, un script y los permisos que piden. Agregan paneles, comandos, widgets e incluso temas. Empiece con la guía, revise su plugin y compártalo en el marketplace de plugins.</p>
+    <div class="btns start"><a class="btn primary" href="plugins/index.html">Guía de plugins</a><a class="btn" href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace de plugins</a></div></div>
+  <div class="shot"><img class="l" src="../media/shots/plugins-light.webp" width="1600" height="1000" loading="lazy" alt="Ajustes, Plugins: los plugins instalados y sus interruptores"><img class="d" src="../media/shots/plugins-dark.webp" width="1600" height="1000" loading="lazy" alt=""></div>
+</div></section>
+
+<section id="docs"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Guías</span><h2>Guías para cada rincón</h2><p>Escritas para personas y actualizadas con cada versión.</p></div>
+  <ul class="cards"><li><a class="card reveal" href="docs/whats-new-in-1-0.html"><h3>Qué cambió en 1.0</h3><p>Dónde está cada cosa si usaba la 0.5.x y qué pasa con sus datos.</p></a></li><li><a class="card reveal" href="docs/sync.html"><h3>Sincronización entre dispositivos</h3><p>Cómo se vinculan y se encuentran los dispositivos, y qué puede ver cada ruta.</p></a></li><li><a class="card reveal" href="docs/markdown.html"><h3>Markdown y el editor</h3><p>Todo lo que escribe el editor, desde tablas hasta llamadas.</p></a></li><li><a class="card reveal" href="docs/publish.html"><h3>Publique sus notas</h3><p>Convierta las notas que elija en un sitio web estático en GitHub o GitLab Pages.</p></a></li><li><a class="card reveal" href="docs/mcp.html"><h3>Servidor MCP</h3><p>Permita que un asistente de IA en su computadora lea sus notas, y que las cambie solo si usted lo autoriza.</p></a></li><li><a class="card reveal" href="docs/index.html"><h3>Todas las guías</h3><p>La documentación completa y las novedades de cada versión.</p></a></li></ul>
+</div></section>
+
+<section class="final alt"><div class="wrap reveal">
+  <h2>Sus notas merecen un hogar que sea suyo.</h2>
+  <p class="lead">Gratis. Markdown simple. Funciona sin conexión.</p>
+  <div class="btns"><a class="btn primary" href="download.html">Descargar Arkenda 1.0</a><a class="btn" href="../playground/">Pruébelo en su navegador</a></div>
+</div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="index.html"><img src="../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locales en Markdown simple. Gratis.</p></div>
+  <nav aria-label="Sitio" class="cols">
+    <div><h2>Producto</h2><ul>
+      <li><a href="index.html#whats-new">Funciones</a></li>
+      <li><a href="download.html">Descargar</a></li>
+      <li><a href="../playground/">Pruébelo</a></li>
+      <li><a href="changelog.html">Novedades</a></li>
+    </ul></div>
+    <div><h2>Desarrolladores</h2><ul>
+      <li><a href="plugins/index.html">Guía de plugins</a></li>
+      <li><a href="plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Acerca de</h2><ul>
+      <li><a href="privacy.html">Privacidad</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licencia</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Reportar un problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versiones en GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,1 @@
+import{it as fa,kt as qy}from"./chunk-ClYkr3Bq.js";import{Oa as I$1,Pn as a,na as A}from"./main-M2HRFGWF.js";var P=new A(`ARKENDA_PLUGIN_GRANTS`,{providedIn:`root`,factory:()=>I$1(a).store(qy).store});var I=new A(`ARKENDA_PLUGIN_ACTIVITY`,{providedIn:`root`,factory:()=>new fa});var c=new A(`ARKENDA_PLUGIN_NETWORK`);export{P as n,c as r,I as t};

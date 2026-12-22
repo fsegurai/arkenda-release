@@ -1,0 +1,1 @@
+function v(e,n,r){let i=null,l=()=>{i!==null&&clearInterval(i),i=null},t=()=>{l(),e.visibilityState!==`hidden`&&(n(),i=setInterval(n,r))};return t(),e.addEventListener(`visibilitychange`,t),()=>{l(),e.removeEventListener(`visibilitychange`,t)}}export{v as t};

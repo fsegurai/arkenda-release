@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Text in images · Arkenda</title>
+<meta name="description" content="Guides for using Arkenda.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prose.css">
+<link rel="alternate" hreflang="en" href="text-in-images.html">
+<link rel="alternate" hreflang="es" href="../es/docs/text-in-images.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/docs/text-in-images.html">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Arkenda home"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html#whats-new">Features</a></li><li><a href="../index.html#platforms">Platforms</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Docs</a></li><li><a href="../download.html">Download</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Language: English"><span class="gl" aria-hidden="true"></span><span>EN</span></summary>
+  <ul>
+    <li><span class="lang" lang="en" aria-current="true">English</span></li>
+    <li><a class="lang" href="../es/docs/text-in-images.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><a class="lang" href="../pt/docs/text-in-images.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← All docs</a>
+  <article class="prose" lang="en">
+<h1 id="text-in-images">Text in images</h1>
+<p>Arkenda can read the words in the pictures of your notes (a screenshot, a photo of a receipt, a scanned page) so that
+you can <strong>search for them</strong> and <strong>copy them</strong>. It is off until you turn it on, and
+it works in the desktop app on <strong>Windows</strong> and <strong>Linux</strong>, and on <strong>Android</strong>. The web version, macOS and iOS have no text recognition.</p>
+<h2 id="everything-stays-on-the-device">Everything stays on the device</h2>
+<p>The reading is done by the engine your system already has. Arkenda never sends a picture or a word to a service.
+What is read is kept only on the device that read it, in a store of its own: it is never written into your notes, and it
+is never synced, published, exported or written to the logs. Each device reads its own pictures. Turning the feature off
+stops it at once, and asks whether to <strong>also delete the text read</strong> (<strong>Delete</strong>) or keep it for later (<strong>Keep</strong>).</p>
+<p>On <strong>Android</strong> the reader is Google&#39;s ML Kit, bundled in the app, so the recognition itself needs no download and no
+network. That library also ships Google&#39;s usage-statistics transport, which can ask for network access; Arkenda sends
+no picture or recognized text through it, but we have not captured its traffic, so treat that as the library&#39;s
+own behavior rather than a promise of ours.</p>
+<h2 id="turn-it-on">Turn it on</h2>
+<ol>
+<li>Open <strong>Settings ▸ Sync &amp; data ▸ Storage</strong> and turn on <strong>Text in images</strong> (under Attachments).</li>
+<li>The card shows which engine Arkenda found and the languages it can read, by name:<ul>
+<li><strong>Windows</strong> uses its own text recognition. If it finds none, add an OCR language in the Windows settings
+(<strong>Time &amp; language ▸ Language &amp; region</strong>).</li>
+<li><strong>Linux</strong> uses <strong>tesseract</strong>. Install it and a language pack for your language, for example <code>tesseract-ocr-eng</code>
+(and <code>tesseract-ocr-spa</code> for Spanish), then choose <strong>Check again</strong>.</li>
+<li><strong>Android</strong> uses ML Kit, which reads <strong>Latin script</strong> only (so English, Spanish, French and the like); Cyrillic,
+Greek, Arabic and Chinese text is not read there.</li>
+</ul>
+</li>
+<li><strong>Check again</strong> looks for the engine once more, so you do not have to restart after installing one.</li>
+</ol>
+<h2 id="what-it-reads-and-when">What it reads, and when</h2>
+<ul>
+<li>It reads the pictures stored in your vault (PNG, JPEG, GIF and WebP) of up to 16 MB and 100 megapixels, one at a
+time, a few seconds after the vault opens and only while the app is idle. It waits while you type and while the
+window is hidden, so it never slows your writing down. The card shows how far it is (for example &quot;120 of 480&quot;) and
+why it waits.</li>
+<li>A photo taken with the camera turned is read upright, using its orientation.</li>
+<li>A picture that cannot be read (too large, or damaged) is noted and never tried again; a busy engine is tried again a
+little later. When you add a language, the pictures are read again once for it.</li>
+<li>Two copies of the same picture are read once. A picture that is no longer used anywhere is forgotten.</li>
+<li>On <strong>Linux</strong> the reading uses one processor thread, so it stays out of your way.</li>
+<li>On <strong>Android</strong> it reads only while the device is charging, because reading is slow work and uses battery. Turn on
+<strong>Also on battery</strong> on the card to let it read unplugged too.</li>
+<li>The device keeps at most 50,000 characters per picture and about 200 MB in all; the oldest are dropped first and are
+not read again by themselves.</li>
+<li>With several vaults, each keeps its own pictures&#39; text; one store serves them all.</li>
+</ul>
+<h2 id="search">Search</h2>
+<p>A note is found by the words in the pictures it shows. The result says <strong>in an image</strong> before its snippet, which is
+taken from the picture&#39;s text. A word in the note&#39;s own text ranks above the same word in a picture.</p>
+<h2 id="copy-text">Copy text</h2>
+<ul>
+<li>In the picture viewer, the text button reads <strong>Copy text</strong> once the picture has been read: it copies what was read
+and says &quot;Copied&quot;. Before that it reads <strong>Read text</strong>: it reads the picture now (&quot;Reading…&quot;), then says &quot;No text
+found&quot; or turns into <strong>Copy text</strong>. Screen readers hear the same.</li>
+<li>In a note&#39;s preview, right-click (or long-press) a picture and choose <strong>Copy text from image</strong>; a picture that has not been read yet is read first.</li>
+</ul>
+<p>A picture with no words says so and leaves your clipboard alone.</p>
+<h2 id="clear-the-text">Clear the text</h2>
+<p><strong>Settings ▸ Sync &amp; data ▸ Storage ▸ Text in images ▸ Clear recognized text</strong> removes everything read, on this device
+and from search, after you confirm. Your pictures stay, and the feature, if on, reads them again.</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Local-first notes in plain Markdown. Free to use.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Product</h2><ul>
+      <li><a href="../index.html#whats-new">Features</a></li>
+      <li><a href="../download.html">Download</a></li>
+      <li><a href="../playground/">Playground</a></li>
+      <li><a href="../changelog.html">Changelog</a></li>
+    </ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../plugins/index.html">Plugin guide</a></li>
+      <li><a href="../plugins/api.html">Plugin API</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></li>
+    </ul></div>
+    <div><h2>About</h2><ul>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">License</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Releases on GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

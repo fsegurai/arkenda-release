@@ -1,0 +1,1 @@
+import{t as n}from"./chunk-DsbKYpFf.js";import{t as h$1}from"./chunk-CiLPvggf.js";import{Xs as r,ln as b,ls as mn}from"./main-M2HRFGWF.js";function h(o,n$1){h$1(o.get(mn),r({message:n$1},n(o.get(b).phone())))}export{h as t};

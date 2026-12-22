@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Whiteboard connectors · Arkenda</title>
+<meta name="description" content="Guias para usar o Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/whiteboard-connectors.html">
+<link rel="alternate" hreflang="es" href="../../es/docs/whiteboard-connectors.html">
+<link rel="alternate" hreflang="pt-BR" href="whiteboard-connectors.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Início do Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Recursos</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guias</a></li><li><a href="../download.html">Baixar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Português (Brasil)"><span class="gl" aria-hidden="true"></span><span>PT</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/whiteboard-connectors.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><a class="lang" href="../../es/docs/whiteboard-connectors.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><span class="lang" lang="pt-BR" aria-current="true">Português (Brasil)</span></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todos os guias</a><p class="notice" lang="pt-BR">Esta página está disponível apenas em inglês.</p>
+  <article class="prose" lang="en">
+<h1 id="whiteboard-connectors">Whiteboard connectors</h1>
+<p>A connector joins two shapes (or a shape and a point) and follows them when they move, resize or turn. Draw one with
+the connector tool (<code>A</code>): drag from a shape to another. This page covers what a connector can say and how it is routed.</p>
+<h2 id="kinds">Kinds</h2>
+<p>A connector can say how its two ends relate. Pick the <strong>Kind</strong> in the stroke section of the selection bar (the colour
+swatch of the connector), or press <code>Alt+K</code> with the connector tool: with connectors selected it changes them, with none
+selected it sets the kind of the next one you draw. <code>Alt+K</code> steps through none, depends on, references, contains and
+custom.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Look it starts with</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Depends on</td>
+<td>A solid line with an arrow at the end</td>
+</tr>
+<tr>
+<td>References</td>
+<td>A dashed line with an arrow at the end</td>
+</tr>
+<tr>
+<td>Contains</td>
+<td>A solid line with a diamond at the start and no arrow at the end</td>
+</tr>
+<tr>
+<td>Custom</td>
+<td>None: it only marks the connector; the label is yours</td>
+</tr>
+</tbody></table>
+<p>The look is applied once, when you set the kind. You can restyle the line afterwards (colour, width, line style,
+arrowheads) and it keeps your choice; setting the same kind again changes nothing. With no label of its own, a
+connector with a kind shows the kind&#39;s name on the line (custom shows nothing); type a label to replace it. <strong>Find in
+the whiteboard</strong> (<code>Ctrl+F</code>) finds a connector by its kind&#39;s name, and <strong>Copy as Markdown</strong> writes it after the ends:
+<code>A → B (depends on)</code>.</p>
+<p>Agents can set it too: the <code>connect</code> operation of <code>edit_whiteboard</code> takes <code>kind</code> (and applies its look to what the
+call leaves out), and <code>whiteboard_guide</code> lists the kinds.</p>
+<h2 id="label-route-and-arrowheads">Label, route and arrowheads</h2>
+<p>With a connector selected, double-click it or press <code>Enter</code> to edit its label (<code>Enter</code> keeps it, <code>Esc</code> undoes it).
+Drag an end to reconnect it. <code>Alt+R</code> changes the route, <code>Alt+K</code> the kind and <code>Alt+A</code> the arrowhead (none, arrow,
+dot or diamond).</p>
+<h2 id="connection-points">Connection points</h2>
+<p>Hover a shape with the connector tool and its connection points show; the end snaps to the nearest one.</p>
+<ul>
+<li><strong>Rectangles, sticky notes, text boxes, pictures and cards:</strong> 16 points: the middle of each side, the four corners and
+the quarter points of each side.</li>
+<li><strong>Ellipses and diamonds:</strong> the four side points and four more: the 45 degree points of an ellipse, the middle of each
+edge of a diamond.</li>
+<li><strong>Triangles, hexagons and stars:</strong> their vertices and edge middles (a star: its tips and the points between them).</li>
+<li><strong>Cylinders, clouds and callouts:</strong> the side points, the diagonal extremes or the corners, and a callout&#39;s tail.</li>
+</ul>
+<p>A connection point belongs to the shape, not to a place on the board: it stays where it was set when the shape is
+moved, resized or turned.</p>
+<h2 id="routing-around-other-elements">Routing around other elements</h2>
+<p>The route mode of a connector is in the same section of the selection bar, or <code>Alt+R</code> cycles it: straight, elbow,
+<strong>elbow around obstacles</strong> and curved. The last one draws the elbow so that it goes around the other shapes between
+its ends, keeping a little room from them, and it works the route out again when an element moves, is added or is
+deleted nearby. Where no clear path exists (an end walled in, or a very crowded area) it keeps the plain elbow. It
+leaves out frames, strokes and lines, and the shapes it is bound to.</p>
+<h2 id="older-versions">Older versions</h2>
+<p>A connector with a kind, a connection point or a route that avoids other elements opens in an older Arkenda (0.5.x)
+as an ordinary connector: the kind and the route are kept in the file and not lost when the older version edits the
+board, its end binds to the nearest side of the shape, and the line is drawn as a plain elbow.</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locais em Markdown simples. Grátis.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Produto</h2><ul>
+      <li><a href="../index.html#whats-new">Recursos</a></li>
+      <li><a href="../download.html">Baixar</a></li>
+      <li><a href="../../playground/">Experimente</a></li>
+      <li><a href="../changelog.html">Novidades</a></li>
+    </ul></div>
+    <div><h2>Desenvolvedores</h2><ul>
+      <li><a href="../plugins/index.html">Guia de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/pt/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Sobre</h2><ul>
+      <li><a href="../privacy.html">Privacidade</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licença</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Relatar um problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versões no GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,1 @@
+import{a as m}from"./chunk-kJs9JaMn.js";import{n as T}from"./chunk-BAAnJeL8.js";import"./chunk-CG6QhPPx.js";import"./chunk-DERTbgX7.js";import"./chunk-0eBht1KE.js";import"./chunk-X5_jMPnt.js";import"./chunk-CFYI6Y9X.js";import"./main-M2HRFGWF.js";import"./chunk--WwHItoI.js";var a=T({capability:()=>({id:`md-lists`,extensions:[m()],workerSyntax:{}})});export{a as installLists};

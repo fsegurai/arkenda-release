@@ -1,0 +1,1 @@
+import{a as z,i as Zt,n as Tt,r as Ut,t as It}from"./chunk-BEohfnBY.js";import"./main-M2HRFGWF.js";export{Zt as markedExtendedTabs};

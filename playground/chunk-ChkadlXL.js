@@ -1,0 +1,1 @@
+function e(o){let t=o.documentElement;return t.hasAttribute(`data-touch`)||t.dataset.layout!==void 0&&t.dataset.layout!==`desktop`}export{e as t};

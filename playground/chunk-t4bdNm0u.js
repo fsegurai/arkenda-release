@@ -1,0 +1,1 @@
+import{r as ne}from"./chunk-CFYI6Y9X.js";import{Dr as C,Ra as Ku}from"./main-M2HRFGWF.js";function d(o,c){let s=o.get(ne,null),m=o.get(C),p=Ku(()=>{s?.commands().some(({value:t})=>t.hotkey)&&(p.destroy(),m.idle().then(()=>c.load()).catch(t=>console.error(t)))},{injector:o})}export{d as watchPluginCommands};

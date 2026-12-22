@@ -1,0 +1,1 @@
+import{i as BR,lt as mp,y as Ib}from"./chunk-D39ZXtPn.js";var i=null;function l(){return i||(i=new mp,Ib(i,BR)),i}export{l as t};

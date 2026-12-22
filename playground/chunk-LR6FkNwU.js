@@ -1,0 +1,1 @@
+import{t as b}from"./chunk-pW5qiLbZ.js";import"./main-M2HRFGWF.js";export{b as browserDownload};

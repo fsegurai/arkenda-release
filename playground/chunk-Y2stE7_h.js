@@ -1,0 +1,1 @@
+import{b as v,y as C}from"./chunk-PiZgKSXX.js";import"./main-M2HRFGWF.js";export{v as createArchitectureServices};

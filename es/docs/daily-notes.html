@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Daily notes and Today · Arkenda</title>
+<meta name="description" content="Guías para usar Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/daily-notes.html">
+<link rel="alternate" hreflang="es" href="daily-notes.html">
+<link rel="alternate" hreflang="pt-BR" href="../../pt/docs/daily-notes.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Inicio de Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Funciones</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guías</a></li><li><a href="../download.html">Descargar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Español"><span class="gl" aria-hidden="true"></span><span>ES</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/daily-notes.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><span class="lang" lang="es" aria-current="true">Español</span></li>
+    <li><a class="lang" href="../../pt/docs/daily-notes.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todas las guías</a><p class="notice" lang="es">Esta página solo está disponible en inglés.</p>
+  <article class="prose" lang="en">
+<h1 id="daily-notes-and-today">Daily notes and Today</h1>
+<p>Two things share the idea of &quot;today&quot;: <strong>Today&#39;s note</strong>, a note you keep for each day, and <strong>Today</strong>, a page that
+gathers the day&#39;s events and tasks.</p>
+<h2 id="todays-note">Today&#39;s note</h2>
+<p><strong>Today&#39;s note</strong> opens the note titled with today&#39;s date. If there is none yet, Arkenda creates it. Press it again
+the same day and you land on the same note.</p>
+<p>Open it from:</p>
+<ul>
+<li>the sidebar&#39;s <strong>Today&#39;s note</strong> view;</li>
+<li>the command palette (<strong>Today&#39;s note</strong>);</li>
+<li>the key <strong>Ctrl+Alt+H</strong>. On a Mac keyboard there is no default key (⌘⌥H is macOS&#39;s Hide Others); set one in
+<strong>Settings ▸ Workspace ▸ Shortcuts</strong>;</li>
+<li>on a phone, the create button&#39;s menu.</li>
+</ul>
+<p>If the note cannot be opened, you get <strong>Today&#39;s note could not be opened.</strong> and, on the page, <strong>Try again</strong>.</p>
+<h3 id="what-a-new-daily-note-holds">What a new daily note holds</h3>
+<p>The note is created at the top level of the vault (not in a notebook), titled with the date, and starts with three
+sections: <strong>Focus</strong> (a bullet to fill), <strong>Log</strong> (a first bullet with the current time, such as <code>09:30</code>) and
+<strong>Notes</strong>. The headings follow the app&#39;s language. When several live notes have the same title, the oldest one
+opens; a note in the trash does not count.</p>
+<p>The same structure is available as a note template, <strong>Daily log</strong>, for a note you create yourself.</p>
+<h3 id="the-title-format">The title format</h3>
+<p>The title is today&#39;s date in local time. The default is <code>20260305</code> for 5 March 2026. Change it in <strong>Settings ▸
+Workspace ▸ Advanced ▸ Daily notes ▸ Title format</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>YYYYMMDD</code> (default)</td>
+<td><code>20260305</code></td>
+</tr>
+<tr>
+<td><code>YYYY-MM-DD</code></td>
+<td><code>2026-03-05</code></td>
+</tr>
+<tr>
+<td><code>DD-MM-YYYY</code></td>
+<td><code>05-03-2026</code></td>
+</tr>
+<tr>
+<td><code>MM-DD-YYYY</code></td>
+<td><code>03-05-2026</code></td>
+</tr>
+<tr>
+<td><code>DD.MM.YYYY</code></td>
+<td><code>05.03.2026</code></td>
+</tr>
+<tr>
+<td><code>YYYY.MM.DD</code></td>
+<td><code>2026.03.05</code></td>
+</tr>
+</tbody></table>
+<p>The settings page shows today&#39;s title in the chosen format. The choice applies to this device only, and no format
+uses <code>/</code>, because a title becomes a file name in a folder vault. Notes made with an earlier format keep their titles:
+Arkenda finds today&#39;s note by its title in the current format, so changing the format makes the next &quot;Today&#39;s note&quot;
+create a new one.</p>
+<p>AI assistants connected through <a href="mcp.html">MCP</a> can read and create the daily note too (<code>get_daily_note</code>,
+<code>create_daily_note</code>).</p>
+<h2 id="the-today-page">The Today page</h2>
+<p><strong>Today</strong> is one scroll for the day: a week strip, then the day&#39;s events and tasks. It is the phone&#39;s <strong>Today</strong> tab,
+and a <strong>Today</strong> view in the sidebar. It shows while <strong>Calendar</strong> or <strong>Todos</strong> is on, and each part only if its feature
+is on.</p>
+<ul>
+<li><strong>The week strip</strong> shows seven days, with a dot under a day that has events or tasks. Tap a day to show it.
+Swipe the strip sideways for the next or previous week, or pull it down (or use <strong>Show the month</strong>) for the
+month; <strong>Hide the month</strong> brings the strip back.</li>
+<li><strong>Today</strong> (the button beside the date) returns to the current day when you are looking at another.</li>
+<li><strong>Events</strong> lists the day&#39;s events (<strong>No events on this day.</strong> when empty).</li>
+<li><strong>Tasks</strong> (the Todos feature) lists what is overdue, due today and upcoming, with a quick add dated on the day shown. With a day
+picked, it lists the tasks due on it (<strong>No tasks due on this day.</strong>).</li>
+</ul>
+<p>The page moves to the next day by itself at local midnight.</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locales en Markdown simple. Gratis.</p></div>
+  <nav aria-label="Sitio" class="cols">
+    <div><h2>Producto</h2><ul>
+      <li><a href="../index.html#whats-new">Funciones</a></li>
+      <li><a href="../download.html">Descargar</a></li>
+      <li><a href="../../playground/">Pruébelo</a></li>
+      <li><a href="../changelog.html">Novedades</a></li>
+    </ul></div>
+    <div><h2>Desarrolladores</h2><ul>
+      <li><a href="../plugins/index.html">Guía de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Acerca de</h2><ul>
+      <li><a href="../privacy.html">Privacidad</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licencia</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Reportar un problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versiones en GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

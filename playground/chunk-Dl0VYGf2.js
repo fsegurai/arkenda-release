@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-DIidhGrp.js";import"./main-M2HRFGWF.js";export{d as createShortcodeTable};

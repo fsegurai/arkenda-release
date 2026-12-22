@@ -1,0 +1,1 @@
+import{a as Yh,i as Xh,n as Ve,r as Vh,t as Uh}from"./chunk-CEJvD415.js";import"./main-M2HRFGWF.js";export{Vh as openPdf};

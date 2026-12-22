@@ -1,0 +1,1 @@
+import{Bn as ee}from"./chunk-BfD5Esla.js";import{Ya as No,et as s,ft as w}from"./main-M2HRFGWF.js";function f(m){let e={path:`/calendar`,label:`views.calendar`,icon:`calendar`,command:`calendar`};return No(m,()=>w({calendar:ee})),s.update(n=>[...n.filter(r=>r.path!==e.path),e]),()=>s.update(n=>n.filter(r=>r!==e))}export{f as installCalendar};

@@ -1,0 +1,1 @@
+import{na as A}from"./main-M2HRFGWF.js";var t=new A(`DICTATION`,{providedIn:`root`,factory:()=>null});export{t};

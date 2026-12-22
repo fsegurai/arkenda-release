@@ -1,0 +1,1 @@
+import{Oa as I,Qo as ie,Vr as r,ua as Bo}from"./main-M2HRFGWF.js";var n=class a{_window=I(r);available=Bo(!1);reload(){this._window?.location.reload()}static ɵfac=function(r){return new(r||a)};static ɵprov=ie({token:a,factory:a.ɵfac,providedIn:`root`})};export{n as t};

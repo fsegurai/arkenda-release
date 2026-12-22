@@ -1,0 +1,1 @@
+import{na as A}from"./main-M2HRFGWF.js";var n=new A(`ARKENDA_WINDOW_EFFECT_NATIVE`);export{n as t};

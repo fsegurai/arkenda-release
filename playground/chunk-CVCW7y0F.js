@@ -1,0 +1,1 @@
+import{t as h}from"./chunk-CiLPvggf.js";import"./chunk-D-RtgxWm.js";import"./main-M2HRFGWF.js";var i=2e4;function a(t,o,n){h(t,n?{message:o,action:n,duration:i}:{message:o})}export{a as showObsNotice};

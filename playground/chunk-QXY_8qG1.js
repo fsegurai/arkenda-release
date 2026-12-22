@@ -1,0 +1,4 @@
+import{N as Pe,tt as an}from"./chunk-IK0w-qKb.js";import{Pi as Oe,Xs as r,Ys as k,Yt as le,Zs as s,pr as x}from"./main-M2HRFGWF.js";import{i as H}from"./chunk-B8Agmvpo.js";var N=`whiteboard`;var b=`\`\`\`${Pe}
+${an}
+\`\`\`
+`;async function E(e,t){let o=await e.create(s(r({},t),{body:t.body??b}));try{return{note:await e.transform(o.id,(f,l)=>H(f,N,l)),typed:!0}}catch(r){return k.error(`editor`,`The new whiteboard could not be typed; it opens as a note.`,void 0,r),{note:o,typed:!1}}}async function g(e){let{note:r}=await E(e.get(x),{title:e.get(Oe).translate(`whiteboard.newTitle`),body:b});await e.get(le).navigate([`/notes`,r.id])}export{g as i,N as n,b as r,E as t};

@@ -1,0 +1,1 @@
+function s(t,n){let[e,r,o]=t.split(`-`).map(Number),a=/* @__PURE__ */ new Date(0);return a.setUTCFullYear(e,r-1,o+n),a.toISOString().slice(0,10)}function i(t=/* @__PURE__ */ new Date){return`${String(t.getFullYear()).padStart(4,`0`)}-${String(t.getMonth()+1).padStart(2,`0`)}-${String(t.getDate()).padStart(2,`0`)}`}export{s as n,i as t};

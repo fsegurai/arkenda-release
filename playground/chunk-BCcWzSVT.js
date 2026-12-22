@@ -1,0 +1,1 @@
+import{na as A}from"./main-M2HRFGWF.js";var e={arm:()=>Promise.resolve(),release:()=>Promise.resolve()};var i=new A(`ARKENDA_MICROPHONE`,{providedIn:`root`,factory:()=>e});export{i as t};

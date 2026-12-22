@@ -1,0 +1,1 @@
+import{x as i}from"./chunk-CTM_rNab.js";import"./main-M2HRFGWF.js";var m={manifest:i,activate(a){a.markdown.registerFeature({name:`diagrams`,load:()=>import(`./chunk-BgRzjzYP.js`).then(r=>r.default)}),a.editor.registerInsertItem({id:`mermaid`,title:`Mermaid diagram`,detail:"```mermaid",text:"```mermaid\nflowchart LR\n  A --> B\n```",cursor:33})}};export{m as default};

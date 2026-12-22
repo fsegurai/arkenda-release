@@ -1,0 +1,1 @@
+import{i as x}from"./chunk-Dkju2--Z.js";import{t as c}from"./chunk-Z8zrSNXN.js";var o=()=>c(x());var d=()=>Math.max(...Object.values(o()).map(t=>t.localBytes));export{o as n,d as t};

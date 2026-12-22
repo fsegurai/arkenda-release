@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Whiteboard and Markdown · Arkenda</title>
+<meta name="description" content="Guides for using Arkenda.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prose.css">
+<link rel="alternate" hreflang="en" href="whiteboard-markdown.html">
+<link rel="alternate" hreflang="es" href="../es/docs/whiteboard-markdown.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/docs/whiteboard-markdown.html">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Arkenda home"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html#whats-new">Features</a></li><li><a href="../index.html#platforms">Platforms</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Docs</a></li><li><a href="../download.html">Download</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Language: English"><span class="gl" aria-hidden="true"></span><span>EN</span></summary>
+  <ul>
+    <li><span class="lang" lang="en" aria-current="true">English</span></li>
+    <li><a class="lang" href="../es/docs/whiteboard-markdown.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><a class="lang" href="../pt/docs/whiteboard-markdown.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← All docs</a>
+  <article class="prose" lang="en">
+<h1 id="whiteboard-and-markdown">Whiteboard and Markdown</h1>
+<p>A whiteboard can hold more than boxes and arrows: its cards read and draw Markdown the way a note&#39;s preview does.</p>
+<ul>
+<li><strong>Markdown card</strong> (Insert ▸ Markdown card): double-click to write Markdown, up to 20,000 characters (Ctrl or Cmd
+plus Enter finishes). It shows headings, lists, tasks, tables and highlighted code, drawn like a note&#39;s preview;
+scripts and raw HTML never run. Exported to SVG or PNG it is a still picture of its text, with no live parts.</li>
+<li><strong>Links in text:</strong> type <code>[[</code> in a text, a sticky or a Markdown card to choose a note by title. The link shows
+underlined; click it (Ctrl or Cmd plus click while editing) to open the note. These links count as backlinks of the
+note, like the links of a note.</li>
+<li><strong>Transclusion</strong> (Insert ▸ Transclude a note section): type <code>[[Note#Heading]]</code> or <code>[[Note#^block]]</code>. The board
+shows that heading&#39;s section or that block, live; click its title to open the note. A note or a section that is
+gone shows a &quot;Not found&quot; box. On a published site, the section of a note the site does not publish
+is replaced by &quot;Linked content is not shown&quot;.</li>
+<li><strong>Import Markdown…</strong> (Export menu): a Markdown file, or <strong>Import a note as an outline…</strong>, turns headings and nested
+lists into a tree from left to right, with a box per heading or item and a connector from each parent to its
+children. <strong>Frame each top-level heading</strong> adds a frame around each tree. One import is one undo step, and it takes
+up to 500 headings and items and 1 MB of text.</li>
+<li><strong>Mermaid diagram</strong> (Insert ▸ Mermaid diagram): double-click to write the diagram. It is drawn by the Diagrams
+plugin and exports as a picture; a mistake shows Mermaid&#39;s message. With the plugin off, the element shows its
+source and a hint.</li>
+</ul>
+<h2 id="editing-a-note-from-the-board">Editing a note from the board</h2>
+<p>A <strong>note card</strong>, and a transclusion, can be edited where it sits: double-click it (or press Enter on it) and write
+Markdown; Ctrl or Cmd plus Enter, or clicking away, saves, and Escape cancels. Typing <code>[[</code> completes with note titles.
+Click the title strip to open the note instead.</p>
+<ul>
+<li><strong>Where it is saved:</strong> in the note itself, through its own save, not in the board. A note card edits the note&#39;s whole
+text; a transclusion edits only the heading section or the block it shows, and the rest of the note, its properties
+included, stays exactly as it was. A block keeps its <code>^id</code>: an edit that removes it is not saved, and the editor
+stays open on what you wrote.</li>
+<li><strong>Undo:</strong> the board&#39;s Undo does not undo it. The note has its own history (the History panel), and a toast says so
+after each save.</li>
+<li><strong>If the note changed meanwhile:</strong> nothing is overwritten. &quot;The note changed&quot; offers <strong>Keep mine</strong> (your text is
+written over the note as it is now, as a new version, so the other one stays in the history) or <strong>Back to editing</strong>
+(Cancel, Escape or a click outside: the editor opens again with your text, nothing is dropped). For a transclusion, a
+change in another part of the note is no conflict.</li>
+<li><strong>Reload:</strong> the editor has a <strong>Reload</strong> button over its top-right corner. It shows the note as it is now, and asks
+first when that would drop text you typed (<strong>Back to editing</strong> keeps it).</li>
+<li><strong>When it only opens the note:</strong> a read-only board, a locked card, while presenting, a trashed note, a part too long to edit here
+(100,000 characters), or a note that mixes line endings.</li>
+</ul>
+<p>An older version of Arkenda opening the board keeps these elements as they are and shows a placeholder.</p>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Local-first notes in plain Markdown. Free to use.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Product</h2><ul>
+      <li><a href="../index.html#whats-new">Features</a></li>
+      <li><a href="../download.html">Download</a></li>
+      <li><a href="../playground/">Playground</a></li>
+      <li><a href="../changelog.html">Changelog</a></li>
+    </ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../plugins/index.html">Plugin guide</a></li>
+      <li><a href="../plugins/api.html">Plugin API</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></li>
+    </ul></div>
+    <div><h2>About</h2><ul>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">License</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Releases on GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

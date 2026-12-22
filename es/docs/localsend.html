@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>LocalSend · Arkenda</title>
+<meta name="description" content="Guías para usar Arkenda.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/prose.css">
+<link rel="alternate" hreflang="en" href="../../docs/localsend.html">
+<link rel="alternate" hreflang="es" href="localsend.html">
+<link rel="alternate" hreflang="pt-BR" href="../../pt/docs/localsend.html">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Inicio de Arkenda"><img src="../../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><ul><li><a href="../index.html#whats-new">Funciones</a></li><li><a href="../index.html#platforms">Plataformas</a></li><li><a href="../index.html#plugins">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace</a></li><li><a href="../index.html#docs" aria-current="page">Guías</a></li><li><a href="../download.html">Descargar</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Idioma: Español"><span class="gl" aria-hidden="true"></span><span>ES</span></summary>
+  <ul>
+    <li><a class="lang" href="../../docs/localsend.html" hreflang="en" lang="en" aria-label="View this site in English">English</a></li>
+    <li><span class="lang" lang="es" aria-current="true">Español</span></li>
+    <li><a class="lang" href="../../pt/docs/localsend.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Todas las guías</a><p class="notice" lang="es">Esta página solo está disponible en inglés.</p>
+  <article class="prose" lang="en">
+<h1 id="localsend">LocalSend</h1>
+<p><strong>LocalSend</strong> exchanges notes, files and texts with the <a href="https://localsend.org">LocalSend</a> apps on the same
+network: phones, tablets and computers that run LocalSend, yours or someone else&#39;s. It is not sync: nothing of your
+vault goes out unless you send it, and nothing comes in unless you accept it. For syncing your own devices, see
+<a href="sync.html">Sync between your devices</a>.</p>
+<p>LocalSend works in the <strong>desktop</strong> apps (Linux, Windows, macOS) and on <strong>Android</strong>. The web version does not have
+it.</p>
+<h2 id="turn-it-on">Turn it on</h2>
+<p>LocalSend is <strong>off by default</strong>, on every device. Turn it on in <strong>Settings ▸ Sync &amp; data</strong>, with the <strong>LocalSend</strong>
+switch. The choice applies to this device only.</p>
+<p>While it is on, Arkenda announces this device on your local network and listens on a port (53317, or another free one)
+for transfers. Turn it off and the port closes. On Android 17 and later, Arkenda first asks for the local network
+permission; if you refused it, allow it in the system settings, then turn LocalSend off and on.</p>
+<h2 id="receive">Receive</h2>
+<p>Every transfer asks first (<strong>Receive with LocalSend?</strong>), with the sender&#39;s name, its device, how many items and their
+size. <strong>Accept</strong> asks where they go, as a share does: your Inbox, a new note, or the end of a note you pick.
+<strong>Decline</strong>, Escape, or 60 seconds without an answer refuse it.</p>
+<ul>
+<li>A text becomes a new item or its lines; each file is stored like any attachment (its type is read from its bytes,
+and it keeps to the attachment size limits) on a line of its own.</li>
+<li>At most 20 items come at once, with at most 4 GB in all and 2 GB in one file; a text can be 64,000 characters long.
+One larger than it said, or than the limits, is refused.</li>
+<li>Files wait outside your vault until they are added, and are deleted then. A big file is read from where it waits a
+piece at a time as it is stored, so it is never held whole in memory. If adding it fails, it stays there; it is
+deleted after a few minutes or when LocalSend stops.</li>
+</ul>
+<h2 id="send">Send</h2>
+<ul>
+<li><strong>Send with LocalSend…</strong> in a note&#39;s <strong>…</strong> menu, and <strong>Send note with LocalSend…</strong> in the command palette, send
+the note as <code>&lt;title&gt;.md</code>.</li>
+<li>A file attached to a note has a <strong>LocalSend</strong> button on its card.</li>
+</ul>
+<p>Pick a device among those heard on the network (<strong>Refresh</strong> looks again); open LocalSend on the other device first. A
+progress notice shows the items sent, then <strong>Sent with LocalSend.</strong> If the other device declines, is busy, or
+refuses, Arkenda says so. When the other device asks for a PIN, Arkenda asks you for it once.</p>
+<h2 id="a-pin">A PIN</h2>
+<p>A PIN makes senders prove they know it before you are asked to accept. While LocalSend is on, set it in <strong>Settings ▸
+Sync &amp; data</strong> under the switch (<strong>Set PIN…</strong>, <strong>Change PIN…</strong>, <strong>Clear PIN</strong>), or with the <strong>LocalSend PIN…</strong> command
+in the command palette. A PIN is 4 to 32 characters, without spaces, and is kept on this device only. The page says
+whether one is set, never the PIN itself. After 3 wrong PINs from one device, that device is refused for a minute.</p>
+<h2 id="security">Security</h2>
+<ul>
+<li>Nothing is sent to your vault&#39;s other devices, to a server or to the internet: LocalSend talks only on your local
+network.</li>
+<li>Arkenda only sends to a device it heard on the network, and only to the certificate that device announced.</li>
+<li>Your device&#39;s certificate is made once and kept on this device. If its file is damaged, Arkenda makes it again from
+the same key at the next start, and other devices learn the new fingerprint when you are next heard.</li>
+<li>While LocalSend is on, a port is open on your local network, so turn it off on networks you do not trust.</li>
+<li>The LocalSend protocol publishes no license; Arkenda implements it from its public description.</li>
+</ul>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Notas locales en Markdown simple. Gratis.</p></div>
+  <nav aria-label="Sitio" class="cols">
+    <div><h2>Producto</h2><ul>
+      <li><a href="../index.html#whats-new">Funciones</a></li>
+      <li><a href="../download.html">Descargar</a></li>
+      <li><a href="../../playground/">Pruébelo</a></li>
+      <li><a href="../changelog.html">Novedades</a></li>
+    </ul></div>
+    <div><h2>Desarrolladores</h2><ul>
+      <li><a href="../plugins/index.html">Guía de plugins</a></li>
+      <li><a href="../plugins/api.html">API de plugins</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/es/">Marketplace de plugins</a></li>
+    </ul></div>
+    <div><h2>Acerca de</h2><ul>
+      <li><a href="../privacy.html">Privacidad</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">Licencia</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Reportar un problema</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Versiones en GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

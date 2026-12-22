@@ -1,0 +1,1 @@
+var n=class extends Error{constructor(i,t,r){super(t,r?.cause===void 0?void 0:{cause:r.cause});this.code=i}code;name=`MediaPlaybackError`};var d=e=>e?.code===3||e?.code===4;var o=/^[0-9a-f]{64}$/;var l=e=>o.test(e);export{l as n,n as r,d as t};

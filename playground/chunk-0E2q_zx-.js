@@ -1,0 +1,1 @@
+import{Gn as l,Ra as Ku,ua as Bo,ya as Fh}from"./main-M2HRFGWF.js";function c(p,f,s){let n=Bo(null),o=Bo(!1);return Ku(()=>{!p()||Fh(n)||Fh(()=>{o.set(!1),l(f).then(e=>n.set(e),e=>{console.error(e),o.set(!0)})})}),Ku(()=>{let e=s(),l=n();e&&l&&e.length===0&&e.createComponent(l)}),o.asReadonly()}export{c as t};

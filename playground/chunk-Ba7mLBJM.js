@@ -1,0 +1,1 @@
+import{na as A}from"./main-M2HRFGWF.js";var r=()=>import(`./chunk-BqLBssji.js`).then(e=>e.vaultReminders);var i$1=()=>import(`./chunk-BZgJQUcZ.js`).then(e=>e.remindNote);var m=()=>import(`./chunk-BZgJQUcZ.js`).then(e=>e.pickTaskTime);var i=new A(`ARKENDA_NATIVE_REMINDERS`,{providedIn:`root`,factory:()=>null});export{r as i,i$1 as n,m as r,i as t};

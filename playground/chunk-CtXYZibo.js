@@ -1,0 +1,1 @@
+import{na as A}from"./main-M2HRFGWF.js";var r=new A(`ARKENDA_KRUNNER`,{providedIn:`root`,factory:()=>null});export{r as t};

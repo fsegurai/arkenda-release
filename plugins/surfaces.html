@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Surfaces · Arkenda</title>
+<meta name="description" content="How to build an Arkenda plugin.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prose.css">
+<link rel="alternate" hreflang="en" href="surfaces.html">
+<link rel="alternate" hreflang="es" href="../es/plugins/surfaces.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/plugins/surfaces.html">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="Arkenda home"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Arkenda</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html#whats-new">Features</a></li><li><a href="../index.html#platforms">Platforms</a></li><li><a href="../index.html#plugins" aria-current="page">Plugins</a></li><li><a href="https://fsegurai.github.io/arkenda-marketplace/">Marketplace</a></li><li><a href="../index.html#docs">Docs</a></li><li><a href="../download.html">Download</a></li></ul></nav>
+  <div class="tools">
+    <details class="langs"><summary aria-label="Language: English"><span class="gl" aria-hidden="true"></span><span>EN</span></summary>
+  <ul>
+    <li><span class="lang" lang="en" aria-current="true">English</span></li>
+    <li><a class="lang" href="../es/plugins/surfaces.html" hreflang="es" lang="es" aria-label="Ver este sitio en español">Español</a></li>
+    <li><a class="lang" href="../pt/plugins/surfaces.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ver este site em português">Português (Brasil)</a></li>
+  </ul></details>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span class="gl" aria-hidden="true"></span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="gl gl-menu" aria-hidden="true"></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap doc">
+  <a class="back" href="index.html">← Plugin guide</a>
+  <article class="prose" lang="en">
+<h1 id="surfaces">Surfaces</h1>
+<p>Where a plugin can show, and when to use each place. Declare every item in <code>contributes</code> first:
+the app shows titles from there before any code runs, and refuses an undeclared id (<code>not-declared</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Contribution kind</th>
+<th>Shows as</th>
+<th>Call</th>
+<th>Permission</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>commands</code></td>
+<td>A command in the palette, with an optional default hotkey</td>
+<td><code>commands.register</code></td>
+<td><code>commands</code></td>
+</tr>
+<tr>
+<td><code>insertItems</code></td>
+<td>A block in every insert menu of the editor</td>
+<td><code>editor.registerInsertItem</code></td>
+<td><code>editor</code></td>
+</tr>
+<tr>
+<td><code>toolbarItems</code></td>
+<td>A button on the editor toolbar</td>
+<td><code>editor.registerToolbarItem</code></td>
+<td><code>editor</code></td>
+</tr>
+<tr>
+<td><code>sidebarPanels</code></td>
+<td>A tool: a sidebar panel, or a chip in the status bar</td>
+<td><code>views.registerSidebarPanel</code></td>
+<td><code>ui:panels</code></td>
+</tr>
+<tr>
+<td><code>dashboardWidgets</code></td>
+<td>A widget on the dashboard or in the Widgets panel</td>
+<td><code>dashboard.registerWidget</code></td>
+<td><code>ui:widgets</code></td>
+</tr>
+<tr>
+<td><code>settingsTabs</code></td>
+<td>A tab of its own in its settings page</td>
+<td><code>settings.registerTab</code></td>
+<td><code>ui:panels</code></td>
+</tr>
+<tr>
+<td><code>views</code></td>
+<td>A full-page view: its own route and an entry in the sidebar&#39;s Views</td>
+<td><code>views.registerView</code></td>
+<td><code>ui:views</code></td>
+</tr>
+<tr>
+<td><code>markdownFeatures</code></td>
+<td>A fenced code block language it renders</td>
+<td><code>markdown.registerCodeBlock</code></td>
+<td><code>markdown</code></td>
+</tr>
+<tr>
+<td><code>themes</code></td>
+<td>A theme in the app&#39;s theme picker</td>
+<td><code>appearance.registerTheme</code></td>
+<td><code>ui:themes</code></td>
+</tr>
+<tr>
+<td><code>editorThemes</code></td>
+<td>An editor theme in the editor theme gallery and picker</td>
+<td><code>appearance.registerEditorTheme</code></td>
+<td><code>ui:themes</code></td>
+</tr>
+<tr>
+<td><code>syncSources</code></td>
+<td>A sync source in Settings ▸ Sync &amp; devices (<code>syncing</code> category, API 1.1)</td>
+<td><code>sync.registerSource</code></td>
+<td><code>sync</code></td>
+</tr>
+</tbody></table>
+<p>Users can rename your commands, toolbar buttons, panels and widgets, and hide or reorder commands
+(Settings ▸ Customize). They find them by id, so <strong>keep ids stable across versions</strong>, and never rely
+on your own title being shown.</p>
+<h2 id="commands">Commands</h2>
+<p>Use a command for anything a person may want from the keyboard. Its title and default hotkey come
+from <code>contributes.commands</code>; the hotkey (<code>Mod-Shift-k</code>) is shown for approval when the plugin is
+reviewed and bound only when free (the app&#39;s and the user&#39;s keys win; reserved keys never bind).</p>
+<p>A command may edit the note: with the <code>editor</code> permission, its <code>run</code> can read the text the person selected (or the table or block at the
+caret) with <code>ctx.editor.getSelection({ expand })</code> and replace it with <code>ctx.editor.replaceRange</code>, as one undo step. Both work only while
+the command the person just ran is running, on the focused pane&#39;s note, never a background one. See <a href="api.html#editing-the-selection-ctxeditor"><code>ctx.editor</code></a>.</p>
+<p><img src="../files/wiki/1.0.0/content/api/images/palette.png" alt="The command palette"></p>
+<h2 id="insert-items-and-toolbar-items">Insert items and toolbar items</h2>
+<p>Use an insert item for a block people add while writing; a toolbar item for a frequent action on
+the editor toolbar. Both are data, checked when registered:</p>
+<ul>
+<li><code>text</code>: the Markdown it inserts, up to 4 KB; <code>cursor</code>: where the caret goes (its end by default).</li>
+<li><code>icon</code>: one of <code>PLUGIN_EDITOR_ICONS</code>; anything else is refused.</li>
+<li>Insert items only: <code>group</code> (one of <code>PLUGIN_INSERT_GROUPS</code>, <code>plugins</code> by default), up to 8
+<code>keywords</code> the menus&#39; filter matches, and a <code>detail</code> (up to 120 characters) shown in the <code>/</code> menu.</li>
+<li>A toolbar item either inserts <code>text</code> or runs one of your <code>command</code>s.</li>
+</ul>
+<pre><code class="language-ts">await ctx.editor.registerInsertItem({
+  id: &#39;meeting&#39;, text: &#39;## Meeting\n\n- &#39;, icon: &#39;format-calendar&#39;, group: &#39;basic&#39;, keywords: [&#39;agenda&#39;],
+});
+</code></pre>
+<p><img src="../files/wiki/1.0.0/content/api/images/insert-menu-slash.png" alt="The insert menu"></p>
+<h2 id="tools-sidebar-panels-and-status-chips">Tools: sidebar panels and status chips</h2>
+<p>Use a panel for something people keep open next to their note. A panel is a <em>tool</em>, and a tool shows
+in one place at a time: the left sidebar, the right sidebar, the status bar or the note list. In the
+status bar it is a chip whose click opens the same view in a popover (a bottom sheet on phones). In the note
+list (<code>list</code>) it is a section above the notes, such as a saved search, with the same view as in a sidebar.</p>
+<ul>
+<li><code>places</code>: distinct values among <code>left</code>, <code>right</code>, <code>status</code> and <code>list</code>; both sidebars without it.</li>
+<li><code>defaultPlace</code>: one of <code>places</code>; <code>left</code> (else its first place) without it.</li>
+<li><code>icon</code>: one of <code>PLUGIN_PANEL_ICONS</code>, for its tab.</li>
+<li><code>order</code>: a whole number from 0 to 1000, its position among the sections of its sidebar (a person&#39;s order wins); without it, after the built-in sections, by plugin and panel id.</li>
+<li><code>collapsible</code>: <code>true</code> (the default) or <code>false</code>, whether its header folds it.</li>
+<li><code>display</code>: on the right sidebar, <code>tab</code> (the default: a tab of its own) or <code>stack</code> (stacked with the other panels in the Panels tab); the person switches it from the panel&#39;s header.</li>
+</ul>
+<p>An invalid <code>order</code>, <code>collapsible</code> or <code>display</code> requested in code fails the registration, even when the manifest also sets that field.</p>
+<p>A <code>list</code> section is ordered, folded and hidden like a sidebar section (Customize sidebars, Note list group), and
+a person can move it to a sidebar if it allows one. Turning the plugin off removes the section and keeps where the
+person put it. <code>list</code> is new in this version: an older Arkenda refuses a manifest, or a registration, that names a
+place it does not know, so a plugin that offers <code>list</code> sets <code>minAppVersion</code> to this version.</p>
+<p>The person moves a tool among its places, from its menu or in Settings ▸ Workspace ▸ Panels and
+status bar; their choice wins. On the desktop, a tool that allows <code>status</code> can also go to Arkenda&#39;s
+title bar: a host place you never declare.</p>
+<pre><code class="language-json">&quot;sidebarPanels&quot;: [{ &quot;id&quot;: &quot;timer&quot;, &quot;title&quot;: &quot;Timer&quot;, &quot;places&quot;: [&quot;right&quot;, &quot;status&quot;], &quot;defaultPlace&quot;: &quot;status&quot; }]
+</code></pre>
+<p><img src="../files/wiki/1.0.0/content/api/images/status-bar.png" alt="A tool in the status bar">
+<img src="../files/wiki/1.0.0/content/api/images/tool-popover.png" alt="A tool&#39;s popover"></p>
+<h2 id="widgets">Widgets</h2>
+<p>Use a widget for a glanceable summary. It lives on the dashboard or in the Widgets panel (<code>aside</code>).</p>
+<ul>
+<li><code>category</code>: one of <code>notes</code>, <code>tasks</code>, <code>time</code>, <code>focus</code>, <code>insights</code>, <code>other</code> (the default); the
+pickers group widgets by it.</li>
+<li><code>places</code>: distinct values among <code>dashboard</code> and <code>aside</code>; the dashboard only without it.</li>
+<li><code>defaultPlace</code>: one of <code>places</code>; <code>dashboard</code> (else its first place) without it.</li>
+<li><code>defaultSize</code> and <code>minSize</code> (<code>{ w, h }</code>) at registration. The dashboard turns the width into a size class (S, M, L or Wide) and packs the cards by their real height.</li>
+<li><code>isEmpty</code> (optional, a function; a signal fits) and <code>emptyHint</code> (one line, at most 120 characters): while <code>isEmpty()</code> is <code>true</code> the dashboard shows the widget as its title and the hint, without creating its component or <code>render</code>. Translate the hint as <code>plugins.&lt;plugin id&gt;.widgets.&lt;widget id&gt;.empty</code>.</li>
+</ul>
+<p><img src="../files/wiki/1.0.0/content/api/images/dashboard.png" alt="The dashboard">
+<img src="../files/wiki/1.0.0/content/api/images/widgets-panel.png" alt="The Widgets panel"></p>
+<p>Panels, widgets, settings tabs and full-page views show a <code>SandboxView</code>: headings, text (<code>muted</code> or <code>strong</code>), lists,
+links to notes and tags, and buttons that call your <code>onAction</code>. Limits are in
+<a href="sandbox.html#limits">The sandbox</a>.</p>
+<pre><code class="language-ts">{ blocks: [
+  { kind: &#39;heading&#39;, text: &#39;Today&#39; },
+  { kind: &#39;text&#39;, text: &#39;3 notes&#39;, tone: &#39;muted&#39; },
+  { kind: &#39;list&#39;, items: [{ kind: &#39;note&#39;, noteId: &#39;n1&#39;, label: &#39;Plan&#39; }, { kind: &#39;tag&#39;, tag: &#39;work&#39; }] },
+  { kind: &#39;button&#39;, label: &#39;Refresh&#39;, action: &#39;refresh&#39; },
+] }
+</code></pre>
+<h2 id="full-page-views">Full-page views</h2>
+<p>Use a view for something that needs a whole page: a reading list, a board, a report. It has its own
+route, <code>/view/&lt;plugin id&gt;/&lt;view id&gt;</code>, and an entry in the sidebar&#39;s <strong>Views</strong> that people treat like any
+built-in view: show it in the sidebar or keep it under More, and reorder it (from the view&#39;s menu, the
+More launcher or Customize sidebars). A new view starts under More, so it never pushes the app&#39;s own
+views around.</p>
+<ul>
+<li>Declare it in <code>contributes.views</code>: <code>id</code> and <code>title</code> as for any item, <code>icon</code> (required: one of
+<code>PLUGIN_PANEL_ICONS</code>, shown on its entry) and an optional <code>description</code> (up to 200 characters), shown
+under the page&#39;s title. No other field is allowed. The manifest&#39;s values are the reviewed ones: the
+call cannot change the title or the description, and its <code>icon</code> only fills in when the manifest has none.</li>
+<li>Ask for the <code>ui:views</code> permission. <code>ui:panels</code> does not cover it.</li>
+<li>Register it with <code>ctx.views.registerView({ id, view })</code>. <code>view</code> is the same <code>SandboxView</code> a panel
+sends, and <code>handle.update(view)</code> and <code>onAction</code> work exactly as they do for a panel: the page is drawn
+by the app, as text, and never runs your markup or code.</li>
+<li>A view&#39;s content reaches the page only through the sandbox. Until your plugin has registered it, and
+whenever it is off, the page says so (<code>This view is not available</code>) and links to Settings ▸ Plugins,
+never a blank page. People&#39;s place for the entry is kept while the plugin is off and applies again when
+it comes back.</li>
+<li>Keep ids stable: the route and the stored place are by plugin id and view id.</li>
+</ul>
+<pre><code class="language-json">&quot;views&quot;: [{ &quot;id&quot;: &quot;reading-list&quot;, &quot;title&quot;: &quot;Reading list&quot;, &quot;icon&quot;: &quot;note&quot;, &quot;description&quot;: &quot;What to read next.&quot; }]
+</code></pre>
+<pre><code class="language-ts">const page = await ctx.views.registerView({
+  id: &#39;reading-list&#39;,
+  view: { blocks: [{ kind: &#39;heading&#39;, text: &#39;To read&#39; }, { kind: &#39;button&#39;, label: &#39;Refresh&#39;, action: &#39;refresh&#39; }] },
+});
+// Later: page.update({ blocks: [...] }). An `onAction(&#39;refresh&#39;)` handler runs when the button is pressed.
+</code></pre>
+<p>Built-in plugins register the same view with <code>ctx.views.registerView({ id, title, icon, component })</code>,
+their own component in the page.</p>
+<h2 id="settings-tabs">Settings tabs</h2>
+<p>Use the declarative <a href="settings.html">settings</a> first; add a tab only for something fields cannot
+express (a status, a list of results).</p>
+<p><img src="../files/wiki/1.0.0/content/api/images/settings-plugin-pomodoro.png" alt="A plugin&#39;s settings page"></p>
+<h2 id="markdown-code-blocks">Markdown code blocks</h2>
+<p><code>markdown.registerCodeBlock({ id, render })</code> renders fenced blocks whose language is a declared
+<code>markdownFeatures</code> id (<code>```reading-time</code>). <code>render(source)</code> returns HTML; the app sanitizes
+it (no scripts, styles, frames, forms, event handlers or unsafe URLs) and hardens it like a note.
+When rendering fails, the code block stays.</p>
+<h2 id="themes">Themes</h2>
+<p>A theme is token values only (<code>THEME_TOKENS</code>: colours, quoted font stacks, radii, line heights),
+with an optional dark set. Anything outside the token grammar, or text below 4.5:1 contrast on the
+background, is refused. A theme ships inside a plugin, or on its own, without code, in a <code>theme</code>
+<a href="package.html#theme-packages">theme package</a> that holds the same data.</p>
+<h3 id="a-themes-contrast-more-palette">A theme&#39;s Contrast More palette</h3>
+<p>Contrast is a choice on every theme (Settings ▸ Appearance ▸ Contrast: System or More; System follows the system&#39;s
+&quot;more contrast&quot; setting). While it is More, a theme draws its tuned high-contrast palette, so a theme does not need
+a separate high-contrast variant of itself. <code>contrastTokens</code> holds only the tokens that change, in the same grammar as
+<code>tokens</code>; the rest keep their standard value. A <code>both</code> theme gives the dark scheme&#39;s in <code>contrastDarkTokens</code> (when it
+is left out, <code>contrastTokens</code> serve both schemes, as <code>tokens</code> do for <code>darkTokens</code>), and <code>contrastDarkTokens</code> is refused on
+a theme that is not <code>both</code>. Text must still reach 4.5:1 on the background it ends up on: the contrast values are checked
+over the scheme&#39;s standard ones. A theme without a Contrast More palette keeps its standard look under More.</p>
+<p>The colour tokens include <code>--ark-color-info</code> (the state colour of an info callout or badge), beside <code>danger</code>,
+<code>success</code> and <code>warning</code>.</p>
+<pre><code class="language-ts">ctx.appearance.registerTheme({
+  id: &#39;calm-desk&#39;,
+  mode: &#39;both&#39;,
+  tokens: { &#39;--ark-color-bg&#39;: &#39;#fdf6e3&#39;, &#39;--ark-color-text&#39;: &#39;#3b3b3b&#39;, &#39;--ark-color-border&#39;: &#39;#ddd0b3&#39; },
+  darkTokens: { &#39;--ark-color-bg&#39;: &#39;#211a12&#39;, &#39;--ark-color-text&#39;: &#39;#ede0c8&#39;, &#39;--ark-color-border&#39;: &#39;#3a2f22&#39; },
+  contrastTokens: { &#39;--ark-color-text&#39;: &#39;#1f1608&#39;, &#39;--ark-color-border&#39;: &#39;#7a6644&#39; },
+  contrastDarkTokens: { &#39;--ark-color-text&#39;: &#39;#fff6e0&#39;, &#39;--ark-color-border&#39;: &#39;#a8926c&#39; },
+});
+</code></pre>
+<h3 id="a-themes-layout">A theme&#39;s layout</h3>
+<p>A theme may also name a <code>layout</code> (<code>PluginThemeLayout</code>): the layout it looks best with. It is data only,
+never DOM, CSS selectors or components, and it is one of:</p>
+<ul>
+<li>the name of a built-in layout preset: <code>&quot;focus&quot;</code>, <code>&quot;write&quot;</code> or <code>&quot;review&quot;</code>;</li>
+<li>a layout: any of <code>zen</code> (boolean), <code>mode</code> (<code>&quot;editor&quot;</code>, <code>&quot;split&quot;</code>, <code>&quot;preview&quot;</code>), <code>readingWidth</code>
+(<code>&quot;narrow&quot;</code>, <code>&quot;normal&quot;</code>, <code>&quot;wide&quot;</code>, <code>&quot;full&quot;</code>), <code>aside</code> (the right sidebar open), <code>panel</code> (the right sidebar
+panel, <code>&quot;&lt;plugin id&gt;/&lt;panel id&gt;&quot;</code>, or <code>null</code> for the first) and <code>sections</code>, the sidebar arrangement by section id.</li>
+</ul>
+<p><code>sections</code> takes <code>places</code> (id to <code>&quot;left&quot;</code>, <code>&quot;right&quot;</code> or <code>&quot;list&quot;</code>), <code>order</code> (a list of ids for each place),
+<code>collapsed</code> and <code>hidden</code> (lists of ids) and <code>display</code> (id to <code>&quot;tab&quot;</code> or <code>&quot;stack&quot;</code>, for the right sidebar). Only the
+sections named in <code>order</code> or <code>places</code> are arranged: of those, the ones not in <code>collapsed</code> or <code>hidden</code> are shown
+and unfolded. An id of a section that does not exist (a plugin that is off, a later version) is skipped. Lists and
+maps hold at most 64 ids, an id is up to 128 characters of letters, digits and <code>._@/-</code>, and an unknown field
+is refused (<code>invalid-params</code> for an installed plugin).</p>
+<p>The layout is <strong>offered, never applied on its own</strong>. When the person picks the theme in Settings ▸ Appearance,
+the page asks &quot;This theme also arranges the sidebars&quot; with <strong>Apply layout</strong> and <strong>Keep mine</strong>. Applying goes
+through the layout presets, so <strong>Restore previous layout</strong> brings their own arrangement back; Keep mine changes
+nothing. The choice is remembered for that theme on that device (it is not synced), so the page does not ask
+again. Switching to another theme, or turning the theme&#39;s plugin off, does <strong>not</strong> undo an applied layout: they
+keep what they have, and Restore previous layout (Settings ▸ Appearance and Settings ▸ Layout) is still there.</p>
+<pre><code class="language-ts">ctx.appearance.registerTheme({
+  id: &#39;calm-desk&#39;,
+  mode: &#39;both&#39;,
+  tokens: { &#39;--ark-color-bg&#39;: &#39;#fdf6e3&#39;, &#39;--ark-color-text&#39;: &#39;#3b3b3b&#39;, &#39;--ark-color-text-muted&#39;: &#39;#55555f&#39; },
+  layout: {
+    zen: false,
+    mode: &#39;split&#39;,
+    readingWidth: &#39;narrow&#39;,
+    aside: true,
+    panel: &#39;outline/outline&#39;,
+    sections: {
+      places: { tags: &#39;right&#39; },
+      order: { left: [&#39;views&#39;, &#39;notebooks&#39;], right: [&#39;tags&#39;] },
+      collapsed: [&#39;tags&#39;],
+      display: { tags: &#39;stack&#39; },
+    },
+  },
+});
+</code></pre>
+<p>For a preset, <code>layout: &#39;focus&#39;</code> is all it takes.</p>
+<h2 id="editor-themes">Editor themes</h2>
+<p>An editor theme colours the Markdown editor and the preview&#39;s code blocks. A theme plugin offers one the same
+way it offers an app theme: install it from a zip or the marketplace, and its editor themes appear in
+Settings ▸ Appearance ▸ Editor theme, in a section named after the plugin, next to the built-in ones. The person
+picks one like any other, and may star it or find it under Recently used.</p>
+<p>Declare each theme in <code>contributes.editorThemes</code> (an <code>id</code> and a short <code>title</code>, which is its name in the gallery),
+declare the <code>ui:themes</code> permission, and register it with <code>ctx.appearance.registerEditorTheme</code>. A plugin registers at
+most 16 editor themes.</p>
+<p>A theme is <strong>colours only</strong>: a <code>mode</code> (<code>&quot;light&quot;</code> or <code>&quot;dark&quot;</code>; an editor theme has one scheme, so ship two for a
+pair), the <code>ui</code> colours of the editor and the <code>syntax</code> colours of the code. Every colour is <code>#rgb</code>, <code>#rrggbb</code>,
+<code>#rgba</code>, <code>#rrggbbaa</code>, <code>rgb()</code>, <code>rgba()</code>, <code>hsl()</code> or <code>hsla()</code>; anything else (a name, <code>url()</code>, any CSS) is refused,
+and so is a field the list below does not name.</p>
+<ul>
+<li><code>ui</code>, required: <code>background</code>, <code>foreground</code>, <code>selection</code>, <code>cursor</code>, <code>activeLine</code>. Optional:
+<code>selectionInactive</code>, <code>gutterBackground</code>, <code>gutterForeground</code>, <code>gutterActiveForeground</code>, <code>panelBackground</code>,
+<code>panelForeground</code>, <code>panelBorder</code>, <code>tooltipBackground</code>, <code>tooltipForeground</code>, <code>tooltipBorder</code>, <code>searchMatch</code>,
+<code>matchingBracket</code>.</li>
+<li><code>syntax</code>, required: <code>comment</code>, <code>keyword</code>, <code>string</code>, <code>number</code>, <code>function</code>, <code>link</code>. Optional: <code>punctuation</code>,
+<code>operator</code>, <code>name</code>, <code>property</code>, <code>type</code>, <code>constant</code>, <code>tag</code>, <code>attribute</code>, <code>heading</code>, <code>deleted</code>, <code>inserted</code>, <code>invalid</code>.</li>
+</ul>
+<p>What you leave out is derived from what you give, so a theme of eleven colours is complete. The editor keeps the
+writing style (dimmed Markdown marks, heading sizes, the person&#39;s editor font): a theme sets colours, and the app
+checks the text, the marks and the links for contrast at runtime, the same as for a built-in theme.</p>
+<p>The theme&#39;s id is <code>&lt;plugin id&gt;:&lt;theme id&gt;</code>. The person&#39;s choice is stored by that id and kept when the plugin is turned
+off or removed: the editor shows the GitHub theme meanwhile, and the theme applies again when the plugin does.</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;night-owl-editor&quot;,
+  &quot;name&quot;: &quot;Night Owl editor theme&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;permissions&quot;: [&quot;ui:themes&quot;],
+  &quot;contributes&quot;: { &quot;editorThemes&quot;: [{ &quot;id&quot;: &quot;dusk&quot;, &quot;title&quot;: &quot;Dusk&quot; }] }
+}
+</code></pre>
+<pre><code class="language-ts">export function activate(ctx) {
+  return ctx.appearance.registerEditorTheme({
+    id: &#39;dusk&#39;,
+    mode: &#39;dark&#39;,
+    ui: {
+      background: &#39;#14141f&#39;,
+      foreground: &#39;#e6e6f2&#39;,
+      selection: &#39;#3a3a66&#39;,
+      cursor: &#39;#ffcc66&#39;,
+      activeLine: &#39;#1d1d2e&#39;,
+    },
+    syntax: {
+      comment: &#39;#8a8aa8&#39;,
+      keyword: &#39;#ff79c6&#39;,
+      string: &#39;#7ee787&#39;,
+      number: &#39;#bd93f9&#39;,
+      function: &#39;#8be9fd&#39;,
+      link: &#39;#8be9fd&#39;,
+    },
+  });
+}
+</code></pre>
+<p>For styling no editor theme can express (spacing, fonts, one component), use a
+<a href="../docs/css-snippets.html">CSS snippet</a>: the free-form route, for the person&#39;s own use, where a plugin ships colours.</p>
+<h2 id="sync-sources">Sync sources</h2>
+<p>From API 1.1 (<code>ctx.apiMinor &gt;= 1</code>), a plugin of the <code>syncing</code> <a href="manifest.html#taxonomy">category</a> with the
+<code>sync</code> <a href="permissions.html">permission</a> can offer a way to sync a vault (a server, a service, a protocol).
+Declare it in <code>contributes.syncSources</code> (its title is the name people see), then register it
+(<code>ctx.sync</code> exists only when the manifest declares <code>sync</code>; the grant is checked at every call):</p>
+<pre><code class="language-js">const source = await ctx.sync?.registerSource({
+  id: &#39;my-server&#39;,
+  needs: [&#39;account&#39;],
+  async onControl(action) {
+    if (action === &#39;start&#39; || action === &#39;sync&#39;) await pushAndPull();
+    if (action === &#39;stop&#39;) cancelPass();
+    if (action === &#39;remove&#39;) await ctx.storage.delete(&#39;cursor&#39;);
+  },
+});
+await source?.setStatus({ state: &#39;idle&#39;, lastSyncAt: Date.now() });
+</code></pre>
+<ul>
+<li><strong>The user decides.</strong> People add the source per vault in Settings ▸ Sync &amp; devices, see its status
+and what it contacts, and pause or remove it there. The app calls <code>onControl</code> with <code>start</code> (added,
+or the app started with it added), <code>stop</code> (paused or taken out), <code>sync</code> (one pass now: &quot;Sync now&quot;,
+or the app opened or came back to the foreground) and <code>remove</code> (forget what you kept for that vault).</li>
+<li><strong>Nothing in the background on phones.</strong> Sync on <code>start</code> and <code>sync</code> only; keep no timers of your own.</li>
+<li><strong>No access of its own.</strong> A source reads and changes notes only through <code>notes</code> (and the notebook
+or tag scope the user chose), and reaches only the <code>network.hosts</code> the user approved, which the app
+lists as what the source contacts. Registering a source grants nothing.</li>
+<li><strong>Revocation is immediate.</strong> While <code>sync</code> is revoked, the app sends no control call and refuses
+<code>setStatus</code>; revoking <code>network</code> or <code>notes:*</code> refuses those calls at once as usual.</li>
+<li><code>setStatus</code> takes <code>idle</code>, <code>syncing</code> or <code>error</code>, a line of at most 160 characters (<code>detail</code>) and
+<code>lastSyncAt</code>; <code>paused</code> and &quot;not available here&quot; are the app&#39;s.</li>
+</ul>
+<h2 id="not-available-to-plugins-yet">Not available to plugins yet</h2>
+<ul>
+<li><strong>Built-in plugins only:</strong> note actions, status bar items of their own, history providers, and
+CodeMirror or Marked extensions.</li>
+<li><strong>No plugin API yet:</strong> sidebar views and map node kinds.</li>
+</ul>
+
+  </article>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="24" height="24"><span>Arkenda</span></a><p>Local-first notes in plain Markdown. Free to use.</p></div>
+  <nav aria-label="Site" class="cols">
+    <div><h2>Product</h2><ul>
+      <li><a href="../index.html#whats-new">Features</a></li>
+      <li><a href="../download.html">Download</a></li>
+      <li><a href="../playground/">Playground</a></li>
+      <li><a href="../changelog.html">Changelog</a></li>
+    </ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../plugins/index.html">Plugin guide</a></li>
+      <li><a href="../plugins/api.html">Plugin API</a></li>
+      <li><a href="https://fsegurai.github.io/arkenda-marketplace/">Plugin marketplace</a></li>
+    </ul></div>
+    <div><h2>About</h2><ul>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/blob/HEAD/LICENSE">License</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/fsegurai/arkenda-release/releases">Releases on GitHub</a></li>
+    </ul></div>
+  </nav>
+</div></footer>
+</body>
+</html>

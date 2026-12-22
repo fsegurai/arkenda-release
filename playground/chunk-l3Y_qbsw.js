@@ -1,0 +1,1 @@
+var n=/^(?:https?:\/\/|mailto:)/i;function s(t){if(!t||t.length>8192||!n.test(t)||/[\s\u0000-\u001f\u007f-\u009f]/.test(t))return!1;let e=t.slice(t.toLowerCase().startsWith(`https://`)?8:7);return e.length>0&&!`/?#\\`.includes(e[0])}export{s as t};

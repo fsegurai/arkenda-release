@@ -1,0 +1,1 @@
+import"./main-M2HRFGWF.js";async function i(t,r,e,o){try{return t.getItem(r)===`1`&&(await e.legacyReady,e.setCollapsed(o,!0),!e.isCollapsed(o))?!1:(t.removeItem(r),!0)}catch{return!1}}export{i as migratePinnedFold};

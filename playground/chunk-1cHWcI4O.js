@@ -1,0 +1,1 @@
+import{i as g,n as N,r as b,t as E}from"./chunk-QXY_8qG1.js";import"./chunk-IK0w-qKb.js";import"./main-M2HRFGWF.js";import"./chunk-BBr0HGGd.js";import"./chunk-C08iyEnJ.js";import"./chunk-B8Agmvpo.js";export{b as EMPTY_BOARD_BODY,N as WHITEBOARD_TYPE,g as createWhiteboard,E as createWhiteboardNote};

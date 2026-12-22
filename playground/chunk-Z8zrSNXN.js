@@ -1,0 +1,1 @@
+import{Xs as r,Zs as s,i as o}from"./main-M2HRFGWF.js";import{l as R,n as F,s as N}from"./chunk-Bh8mkcN_.js";function c(e=o){let i=Math.min(e.keepBytes,R),o$1=s(r({},N.file),{localBytes:i,syncedBytes:Math.min(e.syncBytes,i)});return s(r({},N),{audio:o$1,video:o$1,file:o$1})}var m=(e,i)=>i?c(i())[F(e)]:N[F(e)];var p=(e,i)=>Math.min(e,i??o.syncBytes);export{m as n,p as r,c as t};

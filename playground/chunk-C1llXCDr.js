@@ -1,0 +1,1 @@
+import{Qo as ie,ua as Bo}from"./main-M2HRFGWF.js";var o=class e{renderer=Bo(null);static ɵfac=function(i){return new(i||e)};static ɵprov=ie({token:e,factory:e.ɵfac,providedIn:`root`})};export{o as t};

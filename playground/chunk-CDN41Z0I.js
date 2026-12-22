@@ -1,0 +1,1 @@
+import{t as i}from"./chunk-XGWam0Xj.js";import"./main-M2HRFGWF.js";export{i as bookletIcons};
