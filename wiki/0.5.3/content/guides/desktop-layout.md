@@ -42,6 +42,7 @@ Each pane can be resized by dragging its edge. Widths are remembered on this dev
 - **On its own:** a window narrower than 1100 px starts with the rail. Widening the window never
   reopens a sidebar you collapsed yourself.
 - **Focus:** collapsing moves the focus to the rail; a peek gives it back to where it was.
+- **Move notes by dragging:** on the desktop, drag a note from the list onto a notebook in the sidebar to move it there; with notes selected, drag one of them to move them all. Touch screens and the keyboard use **Move to notebook…** instead. If a note cannot be moved, the move stops and says how many were moved before it. On the Kanban board, dragging a card onto a notebook in the sidebar moves its note there too and leaves its status as it is; dropped on a lane, it changes the status as before.
 
 ### Views and More
 
@@ -122,6 +123,59 @@ Highlight writes `==text==`; subscript and superscript write `<sub>…</sub>` an
 
 The text's size and line height in **Settings ▸ Editor** apply to the note's text and to its preview.
 
+In split view (editor and preview side by side), the preview block that holds the editor's cursor is softly highlighted and
+scrolls into view when it is out of sight; click a block in the preview to move the editor's cursor to its line. Both follow
+**Settings ▸ Editor ▸ Preview and images ▸ Scroll the editor and the preview together**, and the scrolling is instant when
+motion is off.
+
+## Code blocks
+
+In the editor, the code inside a fenced block is highlighted by its language, and the language's own completion appears
+while you type in it (CSS properties and values, HTML tags, the names in scope for JavaScript…). Blocks with no
+language, or one the editor does not know, stay plain text.
+
+A fenced code block in the preview has a header row. With **Code block titles and marked lines** on (Settings ▸ Editor ▸ Markdown extensions, on by default; the code
+block syntax: titles, marked lines, diffs and code groups), it shows:
+
+- the block's **title** (```ts title="app.ts"``` or ```ts [app.ts]```), or, when it has none, the **language's name**
+  ("TypeScript", not "ts"); a language Arkenda does not list stays without a name;
+- the language as a small label beside a custom title;
+- for a diff (lines marked `[!code ++]` and `[!code --]`, or a `diff` block), the **count of added and removed
+  lines** (+2 −1);
+- three small buttons at the right of the row, always visible:
+
+- **Format code**, only on blocks of a language that can be formatted (see below);
+- **Wrap lines**: wraps the long lines of that block, or goes back to scrolling. The default for every block
+  is **Settings ▸ Editor ▸ Preview ▸ Wrap long lines in code blocks** (this device only); the button changes
+  it for one block until the preview renders it again;
+- **Copy code**.
+
+In a code group the tabs are the header, with the open tab's buttons at the end of the same row (and its language beside the tab's title); a tab written as a
+language (`[sh]`) shows the language's name. With the code block syntax off, a block has no header: the same three buttons
+sit at its top right (they show when you point at the block, and always on a touch screen).
+
+Formatting rewrites the code between the fences and nothing else: the fences and the language stay as you
+wrote them, and the whole change is one step for **Undo**. It is also in the block's **⋮⋮ ▸ Format code
+block** menu, in the command palette (**Format code block**), and on **Shift+Alt+F** while the cursor is in the
+block (you can change the key in **Settings ▸ Keyboard**). Nothing is written when the note is read-only,
+when the code is not valid for its language (a notice says so), when the block changed while it was being
+formatted (or the preview still showed older code), or when the formatted code has a line that would close its
+own block. Blocks inside a quote or a list (fences with something before them) are not formatted.
+
+Formatting runs in the background, off the editor's own thread, and a language's formatter is loaded the
+first time you format a block of that language, so opening a note costs nothing extra. It follows the editor's
+indentation (two spaces by default).
+
+| Languages (fence names) | Formatted by |
+| --- | --- |
+| JavaScript (`js`, `javascript`, `jsx`), JSON, TypeScript (`ts`, `typescript`, `tsx`), CSS, SCSS, HTML (`html`, `markup`), YAML (`yaml`, `yml`), Markdown (`md`, `markdown`), GraphQL | Prettier |
+| XML and SVG (`xml`, `svg`), PHP | Prettier plugins |
+| SQL | sql-formatter |
+| C, C++, C#, Java, Go, Rust, Kotlin, Swift, Dart, Scala, PowerShell, nginx | Indentation only: each line is indented by how deeply its brackets are nested; lines are never joined or split, and a block whose brackets do not match is left alone |
+
+Any other language (Python, Bash, Ruby, Lua, R, LaTeX, Makefile, TOML, INI, Dockerfile, Diff, Mermaid…)
+shows no Format button.
+
 ## The selection bar
 
 Select text and, after a moment, a small bar appears above it with the most used formatting: the
@@ -163,6 +217,11 @@ and the chips under the field do the same:
 `Ctrl+Shift+F` opens it on the full text of every note only. Backspace on an empty field goes back to
 the notes.
 
+The **Whiteboards** chip has no prefix: it searches the same way as the notes, but only whiteboards (their
+titles, and the text on their stickies, shapes, frames and connector labels), with the recent ones listed
+first when the field is empty. Choosing a result opens the board. Choose **Notes** (or type `>`, `#` or `;`)
+to leave it. On a phone, the search page has the same **Whiteboards** chip.
+
 On the desktop app, `Ctrl+1` … `Ctrl+8` go to that tab of the focused pane, and `Ctrl+9` to its last.
 On the web, browsers keep those keys, so use the palette's **Go to tab** commands.
 
@@ -173,6 +232,8 @@ comfortable, 20/28/36 compact and 28/36/44 spacious. The note list keeps its own
 The note's tab row and toolbar row are bars of the same scale, and a toolbar button is a band less 4 px
 (28 px comfortable, 24 compact, 32 spacious). On a touch screen (a tablet, upright or on its side) they
 are 44 px at any density, for fingers.
+
+**Settings ▸ Appearance ▸ Vault map sky** sets the colours of the vault map's Universe look on this device: System, Dark sky or Star chart (see [Vault map](vault-map.md#the-sky)).
 
 ## Settings
 
@@ -195,13 +256,13 @@ only the page.
   page (`/settings/appearance`) keep working, and old links (`/settings#theme`, `/settings/devices#lan`, …) open the
   page the setting moved to.
 - **Settings ▸ Editor ▸ Markdown extensions** is the one place for every Markdown extension (spoilers, tabs,
-  merged table cells, maps, slides…), the graduated ones and the experiments (badged **Experimental**), grouped as
+  merged table cells, maps, slides…), all of them graduated and on by default, except the YouTube and X cards (which contact other sites), grouped as
   blocks, inline text, tables, and diagrams and maps. Each row has its switch, a sample of the syntax it adds and what
   it shows, the entry it adds to **+ Insert**, and **Only on this device**. Your choices follow the vault, so your
   other devices get them; with **Only on this device** checked, this device keeps its own choice for this vault
   (the box works once the vault is open). The page searches names, descriptions and syntax, and has **Turn all on**
   and **Back to defaults** (which asks first and resets the vault's choices for all your devices). Each extension
-  loads only while it is on. Settings ▸ Experimental no longer lists them; a card there leads to the page.
+  loads only while it is on. Settings ▸ Experimental no longer lists them; a card there leads to the page. A device that turned one off keeps it off.
 - The typed comment syntax (the **Comments** extension: a ```` ```comments ```` block or `:::comment{…}…:::`
   in the text) was retired in 0.5.3. Notes that use it show it as plain text: the block as a code block, the
   inline comment as written. Nothing in the note changes. Comments on a selection of the note come later in 0.5.3.
@@ -242,26 +303,21 @@ how to get a real blur.
 
 ## The browser window
 
-In the desktop app, **Settings ▸ Experimental ▸ Browser window** (an experiment, off by default) adds
-**Open web links in** to its card: **System browser** (as before) or **Browser window**. With
-**Browser window** chosen, a plain click on a web link (in a note's preview, in Settings ▸ About…)
-opens it in one Arkenda window instead of your browser. The next link replaces its page and brings it
-to the front. Ctrl+click (Cmd+click on macOS), a middle click and mail links always use your system
-browser.
+In the desktop app, **Settings ▸ Workspace ▸ Browser window** (under the Terminal; an experiment, off by default, whose switch is on **Settings ▸ Experimental** until it graduates) holds **Open web links in**: **System browser** (as before) or **Browser window**. With **Browser window** chosen, a plain click on a web link (in a note's preview, in Settings ▸ About…) opens it in a browser tab, or in one Arkenda window when no tab takes it. Ctrl+click (Cmd+click on macOS), a middle click and mail links always use your system browser.
 
-The window's **Page** menu: **Back** (Alt+←), **Forward** (Alt+→), **Reload** (Ctrl+R), **Open in
-system browser** (Ctrl+Shift+O) and **Close** (Ctrl+W). Its title follows the page, it follows the
-app's light or dark theme (and its background while a page loads), and it remembers its size and place.
+A browser tab shows the page inside the pane, with Back, Forward, Reload, the address bar and **Pop out**. Press **Escape** in the address bar to give the keyboard back to the page. The window has a **Page** menu: **Back** (Alt+←), **Forward** (Alt+→), **Reload** (Ctrl+R), **Open in system browser** (Ctrl+Shift+O) and **Close** (Ctrl+W). Its title follows the page, it follows the app's light or dark theme, and it remembers its size and place.
 
-The pages there are kept apart from your notes: they cannot call the app, they keep their cookies and
-storage in a folder of their own, they load only `http` and `https` addresses, a link that asks for a
-new window (a sign-in, a payment) opens in a pop-up window with the same rules, and downloads are
-refused (use **Open in system browser**). Each open page is a full browser engine (roughly 100–300 MB
-of memory, plus what the site runs); closing the window frees it. Turning the experiment off closes
-the window, and links go back to your system browser. The window and its pop-ups close with the last
-Arkenda window. Changing **Open web links in** in one Arkenda window applies to every open one.
+The pages there are kept apart from your notes: they cannot call the app, they keep their cookies and storage in a folder of their own (shared by the tabs, the pop-out and its pop-ups, so a sign-in survives **Pop out**), and they load only `http` and `https` addresses. Downloads and permission requests (camera, microphone, location, notifications) are refused; a quiet line under the address bar says what the page asked for, once for each page load, and you can dismiss it. A link that asks for a new window (a sign-in, a payment) opens in a pop-up with the same rules, and a page cannot keep more than 12 pop-ups open at once. Each open page is a full browser engine (roughly 100–300 MB of memory, plus what the site runs); closing the tab or window frees it.
 
-It is a window rather than a tab: on Linux, the app cannot place a browser view inside a pane yet.
+**Addresses on your own computer or network** (`localhost`, `192.168.…`, `.local` names) ask once for each host: "Open this address?". Your answer is remembered on this device, and the app refuses such an address even when a page redirects to it. Public pages open without asking. The names `localhost`, `.local`, `.lan`, `.internal`, `.home.arpa` and `.localdomain`, and any name without a dot, count as local. Limits: Arkenda reads the address as written, so a public name that points to a private address (DNS rebinding) is not covered; NAT64 and 6to4 addresses count as public; and only page navigations are gated, not the requests a page makes (fetch, images) to local addresses.
+
+If a page's process dies, its pane shows "This page stopped working. Reload to try again." with **Reload** and **Open in your browser**.
+
+**Clear browsing data** (Settings ▸ Workspace ▸ Browser window) removes the cookies, cache and site storage of the pages you opened here and the back and forward history of the open tabs, closes the open pages and the window first, and signs you out of those sites. Your notes and the links in them stay. If the system still holds the data folder, Arkenda tries again for a few seconds and then says it could not remove everything; close the pages and try again.
+
+On macOS the embedded pages share the app's own web storage (there is no separate data folder there), so **Clear browsing data** is not available on that system. Linux and Windows keep their own folder.
+
+Turning the experiment off closes the window and its pages, and links go back to your system browser. The window and its pop-ups close with the last Arkenda window. Changing **Open web links in** in one Arkenda window applies to every open one.
 
 ## Opening Arkenda from elsewhere
 
@@ -282,9 +338,18 @@ second copy.
 - **Share as file** (Windows, and browsers that can share files): a note's menu and the palette hand the note to
   another app through the system's share sheet (on Windows, Windows' own share window), as `<title>.md`; a file attached to a note has a **Share** button on
   its card. Where the window cannot share files (Linux has no share sheet), the action is not offered.
-- **Notes in KRunner** (an experiment, KDE Plasma): with Settings ▸ Experimental ▸ Notes in KRunner on, the search
-  (Alt+Space) finds your notes by title; Enter opens one in Arkenda, and a New note entry starts one with the words you
-  typed. While it is on, other programs on your computer can also read your notes' titles through it.
+- **Notes in the system search** (an experiment, KDE Plasma and GNOME): with Settings ▸ Experimental ▸ Notes in the
+  system search on, KDE's search (KRunner, Alt+Space) finds your notes by any word of the title, by an alias (the `aliases`
+  property) or by a tag (`#tag`), the most recently edited first among equals, accents and capitals ignored. Each result shows its notebook and
+  tags and an icon for a note or a whiteboard; Enter opens it in Arkenda, and its Copy link button copies
+  `arkenda://note/<id>`. "New note “…”" starts a note titled with the words you typed, and "Search Arkenda for “…”"
+  opens Arkenda's search on them. GNOME's search (Activities) lists your notes the same way, up to 20, and opens the
+  one you pick; "show all results" opens Arkenda's search on the same words. While it is on, other programs of your session can read the titles,
+  aliases, tags and notebook names (never the text). On GNOME it needs the `.deb` or
+  `.rpm` package, which installs the search provider's file in the system folder; the AppImage cannot install it, so
+  GNOME ignores it there. After installing, log out and back in (or restart the Shell) once, and turn Arkenda on in GNOME Settings ▸ Search (the package installs it switched off). Arkenda does not start by
+  itself for a search: notes are listed only while it is running. While it is on, other programs on your computer can
+  also read your notes' titles through it.
 
 ## Reading aloud
 

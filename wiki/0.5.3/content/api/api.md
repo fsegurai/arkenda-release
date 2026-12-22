@@ -86,7 +86,8 @@ registerToolbarItem(
 ### `ctx.appearance`
 
 `ui:themes` — a theme of token values only (`THEME_TOKENS`: colours, quoted font stacks, radii,
-line heights), its label from `contributes.themes`. No CSS: anything outside the token grammar,
+line heights), its label from `contributes.themes`. It may also name a `layout` (a built-in layout preset or
+a layout of data: zen, mode, reading width, sidebar, section arrangement), which the person is offered, never given. No CSS: anything outside the token grammar,
 or text below 4.5:1 on the background, is refused with `invalid-params`.
 
 ```ts
@@ -95,6 +96,23 @@ registerTheme(theme: {
   readonly mode: PluginThemeMode;
   readonly tokens: ThemeTokens;
   readonly darkTokens?: ThemeTokens;
+  /** The Contrast More values (1.0.0 D8.1), checked like `tokens`; `contrastDarkTokens` only for a `both` theme. */
+  readonly contrastTokens?: ThemeTokens;
+  readonly contrastDarkTokens?: ThemeTokens;
+  readonly layout?: PluginThemeLayout;
+}): Promise<Disposable>;
+/**
+ * `ui:themes` — an editor (CodeMirror) theme for the editor theme gallery and picker, its label from
+ * `contributes.editorThemes`: colours only, each of the theme grammar (`#rgb`, `#rrggbb`, `rgb()`, `hsl()`,
+ * with alpha). `ui` needs `background`, `foreground`, `selection`, `cursor` and `activeLine`; `syntax` needs
+ * `comment`, `keyword`, `string`, `number`, `function` and `link`; every other colour is optional and derived
+ * when left out. At most 16 editor themes per plugin; anything else is refused with `invalid-params`.
+ */
+registerEditorTheme(theme: {
+  readonly id: string;
+  readonly mode: PluginEditorThemeMode;
+  readonly ui: PluginEditorThemeUi;
+  readonly syntax: PluginEditorThemeSyntax;
 }): Promise<Disposable>;
 ```
 
@@ -112,10 +130,12 @@ registerCodeBlock(block: {
 
 ### `ctx.views`
 
-`ui:panels`. `icon` sets its tab icon, `places` (distinct `left`, `right`, `status`) where people
+`ui:panels`. `icon` sets its tab icon, `places` (distinct `left`, `right`, `status`, `list`) where people
 may move it and `defaultPlace` (one of them) where it shows by default; the manifest's
 `contributes.sidebarPanels` values win when it declares them. Anything else (an icon outside
-`PLUGIN_PANEL_ICONS`, say) is refused with `invalid-params`.
+`PLUGIN_PANEL_ICONS`, say) is refused with `invalid-params`. Section metadata (1.0.0 D1), all optional:
+`order` (a whole number from 0 to `PLUGIN_PANEL_ORDER_MAX`), `collapsible` (default true) and `display`
+(`'tab'`, the default, or `'stack'` on the right sidebar); a person's arrangement wins.
 
 ```ts
 registerSidebarPanel(
@@ -123,6 +143,20 @@ registerSidebarPanel(
     readonly icon?: PluginPanelIcon;
     readonly places?: readonly PluginToolPlace[];
     readonly defaultPlace?: PluginToolPlace;
+    readonly order?: number;
+    readonly collapsible?: boolean;
+    readonly display?: PluginPanelDisplay;
+  },
+): Promise<SandboxViewHandle>;
+/**
+ * `ui:views` — a full-page view (1.0.0 D9): its route is `/view/<plugin id>/<id>` and its entry in the sidebar's Views
+ * can be shown, hidden, reordered and moved under More by people. Its content is a sandbox view, sent and
+ * updated exactly as a panel's; its title, icon and description come from `contributes.views` (the manifest's
+ * icon wins; the request's `icon`, one of `PLUGIN_PANEL_ICONS`, fills in only when the manifest has none).
+ */
+registerView(
+  view: SandboxViewRegistration & {
+    readonly icon?: PluginPanelIcon;
   },
 ): Promise<SandboxViewHandle>;
 ```
@@ -359,12 +393,12 @@ Types, constants and checks you can use while building, grouped by area.
 | `DataExtensionManifest` | interface | Manifest of a data extension: any kind other than `plugin` (`theme`, `font`, `icon-pack`, `snippet-pack`, `language-pack`, or a kind this app does not know). |
 | `ExtensionManifestBase` | interface | The fields of every extension manifest (`arkenda-plugin.json`), schema version 2, whatever its kind. |
 | `ExtensionManifestV2` | type | Any valid v2 manifest. |
-| `PLUGIN_CONTRIBUTION_KINDS` (9 entries) | constant | Kinds of declarative contributions, listed in the manifest so the host knows them before loading code. |
+| `PLUGIN_CONTRIBUTION_KINDS` (11 entries) | constant | Kinds of declarative contributions, listed in the manifest so the host knows them before loading code. |
 | `PLUGIN_MANIFEST_FIELDS` | constant | The fields of a v2 manifest, the shapes of `PLUGIN_MANIFEST_SCHEMA` (a spec keeps them equal) and the docs' requirement column: - `required`: every kind; - `optional`: every kind; - `code`: required for the `plugin` kind, an error (`kind-code`) for every other kind; - `codeOptional`: optional for the `plugin` kind, an error for every other kind. |
 | `PLUGIN_MANIFEST_FILE = "arkenda-plugin.json"` | constant | File name of a third-party plugin manifest, at the root of the plugin folder or archive. |
 | `PLUGIN_MANIFEST_LIMITS` | constant | Text limits of a v2 manifest (characters), shared by the validator and the JSON Schema. |
 | `PLUGIN_PANEL_ICONS` (12 entries) | constant | The icons a sandboxed plugin's sidebar panel may use on the right sidebar's tab strip: names of the app's own icon set that are registered before any plugin panel shows (the shell icons and the deferred icons). |
-| `PLUGIN_PERMISSIONS_V2` (13 entries) | constant | What a sandboxed third-party plugin may ask for. |
+| `PLUGIN_PERMISSIONS_V2` (14 entries) | constant | What a sandboxed third-party plugin may ask for. |
 | `PLUGIN_PLATFORMS = ["web", "desktop", "mobile"]` | constant | — |
 | `PluginContributes` | type | — |
 | `PluginContributionDeclaration` | interface | One declared contribution: an id unique within its kind and a title shown to the user. |
@@ -407,12 +441,12 @@ Types, constants and checks you can use while building, grouped by area.
 | `PLUGIN_KEYWORDS_MAX = 10` | constant | Free keywords of a manifest, for search: at most this many… |
 | `PLUGIN_KEYWORD_MAX = 32` | constant | …of at most this many characters each. |
 | `PLUGIN_OTHER = "other"` | constant | What an unknown category, family or kind is shown and treated as. |
-| `PLUGIN_SURFACES = ["sidebar", "status-bar", "toolbar", "widgets", "sync"]` | constant | Where an extension shows, derived from what its manifest really contributes (never declared). |
+| `PLUGIN_SURFACES = ["sidebar", "status-bar", "toolbar", "widgets", "views", "sync"]` | constant | Where an extension shows, derived from what its manifest really contributes (never declared). |
 | `PluginCategory` | type | — |
 | `PluginFamily` | type | — |
 | `PluginOther` | type | — |
 | `PluginSurface` | type | — |
-| `derivedSurfaces(contributes: PluginContributes \| undefined): readonly PluginSurface[]` | function | The surfaces a manifest's contributions reach, in `PLUGIN_SURFACES` order: a sidebar panel's places (both sidebars when it declares none), toolbar items, dashboard widgets and sync sources (Settings ▸ Sync & devices). |
+| `derivedSurfaces(contributes: PluginContributes \| undefined): readonly PluginSurface[]` | function | The surfaces a manifest's contributions reach, in `PLUGIN_SURFACES` order: a sidebar panel's places (both sidebars when it declares none), toolbar items, dashboard widgets, full-page views (1.0.0 D9) and sync sources (Settings ▸ Sync & devices). |
 | `extensionKindOf(manifest: { readonly kind?: unknown }): ExtensionKind \| PluginOther` | function | The kind of a manifest as shown: `plugin` when left out, `other` when unknown. |
 | `isPluginCategory(value: unknown): value is PluginCategory` | function | Whether `value` is one of the governed categories. |
 | `pluginCategoryOf(value: unknown): PluginCategory \| PluginOther` | function | A declared category as shown: itself when governed, `other` when unknown (e.g. |
@@ -447,32 +481,49 @@ Types, constants and checks you can use while building, grouped by area.
 | Export | Kind | Summary |
 |--------|------|---------|
 | `PLUGIN_EDITOR_ICONS` (25 entries) | constant | The icons a plugin's editor item may use: names of the app's icon set (registered with the editor toolbar). |
+| `PLUGIN_EDITOR_THEMES_MAX = 16` | constant | Most editor themes one plugin may register. |
 | `PLUGIN_INSERT_GROUPS = ["basic", "lists", "media", "embeds", "plugins", "snippets"]` | constant | The groups of the editor's insert menus a plugin's insert item may join (`plugins` by default). |
 | `PLUGIN_INSERT_KEYWORDS_MAX = 8` | constant | At most this many search keywords per insert item, each 1 to `PLUGIN_INSERT_KEYWORD_MAX` characters. |
 | `PLUGIN_INSERT_KEYWORD_MAX = 32` | constant | — |
 | `PLUGIN_ITEM_TEXT_MAX_BYTES = 4096` | constant | Largest text an insert or toolbar item inserts, in UTF-8 bytes. |
 | `PLUGIN_ITEM_TITLE_MAX = 64` | constant | Longest title of a theme, insert item or toolbar item. |
+| `PLUGIN_LAYOUT_DISPLAYS = ["tab", "stack"]` | constant | — |
+| `PLUGIN_LAYOUT_MAX_IDS = 64` | constant | Most ids in a list of a theme's section arrangement, and most entries in one of its maps. |
+| `PLUGIN_LAYOUT_MODES = ["editor", "split", "preview"]` | constant | The editor modes, reading widths, section places and right-sidebar displays a theme's layout may name. |
+| `PLUGIN_LAYOUT_PLACES = ["left", "right", "list"]` | constant | — |
+| `PLUGIN_LAYOUT_PRESETS = ["focus", "write", "review"]` | constant | The built-in layout presets a theme may name (`LayoutPresets`: Focus, Write, Review). |
+| `PLUGIN_LAYOUT_READING_WIDTHS = ["narrow", "normal", "wide", "full"]` | constant | — |
 | `PLUGIN_THEME_MODES = ["light", "dark", "both"]` | constant | Which colour scheme a theme is for; `both` themes may give a separate set for dark (`darkTokens`). |
 | `PluginEditorIcon` | type | — |
+| `PluginEditorThemeInput` | interface | What a plugin gives `appearance.registerEditorTheme`. |
+| `PluginEditorThemeMode` | type | — |
+| `PluginEditorThemeSyntax` | type | — |
+| `PluginEditorThemeUi` | type | — |
 | `PluginInsertGroup` | type | — |
 | `PluginInsertItem` | interface | An entry of the editor's insert catalog (`/` menu, "+" menu, toolbar insert menu). |
+| `PluginLayoutPreset` | type | — |
 | `PluginSettingOption` | interface | — |
 | `PluginSettingValues` | type | The current value of every field, by key: booleans, numbers, texts, lists of texts (multi-select, string list) and key-value pairs. |
 | `PluginThemeInput` | interface | What a plugin gives `appearance.registerTheme`. |
+| `PluginThemeLayoutState` | interface | A layout a theme asks for: data only, never DOM, CSS or components. |
+| `PluginThemeLayout` | type | The layout a theme goes with: the name of a built-in layout preset, or a layout. |
 | `PluginThemeMode` | type | — |
+| `PluginThemeSections` | interface | The section arrangement of a theme's layout, by section id (`arkenda:sections`). |
 | `PluginToolbarItem` | type | A button a plugin offers for the editor toolbar (hidden until the user shows it in Settings ▸ Editor): it inserts `text`, or runs one of the plugin's own commands. |
-| `THEME_COLOR_TOKENS` (22 entries) | constant | The colour tokens of `_tokens.scss` a theme may set. |
+| `THEME_COLOR_TOKENS` (23 entries) | constant | The colour tokens of `_tokens.scss` a theme may set. |
 | `THEME_FONT_TOKENS = ["--ark-font-sans", "--ark-font-mono", "--ark-font-editor"]` | constant | Font family tokens: a stack of quoted installed fonts and generic families. |
 | `THEME_LENGTH_TOKENS = ["--ark-radius-sm", "--ark-radius-md", "--ark-radius-lg"]` | constant | Corner radii, as a length. |
 | `THEME_MIN_TEXT_CONTRAST = 4.5` | constant | WCAG 2 AA for text: what a theme's text must reach on its background. |
 | `THEME_NUMBER_TOKENS = ["--ark-line-height", "--ark-line-height-editor"]` | constant | Unitless line heights (the UI's and the editor's writing style). |
-| `THEME_TOKENS` (30 entries) | constant | Every token name a theme may set; anything else is refused. |
+| `THEME_TOKENS` (31 entries) | constant | Every token name a theme may set; anything else is refused. |
 | `ThemeTokens` | type | A theme's token values, by token name. |
 | `canonicalHotkey(key: string): string` | function | The key in a canonical form (`mod-shift-k`): Ctrl/Meta read as Mod, modifiers sorted. |
 | `isPluginHotkey(key: unknown): key is string` | function | Whether `key` is a hotkey a sandboxed plugin may declare (no plain typing keys, no repeats). |
 | `isReservedHotkey(key: string): boolean` | function | Whether a plugin may never bind `key` (reserved by the app). |
 | `parseThemeColor(value: string): Rgba \| null` | function | Parses a colour of the theme grammar: `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`, `rgb()`/`rgba()` and `hsl()`/`hsla()` (comma or space separated, optional `/ alpha`). |
-| `parseThemeTokens(value: unknown, scheme: 'light' \| 'dark'): ThemeTokens` | function | Checks one set of tokens: allowlisted names, the grammar of each value, then the contrast. |
+| `parseThemeLayout(value: unknown): PluginThemeLayout` | function | Checks the layout of a theme: the name of a built-in layout preset, or a layout (data only). |
+| `parseThemeTokens(value: unknown, scheme: 'light' \| 'dark', base: ThemeTokens = {}, field = 'tokens'): ThemeTokens` | function | Checks one set of tokens: allowlisted names, the grammar of each value, then the contrast. |
+| `validatePluginEditorTheme(pluginId: string, input: unknown): PluginEditorTheme` | function | Checks an editor theme; the returned theme's id is namespaced with `pluginId`. |
 | `validatePluginInsertItem(pluginId: string, input: unknown): PluginInsertItem` | function | Checks an insert item; the returned item's id is namespaced with `pluginId`. |
 | `validatePluginTheme(pluginId: string, input: unknown): PluginTheme` | function | Checks a theme; the returned theme's id is namespaced with `pluginId`. |
 | `validatePluginToolbarItem(pluginId: string, input: unknown): PluginToolbarItem` | function | Checks a toolbar item; the returned item's id is namespaced with `pluginId`, and so is its `command` (a plugin can only run its own commands). |
@@ -496,13 +547,15 @@ Types, constants and checks you can use while building, grouped by area.
 | `MarkdownFeatureName` | type | — |
 | `PLUGIN_API_MINOR = 2` | constant | Additions to `PLUGIN_API_VERSION` that change nothing for the plugins written before them (optional fields only) raise this number; a plugin can check `ctx.apiMinor` before using one. |
 | `PLUGIN_API_VERSION = 1` | constant | Version of the `PluginContext` API; bumped on breaking changes. |
-| `PLUGIN_TOOL_PLACES = ["left", "right", "status"]` | constant | Every `PluginToolPlace`, in the order the host lists them. |
+| `PLUGIN_TOOL_PLACES = ["left", "right", "status", "list"]` | constant | Every `PluginToolPlace`, in the order the host lists them. |
 | `PLUGIN_WIDGET_CATEGORIES = ["notes", "tasks", "time", "focus", "insights", "other"]` | constant | What a widget is about; the widget pickers group widgets by it (`other` when left out). |
 | `PLUGIN_WIDGET_PLACES = ["dashboard", "aside"]` | constant | Every `PluginWidgetPlace`, in the order the host lists them. |
 | `PluginCommand` | interface | — |
 | `PluginContext` | interface | What a plugin can do. |
 | `PluginDashboardWidget` | interface | A dashboard widget. |
+| `PluginDetailsSection` | interface | A titled section of the open note's Details pane, after the built-in ones, built-in plugins only. |
 | `PluginKnowledge` | interface | Read-only queries on the knowledge index of the vault: wikilinks and backlinks, block references, tags, tasks, resource types and dates (plan 3.4 F3/F4). |
+| `PluginNoteBarItem` | interface | A chip or button of the note bar (the strip around the open note's title in the editor), built-in plugins only. |
 | `PluginNotes` | interface | Read-only queries on the notes of the vault (metadata only, never the bodies). |
 | `PluginPanelPlacement` | type | The sidebar a panel shows in: the left one (views, notebooks, tags) or the right one. |
 | `PluginSettingsTab` | interface | — |
@@ -510,7 +563,8 @@ Types, constants and checks you can use while building, grouped by area.
 | `PluginStatusBarItem` | interface | Framework-agnostic view descriptors. |
 | `PluginStorage` | interface | Key-value storage of one plugin, persisted in the vault (it syncs between devices). |
 | `PluginToolAction` | interface | A quick action shown above a tool's view in its status bar popover. |
-| `PluginToolPlace` | type | Where a tool (a sidebar panel) can live: the left sidebar, the right sidebar, or the status bar (a chip whose click opens the same view in a popover). |
+| `PluginToolPlace` | type | Where a tool (a sidebar panel) can live: the left sidebar, the right sidebar, the status bar (a chip whose click opens the same view in a popover), or the note list (`list`: a section above the notes, with the same view as in a sidebar). |
+| `PluginView` | interface | A full-page view (1.0.0 D9): its own route, `/view/<plugin id>/<id>`, and an entry in the sidebar's Views that people show, hide, reorder and move under More like any view. |
 | `PluginWidgetCategory` | type | — |
 | `PluginWidgetPlace` | type | Where a widget can live: the dashboard, or the Widgets panel of the sidebars (`aside`). |
 | `isPluginToolPlace(value: unknown): value is PluginToolPlace` | function | Whether `value` is one of `PLUGIN_TOOL_PLACES`. |
@@ -538,7 +592,16 @@ Types, constants and checks you can use while building, grouped by area.
 | `ReleaseStatement` | interface | What a publisher signs for each release: binds the bundle bytes and the permissions to the version. |
 | `canonicalJson(value: unknown): string` | function | Serializes a JSON value deterministically, so that signing and verifying hash the same bytes. |
 | `computeIntegrity(bytes: Uint8Array<ArrayBuffer> \| ArrayBuffer): Promise<string>` | function | The `sha256-<base64>` integrity of a bundle, as written in the manifest and the catalog. |
-| `releaseStatementOf(manifest: PluginManifestV2): ReleaseStatement`<br>`releaseStatementOf(plugin: CatalogPlugin, release: CatalogRelease): ReleaseStatement` | function | The release statement of a manifest, or of a catalog plugin release; both give the same statement. |
+| `releaseStatementOf(manifest: ReleaseSubject): ReleaseStatement`<br>`releaseStatementOf(plugin: CatalogPlugin, release: CatalogRelease): ReleaseStatement` | function | The release statement of a manifest, or of a catalog plugin release; both give the same statement. |
+
+### Other (agent-guide.ts)
+
+| Export | Kind | Summary |
+|--------|------|---------|
+| `PLUGIN_AGENT_GUIDE_LIMITS` | constant | Limits of a guide (characters, items, bytes); shared by the validator, the JSON Schema and the docs. |
+| `PluginAgentGuide` | interface | The guide a plugin ships (`agentGuide` of its manifest). |
+| `PluginGuideBoardItem` | interface | One whiteboard element type the plugin adds: its type id, what it is, one element as a single JSON line. |
+| `PluginGuideMarkdownItem` | interface | One piece of Markdown syntax the plugin renders: how it is written, what it does, one example. |
 
 ### Other (live-activity.ts)
 

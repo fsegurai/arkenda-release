@@ -22,6 +22,7 @@ they turn the plugin on. Every call is checked against the grant at the moment i
 | `commands` | Add commands to the palette and items to the `/` menu. |
 | `ui:panels` | Show sidebar panels and settings tabs. |
 | `ui:widgets` | Show dashboard widgets. |
+| `ui:views` | Show full-page views, each with its own route and an entry in the sidebar's Views. |
 | `markdown` | Add Markdown syntax, rendered by the host and sanitized. |
 | `network` | Fetch the hosts of `network.hosts`, each approved by the user, through the app (https only, redirects re-checked, size and time limits, no cookies). |
 | `clipboard` | Read and write the clipboard. |

@@ -1,3 +1,3 @@
-# Folder vaults (desktop)
+# Folder vaults
 
-This page moved to the wiki: [Folder vaults (desktop)](../wiki/0.5.3/content/guides/file-vault.md).
+This page moved to the wiki: [Folder vaults](../wiki/1.0.0/content/guides/file-vault.md).

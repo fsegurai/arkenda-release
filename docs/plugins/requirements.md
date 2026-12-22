@@ -1,3 +1,3 @@
 # Requirements
 
-This page moved to the wiki: [Requirements](../../wiki/0.5.3/content/api/requirements.md).
+This page moved to the wiki: [Requirements](../../wiki/1.0.0/content/api/requirements.md).

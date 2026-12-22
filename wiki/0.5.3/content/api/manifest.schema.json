@@ -226,6 +226,7 @@
             "commands",
             "ui:panels",
             "ui:widgets",
+            "ui:views",
             "markdown",
             "network",
             "clipboard",
@@ -235,7 +236,7 @@
             "sync"
           ]
         },
-        "maxItems": 13
+        "maxItems": 14
       },
       "optionalPermissions": {
         "type": "array",
@@ -248,6 +249,7 @@
             "commands",
             "ui:panels",
             "ui:widgets",
+            "ui:views",
             "markdown",
             "network",
             "clipboard",
@@ -257,7 +259,7 @@
             "sync"
           ]
         },
-        "maxItems": 13,
+        "maxItems": 14,
         "description": "Permissions of `permissions` the plugin works without."
       },
       "network": {
@@ -279,6 +281,72 @@
           }
         },
         "description": "Only with the \"network\" permission."
+      },
+      "agentGuide": {
+        "type": "object",
+        "properties": {
+          "markdown": {
+            "type": "array",
+            "x-unique-key": "syntax",
+            "items": {
+              "type": "object",
+              "required": [
+                "syntax",
+                "description",
+                "example"
+              ],
+              "properties": {
+                "syntax": {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "pattern": "\\S"
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "pattern": "\\S"
+                },
+                "example": {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "maxItems": 16
+          },
+          "whiteboard": {
+            "type": "array",
+            "x-unique-key": "type",
+            "items": {
+              "type": "object",
+              "required": [
+                "type",
+                "description",
+                "example"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z][\\w.-]{0,63}$"
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "pattern": "\\S"
+                },
+                "example": {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "maxItems": 16
+          }
+        },
+        "description": "What the plugin tells AI agents through MCP; shared only when the user turns the share switch on."
       },
       "contributes": {
         "type": "object",
@@ -382,19 +450,38 @@
                     "enum": [
                       "left",
                       "right",
-                      "status"
+                      "status",
+                      "list"
                     ]
                   },
                   "minItems": 1,
-                  "maxItems": 3
+                  "maxItems": 4
                 },
                 "defaultPlace": {
                   "enum": [
                     "left",
                     "right",
-                    "status"
+                    "status",
+                    "list"
                   ],
                   "description": "One of the declared places (by default: dashboard for widgets, left for panels)."
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "Its position among the sections of its sidebar; a person's order wins."
+                },
+                "collapsible": {
+                  "type": "boolean",
+                  "description": "Whether its header folds it (default true)."
+                },
+                "display": {
+                  "enum": [
+                    "tab",
+                    "stack"
+                  ],
+                  "description": "On the right sidebar: \"tab\" (a tab of its own, the default) or \"stack\" (stacked in the Panels tab)."
                 }
               }
             },
@@ -479,7 +566,81 @@
             },
             "maxItems": 500
           },
+          "views": {
+            "type": "array",
+            "x-unique-key": "id",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "icon"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "pattern": "\\S"
+                },
+                "icon": {
+                  "enum": [
+                    "note",
+                    "pin",
+                    "search",
+                    "dashboard",
+                    "notebook",
+                    "tag",
+                    "command",
+                    "panel-outline",
+                    "panel-backlinks",
+                    "panel-properties",
+                    "panel-hotkeys",
+                    "panel-widgets"
+                  ],
+                  "description": "The icon of its entry in the sidebar's Views (required)."
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "\\S",
+                  "description": "A short line shown with its entry."
+                }
+              }
+            },
+            "maxItems": 500
+          },
           "themes": {
+            "type": "array",
+            "x-unique-key": "id",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "maxItems": 500
+          },
+          "editorThemes": {
             "type": "array",
             "x-unique-key": "id",
             "items": {
@@ -784,6 +945,7 @@
       "permissions": false,
       "optionalPermissions": false,
       "network": false,
+      "agentGuide": false,
       "contributes": false,
       "entry": false,
       "integrity": false

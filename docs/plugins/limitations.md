@@ -1,3 +1,3 @@
 # Limitations
 
-This page moved to the wiki: [Limitations](../../wiki/0.5.3/content/api/limitations.md).
+This page moved to the wiki: [Limitations](../../wiki/1.0.0/content/api/limitations.md).

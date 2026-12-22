@@ -27,6 +27,10 @@
 </p>
 
 <p align="center">
+  <a href="https://apps.microsoft.com/detail/9NT72BWHJHS2?mode=direct"><img alt="Get it from Microsoft" src="https://get.microsoft.com/images/en-us%20dark.svg" width="200"></a>
+</p>
+
+<p align="center">
   <img src="wiki/0.4.0/content/images/editor.png" alt="Arkenda: the sidebar, the note list, tabs and the editor" width="900">
 </p>
 
@@ -94,7 +98,7 @@ Get the files from the **[latest release](https://github.com/fsegurai/arkenda-re
 | Platform   | File | Needs |
 |------------|------|-------|
 | 🐧 Linux   | `.deb` (Debian, Ubuntu), `.rpm` (Fedora, openSUSE) or the AUR package `arkenda-bin` (Arch and derivatives), recommended; `.AppImage` for any other distribution | 64-bit (x86_64); a distribution from 2022 or newer (built on Ubuntu 22.04) |
-| 🪟 Windows | The Microsoft Store, or the `.msi` or setup `.exe` | Windows 10 or 11, 64-bit. Windows 11 has Microsoft WebView2; on Windows 10 the installer downloads it if missing |
+| 🪟 Windows | The [Microsoft Store](https://apps.microsoft.com/detail/9NT72BWHJHS2) (signed, updated by the Store), or the `.msi` or setup `.exe` | Windows 10 or 11, 64-bit. Windows 11 has Microsoft WebView2; on Windows 10 the installer downloads it if missing |
 | 🤖 Android | `.apk` | Android 7 or later, arm64 (practically every phone and tablet in use) |
 | 🍎 macOS   | Not available yet | — |
 

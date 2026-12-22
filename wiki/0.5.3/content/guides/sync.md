@@ -24,7 +24,7 @@ on their own. This page says how they reach each other and what each path can se
   **Health** panel each, and pairing (a code, a QR code with its steps, devices nearby on the network, incoming
   requests).
 - **Connection:** what this device keeps (partial sync), what is shared with you, the local network, connections
-  over the internet, media on mobile data, live presence, and Advanced (relays, STUN).
+  over the internet, media on mobile data, live presence, and Advanced (relays, STUN, the short code lookup server).
 - **Cloud mirror** (the apps): the S3 bucket, its encryption and recovery code, and media offload and removal.
 - Before sync is on, each page still shows its sections, says why they are inactive and offers **Turn on sync**.
 - Old links still land on the right page: `/settings/devices#lan` opens Connection, `/settings/storage#bucket` opens
@@ -92,6 +92,35 @@ While a pairing code is shown, the Devices page lists the steps, the one to do n
 The device that enters the code shows the same steps from its side: **Show pairing code** on a paired device, scan
 or paste it and **Continue**, hand back the answer code if one appears, then compare the six digits.
 
+### A short code instead of the QR
+
+On the desktop and Android apps, a pairing code also comes with a **short code** of eight letters and digits, like
+`K7Q2-9XMP`, shown big beside the QR code and the long code. On the new device (also the desktop or Android app),
+open **Pair a device ▸ Scan or paste a code from another device** and type it in the eight boxes. Spaces, dashes and
+lowercase are fine; the alphabet has no I, L, O or U, and an O is read as 0, an I or L as 1. Pasting a whole code
+into any box fills them all.
+
+- **How it finds the other device.** On the same network the new device looks for the code over the LAN first. If it
+  does not find it there, it looks up a small sealed note that the showing device published for this code, which
+  names the routes to reach it (a throwaway internet address made for this one code, never the device's own, and
+  its LAN addresses), and connects to those. The note is readable only with the code, is cleared when the code ends,
+  and lives for 5 minutes at most. By default it is kept on n0's public iroh server; to use your own, set
+  **Settings ▸ Sync & devices ▸ Connection ▸ Advanced ▸ Short code lookup server** (an `https://` address of an
+  `iroh-dns-server`; empty means n0's).
+- **The short code is not a password.** It only finds the showing device. What proves that the right two devices are
+  talking is the same as for a LAN pairing: the showing device shows **Allow** or **Deny**, and both screens show the
+  same six digits. **Confirm on the new device only if the other device really shows these same six digits.** If the
+  other device shows nothing, or different digits, choose **Codes differ**: someone else may have answered the
+  code. Three denials or mismatches end the code on the showing device.
+- **Where it works.** The desktop and Android apps show and take short codes. The web and iOS have no iroh, so
+  they show and take the long code and the QR only; typing a short code there says so. An older Arkenda (0.5.x)
+  never shows a short code, and the long code and the QR work with every version.
+- **When it does not.** *No device is showing this code* means nothing answers to it: a typo, or the code ended; the
+  same message appears when the lookup server cannot be reached. *Could not reach the device* means the code was
+  found but the device did not answer. With no internet, an Android phone showing a code cannot be found (it does not
+  announce itself on the network); a desktop shows a nameless announcement on the LAN and can be found there. In
+  every case, use the QR code or the long code.
+
 ## A device's health
 
 **Health**, next to each paired device on the Devices page, opens what this device knows about it:
@@ -157,6 +186,9 @@ or at the next session.
 - **Router port mapping** (Settings ▸ Sync & devices ▸ Connection ▸ Connections over the internet) lets this device ask your router to
   open one port while sync runs, so more connections are direct. Off: no port is opened, and devices still
   connect, sometimes through a relay. It applies to this device only.
+- **The short code lookup server** is optional too: by default a short code's sealed note is published on n0's
+  public iroh server (`dns.iroh.link`) only while the code is shown. It sees that a note appeared and was read, and
+  the two addresses that did it, but not what the note says.
 - **Your own signaling relay** is optional. It only helps two devices find each other; the notes then travel over
   the direct WebRTC connection. The apps reach only the relays built into them.
 
@@ -179,9 +211,59 @@ When you set up an S3 mirror (your own bucket), it does two jobs:
 store-and-forward log); the file mirror then only backs them up and never pulls a note from the bucket over the
 one you have. That keeps a note from arriving twice, with doubled text or a conflict copy.
 
-## LocalSend (experiment)
+### Set up a bucket
 
-**LocalSend** (Settings ▸ Experimental, the desktop app and Android) exchanges notes, files and texts with the
+The mirror lives in **Settings ▸ Sync & data ▸ Cloud mirror** (the apps, for a folder vault). Fill in where the
+bucket is and an access key that may read and write there, then **Set up the mirror**. The secret access key goes
+once to your system's keychain and is never shown again. **Test the connection** tells you whether the bucket
+answers and whether the provider enforces safe writes and deletes; if it ignores them (Backblaze B2 does), turn on
+the conditional writes option and save.
+
+| Provider | Endpoint | Region | Also |
+| --- | --- | --- | --- |
+| Amazon S3 | `https://s3.<region>.amazonaws.com` | your bucket's, for example `us-east-1` | A bucket name with dots or capitals needs path-style addresses. |
+| Cloudflare R2 | `https://<account>.r2.cloudflarestorage.com` | `auto` | |
+| Backblaze B2 | `https://s3.<region>.backblazeb2.com` | the one in the endpoint, for example `us-west-004` | Turn on "The provider ignores conditional writes". |
+| Wasabi | `https://s3.<region>.wasabisys.com` | your bucket's, for example `us-east-1` | |
+| MinIO (your own server) | `http://192.168.1.10:9000` or an `https` address | any, for example `us-east-1` | Turn on path-style addresses. `http` is accepted only for `localhost` and private-network addresses; link-local and cloud-metadata addresses (169.254.x.x) are always refused. |
+
+Other S3-compatible services work the same way. The endpoint is only `scheme://host[:port]`: the bucket and the
+folder in it go in their own fields.
+
+**Turn it on.** Setting up does not start mirroring. **Mirror in the background** (on this device only) runs a pass
+now and then one every 5 minutes. It is the "S3 mirror" experiment, off until you turn it on; a pause in Settings ▸
+Sync & devices stops it for that vault.
+
+**Encryption.** A new mirror is encrypted unless you turn it off: the bucket then keeps only encrypted objects and
+names. Before anything is created, the page shows your **recovery code** and waits until you confirm that you saved
+it ("I saved it: set up the mirror"). It is the only copy of the key, so nothing is set up, and no key is made, until
+you confirm; closing the page first loses nothing. With encryption off the bucket keeps normal files and names, and
+the page says so.
+
+**A new device.** The key travels only as the recovery code; paired devices do not hand it over. On the new device
+open the same vault and either set up the mirror with the same bucket and choose **Recovery code**, or, for a
+mirror already set up, open **Encryption** and enter the code under **Use the recovery code**. A typo in the code is
+refused, and a key you already hold is never replaced.
+
+**The delete guard.** When a pass finds that more than 20% of the files (with at least 10 files) are gone on one
+side, it holds the deletes back and says "Held back for safety". Nothing is deleted until you confirm with **Delete
+them**; files deleted on this device go to the trash.
+
+**Wi-Fi only (phones).** Turn on **Wi-Fi only** on the Cloud mirror page and passes nobody asked for wait while the
+phone reports mobile data or a metered network; the page says "Waiting for Wi-Fi". **Sync now** still runs. If the
+phone cannot tell what the network is, the pass runs.
+
+**If the clock is off.** A server refuses requests signed with a clock that is far from its own. The page then
+says "This device's clock differs from the server's. Correct the time and try again.", not that the credentials are
+wrong.
+
+**What stays in the bucket.** Removing the mirror only forgets it on this device: its settings, the secret access
+key and the key. The objects already in the bucket, including the hidden `.arkenda-sync/` folder, are not deleted,
+and Arkenda offers no automatic delete. With the recovery code the bucket can be opened again.
+
+## LocalSend
+
+**LocalSend** (Settings ▸ Sync & data, the desktop app and Android; off until you turn it on) exchanges notes, files and texts with the
 [LocalSend](https://localsend.org) apps on the same network: phones, tablets and computers that run LocalSend, yours
 or someone else's. It is not sync: nothing of your vault goes out unless you send it, and nothing comes in unless you
 accept it.
@@ -194,14 +276,19 @@ accept it.
   a new item or its lines, each file stored like any attachment
   (its type is read from its bytes, and it keeps to the attachment size limits) on a line of its own. **Decline**,
   Escape or 60 seconds without an answer refuse it. At most 20 items come at once; one larger than it said, or than
-  the limits, is refused. Files wait outside your vault until they are added, and are deleted then.
-- **A PIN:** LocalSend's card in Settings ▸ Experimental (while it is on) and the **LocalSend PIN…** command set,
+  the limits, is refused. Files wait outside your vault until they are added, and are deleted then. A big file is
+  read from where it waits a piece at a time as it is stored, so it is never held whole in memory; if adding it
+  fails, it stays there (it is deleted after a few minutes or when LocalSend stops).
+- **A PIN:** the row under LocalSend's switch in Settings ▸ Sync & data (while it is on) and the **LocalSend PIN…** command set,
   change or clear a PIN senders must give before you are asked (4 to 32 characters, kept on this device only; the
   card says whether one is set, never the PIN). Too many wrong PINs from one device are refused for a while.
 - **Sending:** **Send with LocalSend…** in a note's **…** menu and the palette sends the note as `<title>.md`; a
   file attached to a note has a **LocalSend** button on its card. Pick a device among those heard on the network
   (**Refresh** looks again). Arkenda only talks to a device it heard, and only to the certificate that device
   announced. When the other device asks for a PIN, Arkenda asks you for it once.
+- **Your device's identity:** the certificate other devices pin is made once and kept on this device. If its file is
+  damaged, Arkenda makes it again from the same key at the next start (other devices learn the new fingerprint when
+  you are next heard); a damaged key makes both again.
 - The LocalSend protocol publishes no license; Arkenda implements it from its public description.
 
 ## Media on mobile data

@@ -38,6 +38,7 @@ Your code runs in a worker inside a sandboxed frame on an opaque origin
 | `editor` | insert menu items and toolbar buttons | declared ids only |
 | `ui:panels` | sidebar panels, status chips, settings tabs | view limits ([Sandbox limits](sandbox.md#limits)) |
 | `ui:widgets` | dashboard widgets | view limits |
+| `ui:views` | full-page views, each with its own route and a Views entry | view limits; declared ids only |
 | `markdown` | fenced code blocks you render | the HTML is sanitized; 5 s per block |
 | `ui:themes` | themes | token values only, 4.5:1 text contrast |
 | `network` | `GET` to approved hosts | desktop app only, `https`, 5 s, 256 KB, 3 redirects, 4 at once ([Network hosts](permissions.md#network-hosts)) |

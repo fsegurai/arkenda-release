@@ -35,8 +35,15 @@ device: nothing is sent to a service to be read, converted or recognised.
 - **A screen recording** (an experiment, off by default: Settings ▸ Experimental ▸ Screen recording) is recorded inside
   Arkenda from quick capture's screen button or **Record screen** in the command palette (the desktop app on Linux and
   Windows; see [the activity island](notch.md#screen-recording-desktop-app-an-experiment)): VP8 WebM, at most 1920 px
-  and 30 frames a second, stopped at 30 minutes or 492 MB so it still syncs. It is stored like an upload and added to
-  your inbox note as a line that plays it.
+  and 30 frames a second, stopped at 30 minutes or 492 MB so it still syncs. On Linux the app's own shell encodes the
+  video (the page does little work); on Windows the page draws each frame onto a canvas, which uses some CPU while it
+  records. A short **countdown** (3 s by default; Off or 5 s) runs in the island after you pick what to share, **Pause**
+  and **Resume** are in the island while it records, and a **preview** (on by default) plays the recording before it is
+  stored (see [the activity island](notch.md#screen-recording-desktop-app-an-experiment)). It is stored like an upload
+  and added to your inbox note as a line that plays it. **When to use which:**
+  the screen recording is for a quick capture straight into the inbox; for scenes, a microphone or a region of the
+  screen, record with OBS Studio (Settings ▸ Workspace ▸ Capture). If one is recording when you start the other,
+  Arkenda asks "Another recording is running. Start this one too?" first.
 - **Video formats:** MP4, MOV, WebM and MKV (Matroska), found from the file's bytes, never its name. An MKV plays
   in the note where the app's web view can decode it (the Linux desktop app plays most; on Windows and Android it
   depends on the codecs inside); where it can't, the player says it can't be streamed here and offers **Open in
@@ -120,8 +127,9 @@ library at that file, in its folder.
   reference), its type, size and date, its folder (**Change…**), the notebook rule of its folder, whether it syncs
   (images up to 10 MB, other files up to 500 MB travel to your other devices; larger ones stay on this device), and
   the notebooks of the notes that use it. A file used by notes of several notebooks stays in one folder.
-- **Delete** is safe: an unused file goes to this device's trash, and a file still in use first lists the notes that
-  use it, then lets you choose; its embeds become "removed media" placeholders, which **Restore** turns back.
+- **Delete** always asks first, and the file goes to this device's trash. A file still in use first lists the notes
+  and whiteboards that use it; deleting it removes its embeds and links there. **Restore** brings back the file
+  only: the removed embeds stay removed. A file you add again after deleting it is back in use, not in the trash.
 
 ## Media folders
 

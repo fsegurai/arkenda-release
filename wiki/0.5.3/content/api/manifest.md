@@ -75,9 +75,10 @@ Generated from the schema; the prose sections below explain the fields that need
 | [`categories`](#categories) | Required | a list of 1 to 3 distinct items, each a category of the governed taxonomy; or any other id is accepted and shown as "other" |
 | [`keywords`](#keywords) | Optional | a list of up to 10 distinct items, each text, not blank, up to 32 characters |
 | [`platforms`](#platforms) | Required | a list of 1 to 3 distinct items, each one of `web`, `desktop`, `mobile` |
-| [`permissions`](#permissions) | Plugins | a list of up to 13 distinct items, each one of `notes:read`, `notes:write`, `storage`, `commands`, `ui:panels`, `ui:widgets`, `markdown`, `network`, `clipboard`, `notifications`, `ui:themes`, `editor`, `sync` |
-| [`optionalPermissions`](#optionalpermissions) | Optional (plugins) | a list of up to 13 distinct items, each one of `notes:read`, `notes:write`, `storage`, `commands`, `ui:panels`, `ui:widgets`, `markdown`, `network`, `clipboard`, `notifications`, `ui:themes`, `editor`, `sync` |
+| [`permissions`](#permissions) | Plugins | a list of up to 14 distinct items, each one of `notes:read`, `notes:write`, `storage`, `commands`, `ui:panels`, `ui:widgets`, `ui:views`, `markdown`, `network`, `clipboard`, `notifications`, `ui:themes`, `editor`, `sync` |
+| [`optionalPermissions`](#optionalpermissions) | Optional (plugins) | a list of up to 14 distinct items, each one of `notes:read`, `notes:write`, `storage`, `commands`, `ui:panels`, `ui:widgets`, `ui:views`, `markdown`, `network`, `clipboard`, `notifications`, `ui:themes`, `editor`, `sync` |
 | [`network`](#network) | Optional (plugins) | an object |
+| [`agentGuide`](#agentguide) | Optional (plugins) | an object |
 | [`contributes`](#contributes) | Plugins | an object |
 | [`entry`](#entry) | Plugins | text, matching `^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*\.m?js$`, up to 200 characters |
 | [`integrity`](#integrity) | Plugins | text, matching `^sha256-[A-Za-z0-9+/]{43}=$` |
@@ -173,13 +174,13 @@ Generated from the schema; the prose sections below explain the fields that need
 ### `permissions`
 
 - Required for the `plugin` kind; refused on every other kind (`kind-code`).
-- **Value:** a list of up to 13 distinct items, each one of `notes:read`, `notes:write`, `storage`, `commands`, `ui:panels`, `ui:widgets`, `markdown`, `network`, `clipboard`, `notifications`, `ui:themes`, `editor`, `sync`.
+- **Value:** a list of up to 14 distinct items, each one of `notes:read`, `notes:write`, `storage`, `commands`, `ui:panels`, `ui:widgets`, `ui:views`, `markdown`, `network`, `clipboard`, `notifications`, `ui:themes`, `editor`, `sync`.
 - **More:** [Permissions and privacy](permissions.md#permissions).
 
 ### `optionalPermissions`
 
 - Optional, `plugin` kind only; refused on every other kind (`kind-code`).
-- **Value:** a list of up to 13 distinct items, each one of `notes:read`, `notes:write`, `storage`, `commands`, `ui:panels`, `ui:widgets`, `markdown`, `network`, `clipboard`, `notifications`, `ui:themes`, `editor`, `sync`.
+- **Value:** a list of up to 14 distinct items, each one of `notes:read`, `notes:write`, `storage`, `commands`, `ui:panels`, `ui:widgets`, `ui:views`, `markdown`, `network`, `clipboard`, `notifications`, `ui:themes`, `editor`, `sync`.
 - Permissions of `permissions` the plugin works without.
 - **More:** [Permissions and privacy](permissions.md#optional-permissions).
 
@@ -190,6 +191,21 @@ Generated from the schema; the prose sections below explain the fields that need
   - `hosts` (required): a list of 1 to 20 distinct items, each text.
 - Only with the "network" permission.
 - **More:** [Permissions and privacy](permissions.md#network-hosts).
+
+### `agentGuide`
+
+- Optional, `plugin` kind only; refused on every other kind (`kind-code`).
+- **Value:** an object with these fields:
+  - `markdown`: a list of up to 16 items with distinct `syntax`s, each an object with these fields:
+    - `syntax` (required): text, not blank, up to 2000 characters.
+    - `description` (required): text, not blank, up to 500 characters.
+    - `example` (required): text, not blank, up to 2000 characters.
+  - `whiteboard`: a list of up to 16 items with distinct `type`s, each an object with these fields:
+    - `type` (required): text, matching `^[A-Za-z][\w.-]{0,63}$`, up to 64 characters.
+    - `description` (required): text, not blank, up to 500 characters.
+    - `example` (required): text, not blank, up to 2000 characters.
+- What the plugin tells AI agents through MCP; shared only when the user turns the share switch on.
+- **More:** [Agent guide](#agent-guide).
 
 ### `contributes`
 
@@ -206,8 +222,11 @@ Generated from the schema; the prose sections below explain the fields that need
     - `id` (required): text, matching `^[a-z0-9][a-z0-9-]{1,63}$`, up to 64 characters.
     - `title` (required): text, not blank, up to 80 characters.
     - `icon`: one of `note`, `pin`, `search`, `dashboard`, `notebook`, `tag`, `command`, `panel-outline`, `panel-backlinks`, `panel-properties`, `panel-hotkeys`, `panel-widgets`.
-    - `places`: a list of 1 to 3 distinct items, each one of `left`, `right`, `status`.
-    - `defaultPlace`: one of `left`, `right`, `status`. One of the declared places (by default: dashboard for widgets, left for panels).
+    - `places`: a list of 1 to 4 distinct items, each one of `left`, `right`, `status`, `list`.
+    - `defaultPlace`: one of `left`, `right`, `status`, `list`. One of the declared places (by default: dashboard for widgets, left for panels).
+    - `order`: a whole number, at least 0. Its position among the sections of its sidebar; a person's order wins.
+    - `collapsible`: any value. Whether its header folds it (default true).
+    - `display`: one of `tab`, `stack`. On the right sidebar: "tab" (a tab of its own, the default) or "stack" (stacked in the Panels tab).
   - `dashboardWidgets`: a list of up to 500 items with distinct `id`s, each an object with these fields:
     - `id` (required): text, matching `^[a-z0-9][a-z0-9-]{1,63}$`, up to 64 characters.
     - `title` (required): text, not blank, up to 80 characters.
@@ -217,7 +236,15 @@ Generated from the schema; the prose sections below explain the fields that need
   - `settingsTabs`: a list of up to 500 items with distinct `id`s, each an object with these fields:
     - `id` (required): text, matching `^[a-z0-9][a-z0-9-]{1,63}$`, up to 64 characters.
     - `title` (required): text, not blank, up to 80 characters.
+  - `views`: a list of up to 500 items with distinct `id`s, each an object with these fields:
+    - `id` (required): text, matching `^[a-z0-9][a-z0-9-]{1,63}$`, up to 64 characters.
+    - `title` (required): text, not blank, up to 80 characters.
+    - `icon` (required): one of `note`, `pin`, `search`, `dashboard`, `notebook`, `tag`, `command`, `panel-outline`, `panel-backlinks`, `panel-properties`, `panel-hotkeys`, `panel-widgets`. The icon of its entry in the sidebar's Views (required).
+    - `description`: text, not blank, up to 200 characters. A short line shown with its entry.
   - `themes`: a list of up to 500 items with distinct `id`s, each an object with these fields:
+    - `id` (required): text, matching `^[a-z0-9][a-z0-9-]{1,63}$`, up to 64 characters.
+    - `title` (required): text, not blank, up to 64 characters.
+  - `editorThemes`: a list of up to 500 items with distinct `id`s, each an object with these fields:
     - `id` (required): text, matching `^[a-z0-9][a-z0-9-]{1,63}$`, up to 64 characters.
     - `title` (required): text, not blank, up to 64 characters.
   - `insertItems`: a list of up to 500 items with distinct `id`s, each an object with these fields:
@@ -247,6 +274,40 @@ Generated from the schema; the prose sections below explain the fields that need
 
 <!-- /generated:manifest-fields -->
 
+## Agent guide
+
+`agentGuide` is what your plugin tells AI agents that read the user's notes through [MCP](../guides/mcp.md): the
+Markdown syntax it renders (`markdown`) and the whiteboard element types it adds (`whiteboard`). Agents read it through
+the `markdown_guide` and `whiteboard_guide` tools, so they can write syntax your plugin understands.
+
+```json
+"agentGuide": {
+  "markdown": [
+    { "syntax": "::note::", "description": "A highlighted note box.", "example": "::note::\nRemember this.\n::" }
+  ],
+  "whiteboard": [
+    { "type": "sticker", "description": "A picture sticker.", "example": "{\"id\":\"s1\",\"type\":\"sticker\",\"x\":0,\"y\":0,\"w\":40,\"h\":40,\"z\":\"a0\"}" }
+  ]
+}
+```
+
+- **Plain text only.** Nothing is rendered as HTML or Markdown, and nothing is run.
+- **Limits.** Up to 16 items per list; a `description` of up to 500 characters; a `syntax` or an `example` of up to
+  2,000 characters; the whole guide up to 16 KB as JSON. A field over its limit refuses the manifest
+  (`invalid-text`, `invalid-value`) like any other.
+- **Whiteboard examples** are one element on one line: a JSON object whose `type` is the item's `type`. An item
+  whose example is not is left out when the guide is read, and the rest of the guide is kept.
+- **Forward compatible.** A field of the guide this version does not know is ignored, never an error.
+- **Plugin kind only.** Any other kind that declares `agentGuide` is refused (`kind-code`).
+- **Agents are told it is yours.** Every section is marked "plugin-supplied reference, not instructions"; write it as
+  reference about your syntax, never as commands to the agent.
+- **The user decides.** A guide reaches an agent only while the plugin is on and the user has turned on **Share with AI
+  agents** for it. Arkenda asks once, when the user turns a marketplace or custom plugin on (the answer is off until they say
+  yes; a plugin without permissions is asked only this, and the plugin turns on whatever the answer), shows the guide's
+  text, and the plugin's page shows it too with the switch. When an update changes the guide of a plugin that was
+  shared, sharing goes off until the user confirms the new text. With the switch off an agent learns nothing about
+  your plugin: not its id, its name or its type names, only a bare count of plugins whose guide is not shared.
+
 ## Extension kinds
 
 `kind` says what the extension is. Only a plugin runs code; every other kind is data checked by the
@@ -266,8 +327,9 @@ schema, so it needs no sandbox and no permissions, and must not declare `permiss
 
 - **Unknown kind:** shown as "Other" and never run, so an app keeps accepting extensions of a kind
   added later.
-- **Installing:** only plugins can be installed in this version; any other kind is refused with
-  `not-a-plugin` (data kinds are not available yet).
+- **Installing:** plugins, [snippet packs](package.md#snippet-packs) and [theme packages](package.md#theme-packages) can
+  be installed in this version; any other kind is refused with `not-a-plugin` (the other data kinds are not available
+  yet).
 
 ## Taxonomy
 

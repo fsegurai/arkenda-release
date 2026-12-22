@@ -85,6 +85,7 @@
       "In-process plugins and places",
       "Sync sources",
       "Signing and integrity",
+      "Other (agent-guide.ts)",
       "Other (live-activity.ts)"
     ],
     "excerpt": "Generated from (to be published as ) and its JSDoc.",
@@ -271,6 +272,7 @@
       "`platforms`",
       "`permissions`",
       "`network`",
+      "`agentGuide`",
       "`contributes`",
       "`entry`",
       "`integrity`",
@@ -333,6 +335,11 @@
       "Signing",
       "Revocation",
       "Installing",
+      "Snippet packs",
+      "What a text may hold",
+      "Data file codes",
+      "Check, sign and publish",
+      "Theme packages",
       "Publishing",
       "Error codes"
     ],
@@ -495,9 +502,13 @@
       "Insert items and toolbar items",
       "Tools: sidebar panels and status chips",
       "Widgets",
+      "Full-page views",
       "Settings tabs",
       "Markdown code blocks",
       "Themes",
+      "A theme's Contrast More palette",
+      "A theme's layout",
+      "Editor themes",
       "Sync sources",
       "Not available to plugins yet"
     ],
@@ -763,6 +774,36 @@
     ]
   },
   {
+    "label": "Booklets",
+    "description": "A booklet is a note that lists other notes, or single sections of them, in the order you choose, with a cover and placeholder prefixes. Create one, add notes or sections, order them by dragging, preview the cover and the contents, and export it to a PDF.",
+    "route": "content/guides/booklets",
+    "tags": [
+      "notes",
+      "booklets",
+      "export"
+    ],
+    "headings": [
+      "Create a booklet",
+      "Add notes or sections",
+      "Order the entries",
+      "Preview and options",
+      "Export to PDF",
+      "View as text",
+      "Limits and protection"
+    ],
+    "excerpt": "Booklets\n\nA booklet lists notes, or single sections of notes, in the order you choose, so they can be put together as one\ndocument. It is a note like...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Booklets",
+        "route": "content/guides/booklets"
+      }
+    ]
+  },
+  {
     "label": "Comments",
     "description": "Comment on a selection, a section, a whole note, a whiteboard element or a media file; reply, resolve and reopen threads in the Comments panel; find comments in search, see replies in the activity island, share with commenters and export notes with their comments.",
     "route": "content/guides/comments",
@@ -785,6 +826,7 @@
       "Resolving",
       "On a whiteboard",
       "On images, recordings and files",
+      "On tasks and notebooks",
       "When the text changes",
       "Finding comments in search",
       "Replies to your comments",
@@ -850,6 +892,7 @@
       "The inspector",
       "The tab row",
       "The toolbar row",
+      "Code blocks",
       "The selection bar",
       "Split panes",
       "The palette",
@@ -908,6 +951,66 @@
     ]
   },
   {
+    "label": "Git blame in the editor",
+    "description": "See who last changed each line of a note, and how long ago, beside the line in the editor. An option of the Git plugin, off by default, for folder vaults that are git repositories.",
+    "route": "content/guides/git-blame",
+    "tags": [
+      "git",
+      "editor",
+      "history",
+      "accessibility"
+    ],
+    "headings": [
+      "Turn it on",
+      "What you see",
+      "Without the mouse or the screen",
+      "What it reads"
+    ],
+    "excerpt": "Git blame in the editor\n\nOn the desktop app, with the Git plugin on and a folder vault that is a git repository, Arkenda can show\nwho last changed...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Git blame in the editor",
+        "route": "content/guides/git-blame"
+      }
+    ]
+  },
+  {
+    "label": "Kanban board",
+    "description": "A board of your notes in columns by status: move a card with the mouse, the keyboard, a long press or Move to…, undo a move, narrow the board to a notebook, and use it on a phone.",
+    "route": "content/guides/kanban-board",
+    "tags": [
+      "notes",
+      "status",
+      "kanban",
+      "board",
+      "phone"
+    ],
+    "headings": [
+      "What it shows",
+      "Moving a card",
+      "Undo",
+      "Narrowing the board",
+      "On a phone",
+      "High contrast and screen readers",
+      "Not the same as"
+    ],
+    "excerpt": "The Kanban board shows your notes in columns, one column per status.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Kanban board",
+        "route": "content/guides/kanban-board"
+      }
+    ]
+  },
+  {
     "label": "Keyboard shortcuts",
     "description": "Arkenda's default keys follow the conventions shared by Google Docs, Word, Confluence, Notion, Obsidian and VS Code. Almost every key below can be changed or removed in Settings ▸ Keyboard, which also prints a cheat…",
     "route": "content/guides/keyboard-shortcuts",
@@ -921,6 +1024,7 @@
       "Tabs and panes",
       "Editor",
       "Keys the Markdown editor gave up",
+      "Whiteboard",
       "Plugins",
       "Layouts and AltGr"
     ],
@@ -962,6 +1066,37 @@
       {
         "label": "Maps",
         "route": "content/guides/maps"
+      }
+    ]
+  },
+  {
+    "label": "MCP server",
+    "description": "Let AI assistants on your computer read, search and, only if you allow it, change your notes through the Model Context Protocol. How to turn the server on, connect a client, how read and write approval work, and every tool a client can use.",
+    "route": "content/guides/mcp",
+    "tags": [
+      "mcp",
+      "ai",
+      "integrations",
+      "desktop"
+    ],
+    "headings": [
+      "Turn it on",
+      "Set up a client",
+      "Updates and the launcher path",
+      "Read and write approval",
+      "Local API (experimental)",
+      "Writing through the API",
+      "What a client can use"
+    ],
+    "excerpt": "Arkenda can run a small local server that speaks the Model Context Protocol (MCP).",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "MCP server",
+        "route": "content/guides/mcp"
       }
     ]
   },
@@ -1107,6 +1242,67 @@
     ]
   },
   {
+    "label": "Live sketches",
+    "description": "Run p5.js and three.js sketches written in a note: a Run button under the code block, a sandboxed frame, one sketch at a time. Off by default.",
+    "route": "content/guides/sketches",
+    "tags": [
+      "editor",
+      "sketches",
+      "p5",
+      "three",
+      "accessibility"
+    ],
+    "headings": [
+      "Run and Stop",
+      "Three examples",
+      "What the sandbox allows, and what it does not",
+      "Not responding",
+      "Sizes"
+    ],
+    "excerpt": "Live sketches\n\nWith Live sketches on, a fenced block whose language is or gets a card under its code with a Run\nbutton. The sketch runs only after...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Live sketches",
+        "route": "content/guides/sketches"
+      }
+    ]
+  },
+  {
+    "label": "Snippets",
+    "description": "Snippets are blocks of text you write once and insert anywhere: with variables, fields to fill, a trigger you type, folders and an optional use as a note template. You manage them in Settings ▸ Editor ▸ Manage snippets.",
+    "route": "content/guides/snippets",
+    "tags": [
+      "editor",
+      "snippets",
+      "templates"
+    ],
+    "headings": [
+      "Where they live",
+      "The manager",
+      "Variables",
+      "Fields to fill",
+      "Inserting",
+      "Commands",
+      "Note templates",
+      "Import and export"
+    ],
+    "excerpt": "Snippets\n\nA snippet is a block of Markdown you write once and insert anywhere: a meeting template, a signature, a table you\nalways use. Open Settings...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Snippets",
+        "route": "content/guides/snippets"
+      }
+    ]
+  },
+  {
     "label": "Sync between your devices",
     "description": "Arkenda syncs a vault between the devices you paired, with no account and no server of ours in the middle. Turn it on in Settings ▸ Sync & devices ▸ Overview (its guided setup names this device, turns sync on and…",
     "route": "content/guides/sync",
@@ -1120,13 +1316,15 @@
       "What a sync brings, and what came of it",
       "The sync status",
       "Pairing a device, step by step",
+      "A short code instead of the QR",
       "A device's health",
       "Windows Firewall blocks this computer",
       "The paths, in order",
       "Relays",
       "Pairing carries the route",
       "The S3 mirror",
-      "LocalSend (experiment)",
+      "Set up a bucket",
+      "LocalSend",
       "Media on mobile data",
       "Sync in the background (phones)",
       "What stays end-to-end"
@@ -1140,6 +1338,224 @@
       {
         "label": "Sync between your devices",
         "route": "content/guides/sync"
+      }
+    ]
+  },
+  {
+    "label": "Text in images",
+    "description": "Search for and copy the words in your pictures, read on your own device by the system's text recognition. Nothing is sent anywhere.",
+    "route": "content/guides/text-in-images",
+    "tags": [
+      "images",
+      "search",
+      "ocr",
+      "experimental"
+    ],
+    "headings": [
+      "Everything stays on the device",
+      "Turn it on",
+      "What it reads, and when",
+      "Search",
+      "Copy text",
+      "Clear the text"
+    ],
+    "excerpt": "Text in images\n\nArkenda can read the words in the pictures of your notes (a screenshot, a photo of a receipt, a scanned page) so that\nyou can search...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Text in images",
+        "route": "content/guides/text-in-images"
+      }
+    ]
+  },
+  {
+    "label": "Vault map",
+    "description": "The map of your notes and their links: Simple and Universe looks, 2D and 3D, galaxies and zoom levels, the activity window and how recently a note was edited, the sky, High contrast and low power.",
+    "route": "content/guides/vault-map",
+    "tags": [
+      "notes",
+      "links",
+      "graph",
+      "map",
+      "universe",
+      "accessibility"
+    ],
+    "headings": [
+      "Look: Simple or Universe",
+      "2D and 3D",
+      "Zoom levels",
+      "Activity window and how recently a note was edited",
+      "The sky",
+      "High contrast and forced colours",
+      "Motion and low power"
+    ],
+    "excerpt": "The vault map draws your notes as dots and their links as lines.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Vault map",
+        "route": "content/guides/vault-map"
+      }
+    ]
+  },
+  {
+    "label": "Whiteboard connectors",
+    "description": "Connectors with a relationship kind, more connection points on every shape, and a route that goes around the elements in its way.",
+    "route": "content/guides/whiteboard-connectors",
+    "tags": [
+      "whiteboard",
+      "connectors",
+      "anchors",
+      "routing",
+      "kind"
+    ],
+    "headings": [
+      "Kinds",
+      "Connection points",
+      "Routing around other elements",
+      "Older versions"
+    ],
+    "excerpt": "A connector joins two shapes (or a shape and a point) and follows them when they move, resize or turn.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Whiteboard connectors",
+        "route": "content/guides/whiteboard-connectors"
+      }
+    ]
+  },
+  {
+    "label": "Whiteboard layout, details and history",
+    "description": "Arrange connected elements as a tree, a mind map or a flowchart; give elements tags, properties and times; keep several boards in one note; recover unsaved changes after a crash; compare two versions of a board visually and restore one element.",
+    "route": "content/guides/whiteboard-layout-and-details",
+    "tags": [
+      "whiteboard",
+      "layout",
+      "arrange",
+      "tags",
+      "properties",
+      "history",
+      "diff",
+      "boards",
+      "recovery"
+    ],
+    "headings": [
+      "Several boards in one note",
+      "Recovering unsaved changes",
+      "Arrange",
+      "Details: tags, properties and times",
+      "Comparing versions of a board"
+    ],
+    "excerpt": "A whiteboard note can hold more than one board.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Whiteboard layout, details and history",
+        "route": "content/guides/whiteboard-layout-and-details"
+      }
+    ]
+  },
+  {
+    "label": "Whiteboard and Markdown",
+    "description": "Put formatted Markdown, a note's heading or block, and a Mermaid diagram on a whiteboard; type [[ to link notes in a text, a sticky or a card; turn an outline into a connected tree.",
+    "route": "content/guides/whiteboard-markdown",
+    "tags": [
+      "whiteboard",
+      "markdown",
+      "links",
+      "mermaid"
+    ],
+    "headings": [
+      "Editing a note from the board"
+    ],
+    "excerpt": "A whiteboard can hold more than boxes and arrows: its cards read and draw Markdown the way a note's preview does.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Whiteboard and Markdown",
+        "route": "content/guides/whiteboard-markdown"
+      }
+    ]
+  },
+  {
+    "label": "Whiteboard widgets, media and templates",
+    "description": "PDF cards, live checklists, kanban boards and calendars on a whiteboard; crop, mask and annotate a picture; the insert menu, mind maps, templates and note links.",
+    "route": "content/guides/whiteboard-widgets",
+    "tags": [
+      "whiteboard",
+      "widgets",
+      "pdf",
+      "kanban",
+      "checklist",
+      "calendar",
+      "mind map",
+      "templates"
+    ],
+    "headings": [
+      "Insert menu",
+      "Widgets",
+      "Pictures: crop, mask and annotate",
+      "Mind maps, templates and note links"
+    ],
+    "excerpt": "Whiteboard widgets, media and templates\n\nInsert menu\n\nThe Insert button of the dock (the last entry of its flyout, \"Search everything to insert…\"),...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Whiteboard widgets, media and templates",
+        "route": "content/guides/whiteboard-widgets"
+      }
+    ]
+  },
+  {
+    "label": "Introduction to whiteboards",
+    "description": "What a whiteboard is, how to create one, the tools in the dock, the keyboard, touch and pen, export, and how older versions of Arkenda treat a board.",
+    "route": "content/guides/whiteboard",
+    "tags": [
+      "whiteboard",
+      "introduction",
+      "tools",
+      "keyboard",
+      "touch",
+      "pen",
+      "export"
+    ],
+    "headings": [
+      "Create one",
+      "The dock",
+      "Keyboard",
+      "Touch and pen",
+      "High contrast",
+      "Export and import",
+      "Older versions",
+      "Three different \"kanbans\""
+    ],
+    "excerpt": "Introduction to whiteboards\n\nA whiteboard is a note you draw on: shapes, text, sticky notes, connectors, images and live cards on a canvas you can...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Introduction to whiteboards",
+        "route": "content/guides/whiteboard"
       }
     ]
   },

@@ -1,0 +1,1889 @@
+[
+  {
+    "label": "Arkenda",
+    "description": "Arkenda 1.0.0: a local-first, private Markdown notes app for Linux, Windows, Android and the web.",
+    "route": "content/README",
+    "tags": [
+      "overview",
+      "notes",
+      "markdown"
+    ],
+    "headings": [
+      "Sections"
+    ],
+    "excerpt": "Arkenda 1.0.0\n\nArkenda is a local-first, private Markdown notes app. There is no account and no telemetry: notes stay on your\ndevice as plain...",
+    "breadcrumb": [
+      {
+        "label": "Home",
+        "route": "content/README"
+      }
+    ]
+  },
+  {
+    "label": "Plugin API",
+    "description": "Build an extension with any tooling, language or layout you like. To be supported it must meet one contract: the manifest, the package, the entry point, the permission and sandbox rules, and the API version. The app…",
+    "route": "content/api/README",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Start here",
+      "Reference",
+      "Contributing"
+    ],
+    "excerpt": "Build an extension with any tooling, language or layout you like.",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Plugin API",
+        "route": "content/api/README"
+      }
+    ]
+  },
+  {
+    "label": "API reference",
+    "description": "Generated from @arkenda/kit/plugin-api (to be published as @arkenda/plugin-api) and its JSDoc. API version 1.2: ctx.apiVersion is 1, ctx.apiMinor is 2.",
+    "route": "content/api/api",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "The plugin context (`ctx`)",
+      "`ctx.apiVersion`",
+      "`ctx.apiMinor`",
+      "`ctx.manifest`",
+      "`ctx.commands`",
+      "`ctx.editor`",
+      "`ctx.appearance`",
+      "`ctx.markdown`",
+      "`ctx.views`",
+      "`ctx.settings`",
+      "`ctx.permissions`",
+      "`ctx.dashboard`",
+      "`ctx.storage`",
+      "`ctx.notes`",
+      "`ctx.knowledge`",
+      "`ctx.workspace`",
+      "`ctx.clipboard`",
+      "`ctx.sync`",
+      "`ctx.notifications`",
+      "`ctx.network`",
+      "Editing the selection (`ctx.editor`)",
+      "Exports",
+      "The sandbox context",
+      "Views",
+      "Sandbox limits and errors",
+      "The manifest",
+      "Kinds, categories and surfaces",
+      "Settings",
+      "Themes, editor items and hotkeys",
+      "Versions and compatibility",
+      "In-process plugins and places",
+      "Sync sources",
+      "Signing and integrity",
+      "Other (agent-guide.ts)",
+      "Other (live-activity.ts)"
+    ],
+    "excerpt": "Generated from (to be published as ) and its JSDoc.",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "API reference",
+        "route": "content/api/api"
+      }
+    ]
+  },
+  {
+    "label": "Considerations",
+    "description": "Things to think about while you design a plugin. None of them is a single rule the app can check, but the review will look at each.",
+    "route": "content/api/considerations",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Privacy",
+      "Performance",
+      "Accessibility",
+      "Phones",
+      "Sync",
+      "Offline",
+      "Versioning and the compatibility promise"
+    ],
+    "excerpt": "Things to think about while you design a plugin.",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Considerations",
+        "route": "content/api/considerations"
+      }
+    ]
+  },
+  {
+    "label": "Contributing a plugin",
+    "description": "How a plugin will reach other Arkenda users, what the review checks, and what is expected of you after it is published.",
+    "route": "content/api/contributing",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "The process",
+      "Review checklist",
+      "Security",
+      "Privacy",
+      "Performance",
+      "UX",
+      "Signing",
+      "Updates",
+      "Revocation",
+      "Licensing",
+      "Support",
+      "Deprecation"
+    ],
+    "excerpt": "Contributing a plugin\n\nHow a plugin reaches other Arkenda users, what the review checks, and what is expected of you after\nit is published.\n\nThe...",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Contributing a plugin",
+        "route": "content/api/contributing"
+      }
+    ]
+  },
+  {
+    "label": "Worked examples",
+    "description": "Two built-in plugins, read as examples: word count (the smallest useful plugin) and git (settings, commands, a tool and a desktop-only feature). Built-in plugins run in-process with more API than a sandboxed plugin;…",
+    "route": "content/api/examples",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Word count",
+      "Git",
+      "Sort the selected lines",
+      "First-party plugins"
+    ],
+    "excerpt": "Worked examples\n\nTwo built-in plugins, read as examples: word count (the smallest useful plugin) and git (settings,\ncommands, a tool and a...",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Worked examples",
+        "route": "content/api/examples"
+      }
+    ]
+  },
+  {
+    "label": "Getting started",
+    "description": "Build a \"Reading time\" plugin: a sidebar panel that shows how long the open note takes to read.",
+    "route": "content/api/getting-started",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Quick path",
+      "1. The starter template",
+      "2. Build and hash",
+      "3. Check",
+      "4. Install and run",
+      "5. Reload after a change",
+      "Next"
+    ],
+    "excerpt": "Build a \"Reading time\" plugin: a sidebar panel that shows how long the open note takes to read.",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Getting started",
+        "route": "content/api/getting-started"
+      }
+    ]
+  },
+  {
+    "label": "Limitations",
+    "description": "What a plugin cannot do, what each permission opens, the performance budget it runs under, and what is not exposed to plugins yet. The rules themselves are in The sandbox and Permissions and privacy; this page puts…",
+    "route": "content/api/limitations",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "The sandbox",
+      "What each permission opens",
+      "Performance budget",
+      "Platforms",
+      "Not exposed yet"
+    ],
+    "excerpt": "Limitations\n\nWhat a plugin cannot do, what each permission opens, the performance budget it runs under, and what is\nnot exposed to plugins yet. The...",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Limitations",
+        "route": "content/api/limitations"
+      }
+    ]
+  },
+  {
+    "label": "Manifest reference",
+    "description": "arkenda-plugin.json describes an extension before any of its code runs: who made it, what it is, what it asks for and what it adds. The app's validator (parsePluginManifestV2) is the authority, and it reads one…",
+    "route": "content/api/manifest",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Example",
+      "Rules for every field",
+      "Fields",
+      "`schemaVersion`",
+      "`kind`",
+      "`id`",
+      "`name`",
+      "`version`",
+      "`minAppVersion`",
+      "`description`",
+      "`author`",
+      "`publisher`",
+      "`license`",
+      "`repository`",
+      "`categories`",
+      "`keywords`",
+      "`platforms`",
+      "`permissions`",
+      "`network`",
+      "`agentGuide`",
+      "`contributes`",
+      "`entry`",
+      "`integrity`",
+      "Extension kinds",
+      "Taxonomy",
+      "Built-in plugins"
+    ],
+    "excerpt": "what it asks for and what it adds.",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Manifest reference",
+        "route": "content/api/manifest"
+      }
+    ]
+  },
+  {
+    "label": "Overview",
+    "description": "A plugin is an ES module that runs in a sandbox and talks to Arkenda only through ctx. It can read and change notes, add commands, panels, widgets, editor items, Markdown blocks, themes and settings, and fetch…",
+    "route": "content/api/overview",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "What a plugin can do",
+      "Platforms",
+      "Capability ids",
+      "Next"
+    ],
+    "excerpt": "A plugin is an ES module that runs in a sandbox and talks to Arkenda only through .",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Overview",
+        "route": "content/api/overview"
+      }
+    ]
+  },
+  {
+    "label": "The package and release",
+    "description": "A package is a .zip (or, in developer mode, a folder) holding the manifest, one bundle and a few assets. Arkenda reads it without running it, checks every file, and installs it only when it passes.",
+    "route": "content/api/package",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Layout",
+      "Files",
+      "Zip",
+      "Limits",
+      "Integrity",
+      "Signing",
+      "Revocation",
+      "Installing",
+      "Snippet packs",
+      "What a text may hold",
+      "Data file codes",
+      "Check, sign and publish",
+      "Theme packages",
+      "Publishing",
+      "Error codes"
+    ],
+    "excerpt": "The package and release\n\nA package is a (or, in developer mode, a folder) holding the manifest, one bundle and a few\nassets. Arkenda reads it without...",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "The package and release",
+        "route": "content/api/package"
+      }
+    ]
+  },
+  {
+    "label": "Permissions and privacy",
+    "description": "Ask only for what you use: users see every permission before they install, and grant each one when they turn the plugin on. Every call is checked against the grant at the moment it is made.",
+    "route": "content/api/permissions",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Permissions",
+      "Grants",
+      "Notes scope",
+      "Network hosts",
+      "Privacy label",
+      "Updates"
+    ],
+    "excerpt": "Permissions and privacy\n\nAsk only for what you use: users see every permission before they install, and grant each one when\nthey turn the plugin on....",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Permissions and privacy",
+        "route": "content/api/permissions"
+      }
+    ]
+  },
+  {
+    "label": "Requirements",
+    "description": "What a plugin must have before it can be reviewed, and what is up to you. Most of the \"must have\" list is checked by the app when it installs your package; the rest is checked by a person during review.",
+    "route": "content/api/requirements",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Must have",
+      "Optional",
+      "Next"
+    ],
+    "excerpt": "What a plugin must have before it can be reviewed, and what is up to you.",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Requirements",
+        "route": "content/api/requirements"
+      }
+    ]
+  },
+  {
+    "label": "The sandbox",
+    "description": "Each enabled third-party plugin runs isolated from the app, talks to it only through checked messages, and is stopped when it breaks a limit. Built-in plugins run in-process and are not sandboxed.",
+    "route": "content/api/sandbox",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "How it is isolated",
+      "Limits",
+      "When a plugin is stopped",
+      "What is refused, and why",
+      "Why these rules"
+    ],
+    "excerpt": "The sandbox\n\nEach enabled third-party plugin runs isolated from the app, talks to it only through checked messages,\nand is stopped when it breaks a...",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "The sandbox",
+        "route": "content/api/sandbox"
+      }
+    ]
+  },
+  {
+    "label": "Security checklist",
+    "description": "Use it before you ship a plugin, and when you review someone else's. The sandbox limits the damage a plugin can do; this list keeps it from asking for more than it needs.",
+    "route": "content/api/security",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "For authors",
+      "For reviewers",
+      "What the app already enforces"
+    ],
+    "excerpt": "Use it before you ship a plugin, and when you review someone else's.",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Security checklist",
+        "route": "content/api/security"
+      }
+    ]
+  },
+  {
+    "label": "Settings",
+    "description": "A plugin declares its settings as data; Arkenda renders them on the plugin's page (the Options gear on its card, shown while the plugin is on). A plugin never renders its own settings HTML.",
+    "route": "content/api/settings",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Quick path",
+      "Field types",
+      "Scopes",
+      "Secrets",
+      "Migrations",
+      "What users can do",
+      "Limits"
+    ],
+    "excerpt": "Settings\n\nA plugin declares its settings as data; Arkenda renders them on the plugin's page (the Options\ngear on its card, shown while the plugin is...",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Settings",
+        "route": "content/api/settings"
+      }
+    ]
+  },
+  {
+    "label": "Surfaces",
+    "description": "Where a plugin can show, and when to use each place. Declare every item in contributes first: the app shows titles from there before any code runs, and refuses an undeclared id (not-declared).",
+    "route": "content/api/surfaces",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Commands",
+      "Insert items and toolbar items",
+      "Tools: sidebar panels and status chips",
+      "Widgets",
+      "Full-page views",
+      "Settings tabs",
+      "Markdown code blocks",
+      "Themes",
+      "A theme's Contrast More palette",
+      "A theme's layout",
+      "Editor themes",
+      "Sync sources",
+      "Not available to plugins yet"
+    ],
+    "excerpt": "Where a plugin can show, and when to use each place.",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Surfaces",
+        "route": "content/api/surfaces"
+      }
+    ]
+  },
+  {
+    "label": "Testing a plugin",
+    "description": "Check the contract with the app's own tools, test your logic against a fake ctx, then try the real thing in developer mode.",
+    "route": "content/api/testing",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "1. Check the contract",
+      "2. Check what you register",
+      "3. Test your logic against a fake `ctx`",
+      "4. Run it for real",
+      "Before you ship"
+    ],
+    "excerpt": "Testing a plugin\n\nCheck the contract with the app's own tools, test your logic against a fake , then try the real\nthing in developer mode.\n\nNot...",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Testing a plugin",
+        "route": "content/api/testing"
+      }
+    ]
+  },
+  {
+    "label": "UX guidelines",
+    "description": "A plugin should feel like part of Arkenda. For sandboxed plugins most of this is automatic, because the app renders their views, settings and menus with its own components; what is left is the words, the structure…",
+    "route": "content/api/ux",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Quick rules",
+      "Design tokens and themes",
+      "Components",
+      "Words and languages",
+      "Accessibility",
+      "Mobile"
+    ],
+    "excerpt": "A plugin should feel like part of Arkenda.",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "UX guidelines",
+        "route": "content/api/ux"
+      }
+    ]
+  },
+  {
+    "label": "Versioning and compatibility",
+    "description": "Three numbers decide whether a plugin runs: its own version, the apiVersion it was built for and the minAppVersion it needs.",
+    "route": "content/api/versioning",
+    "tags": [
+      "plugins",
+      "api"
+    ],
+    "headings": [
+      "Compatibility",
+      "Your plugin's version",
+      "The plugin API version",
+      "Deprecation policy",
+      "API changelog"
+    ],
+    "excerpt": "Versioning and compatibility\n\nThree numbers decide whether a plugin runs: its own , the it was built for and\nthe it needs.\n\nCompatibility\n\n runs at...",
+    "breadcrumb": [
+      {
+        "label": "Plugin API",
+        "route": "content/api"
+      },
+      {
+        "label": "Versioning and compatibility",
+        "route": "content/api/versioning"
+      }
+    ]
+  },
+  {
+    "label": "What's new in 1.0.0",
+    "description": "The release notes of Arkenda 1.0.0 (2026-12-22).",
+    "route": "content/changelog",
+    "tags": [
+      "changelog",
+      "release-notes"
+    ],
+    "headings": [
+      "✨ New",
+      "🔧 Changes",
+      "🎞️ Heavy media",
+      "🔒 Sync and security",
+      "🧩 Plugins and the marketplace",
+      "🌐 Publish",
+      "🤖 MCP and the local API",
+      "🎨 Whiteboards",
+      "🐛 Fixed",
+      "🗑️ Removed",
+      "⬆️ Upgrading from 0.5.x"
+    ],
+    "excerpt": "What's new in 1.0.0\n\nReleased on 2026-12-22.\n\nArkenda 1.0 is the first release we call finished: a redesigned window, a settings area that is easier...",
+    "breadcrumb": [
+      {
+        "label": "What's new in 1.0.0",
+        "route": "content/changelog"
+      }
+    ]
+  },
+  {
+    "label": "General",
+    "description": "Documentation that belongs to no single release: the privacy policy and the license.",
+    "route": "content/general/README",
+    "tags": [
+      "general"
+    ],
+    "excerpt": "General\n\nFrequently asked questions\nPrivacy policy\nLicense",
+    "breadcrumb": [
+      {
+        "label": "General",
+        "route": "content/general"
+      },
+      {
+        "label": "General",
+        "route": "content/general/README"
+      }
+    ]
+  },
+  {
+    "label": "Frequently asked questions",
+    "description": "Short answers about accounts, where notes live, sync, platforms, updates, problems and plugins.",
+    "route": "content/general/faq",
+    "tags": [
+      "general",
+      "faq"
+    ],
+    "headings": [
+      "Do I need an account?",
+      "Where are my notes stored?",
+      "How do I get my notes on another device?",
+      "Which systems does Arkenda run on?",
+      "How do I update?",
+      "The window is blank or flickers on Linux. What can I do?",
+      "Something went wrong. How do I report it?",
+      "What are experiments?",
+      "I used 0.5.x. What changed in 1.0?",
+      "Can I write a plugin?"
+    ],
+    "excerpt": "Frequently asked questions\n\nDo I need an account?\n\nNo. Arkenda has no account, no telemetry and no analytics: notes stay on your devices, and nothing...",
+    "breadcrumb": [
+      {
+        "label": "General",
+        "route": "content/general"
+      },
+      {
+        "label": "Frequently asked questions",
+        "route": "content/general/faq"
+      }
+    ]
+  },
+  {
+    "label": "License",
+    "description": "The terms under which Arkenda is published.",
+    "route": "content/general/license",
+    "tags": [
+      "general",
+      "license"
+    ],
+    "excerpt": "Copyright (c) 2026 fsegurai. All rights reserved.",
+    "breadcrumb": [
+      {
+        "label": "General",
+        "route": "content/general"
+      },
+      {
+        "label": "License",
+        "route": "content/general/license"
+      }
+    ]
+  },
+  {
+    "label": "Privacy policy",
+    "description": "Last updated: 2026-12-19",
+    "route": "content/general/privacy",
+    "tags": [
+      "general",
+      "privacy"
+    ],
+    "headings": [
+      "What we collect",
+      "Where your data lives",
+      "When Arkenda contacts the network",
+      "Microsoft Store",
+      "Permissions",
+      "Children",
+      "Changes",
+      "Contact"
+    ],
+    "excerpt": "Arkenda is a local-first notes app.",
+    "breadcrumb": [
+      {
+        "label": "General",
+        "route": "content/general"
+      },
+      {
+        "label": "Privacy policy",
+        "route": "content/general/privacy"
+      }
+    ]
+  },
+  {
+    "label": "Getting started",
+    "description": "Install Arkenda 1.0.0 on Linux, Windows, Android or the web, and open your first vault.",
+    "route": "content/getting-started/README",
+    "tags": [
+      "getting-started",
+      "install"
+    ],
+    "headings": [
+      "Install",
+      "Arch Linux (pacman)",
+      "Your first vault",
+      "Next"
+    ],
+    "excerpt": "Every download of 1.0.0 is on its release page.",
+    "breadcrumb": [
+      {
+        "label": "Getting started",
+        "route": "content/getting-started"
+      },
+      {
+        "label": "Getting started",
+        "route": "content/getting-started/README"
+      }
+    ]
+  },
+  {
+    "label": "Guides",
+    "description": "How to use Arkenda 1.0.0: vaults, layout, shortcuts, media, sync and more.",
+    "route": "content/guides/README",
+    "tags": [
+      "guides",
+      "overview"
+    ],
+    "excerpt": "Guides\n\nFolder vaults\nThe desktop layout\nKeyboard shortcuts\nMedia\nSync between your devices\nThe activity island\nPhones and tablets\nCSS...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Guides",
+        "route": "content/guides/README"
+      }
+    ]
+  },
+  {
+    "label": "Booklets",
+    "description": "A booklet is a note that lists other notes, or single sections of them, in the order you choose, with a cover and placeholder prefixes. Create one, add notes or sections, order them by dragging, preview the cover and the contents, and export it to a PDF.",
+    "route": "content/guides/booklets",
+    "tags": [
+      "notes",
+      "booklets",
+      "export"
+    ],
+    "headings": [
+      "Create a booklet",
+      "Add notes or sections",
+      "Order the entries",
+      "Preview and options",
+      "Export to PDF",
+      "View as text",
+      "Limits and protection"
+    ],
+    "excerpt": "Booklets\n\nA booklet lists notes, or single sections of notes, in the order you choose, so they can be put together as one\ndocument. It is a note like...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Booklets",
+        "route": "content/guides/booklets"
+      }
+    ]
+  },
+  {
+    "label": "Comments",
+    "description": "Comment on a selection, a section, a whole note, a whiteboard element or a media file; reply, resolve and reopen threads in the Comments panel; find comments in search, see replies in the activity island, share with commenters and export notes with their comments.",
+    "route": "content/guides/comments",
+    "tags": [
+      "notes",
+      "comments",
+      "collaboration",
+      "whiteboard",
+      "media",
+      "search",
+      "sharing",
+      "export"
+    ],
+    "headings": [
+      "Commenting",
+      "The Comments panel",
+      "Moving between threads",
+      "Links to a thread",
+      "On a phone or a tablet",
+      "Resolving",
+      "On a whiteboard",
+      "On images, recordings and files",
+      "On tasks and notebooks",
+      "When the text changes",
+      "Finding comments in search",
+      "Replies to your comments",
+      "In a shared vault",
+      "Exporting a note with its comments"
+    ],
+    "excerpt": "Comments\n\nComments sit beside a note, never inside its text: the note's Markdown, its versions, its tasks and its tags stay as\nthey are. They sync...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Comments",
+        "route": "content/guides/comments"
+      }
+    ]
+  },
+  {
+    "label": "CSS snippets",
+    "description": "CSS snippets are small style sheets that change how Arkenda looks on one device. You manage them in Settings ▸ Appearance ▸ CSS snippets: write a new one, import a .css file, edit it, turn it on or off, or delete it.",
+    "route": "content/guides/css-snippets",
+    "tags": [
+      "appearance",
+      "css"
+    ],
+    "headings": [
+      "Where they live",
+      "How they apply",
+      "Safety",
+      "Stable hooks",
+      "Design tokens",
+      "Page attributes",
+      "Elements",
+      "Example"
+    ],
+    "excerpt": "CSS snippets are small style sheets that change how Arkenda looks on one device.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "CSS snippets",
+        "route": "content/guides/css-snippets"
+      }
+    ]
+  },
+  {
+    "label": "Daily notes and Today",
+    "description": "Open today's note with one key, how its title and structure are made, how to change the title format, and the Today page with its week strip, events and tasks.",
+    "route": "content/guides/daily-notes",
+    "tags": [
+      "notes",
+      "daily",
+      "calendar",
+      "tasks"
+    ],
+    "headings": [
+      "Today's note",
+      "What a new daily note holds",
+      "The title format",
+      "The Today page"
+    ],
+    "excerpt": "Daily notes and Today\n\nTwo things share the idea of \"today\": Today's note, a note you keep for each day, and Today, a page that\ngathers the day's...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Daily notes and Today",
+        "route": "content/guides/daily-notes"
+      }
+    ]
+  },
+  {
+    "label": "The desktop layout",
+    "description": "On a window wider than 1023 px (the desktop app, and the web app on a large screen; a tablet shares most of it), Arkenda shows four panes side by side: the sidebar on the left, the note list, the note with its tabs…",
+    "route": "content/guides/desktop-layout",
+    "tags": [
+      "desktop",
+      "layout",
+      "windows"
+    ],
+    "headings": [
+      "Panes, and collapsing them",
+      "The sidebar, docked or hidden",
+      "Views and More",
+      "The note list",
+      "The inspector",
+      "The tab row",
+      "The toolbar row",
+      "Code blocks",
+      "The selection bar",
+      "Split panes",
+      "The palette",
+      "Density",
+      "Settings",
+      "Media",
+      "The activity island",
+      "The window effect",
+      "The browser window",
+      "Opening Arkenda from elsewhere",
+      "Reading aloud",
+      "Working with the system"
+    ],
+    "excerpt": "The desktop layout\n\nOn a window wider than 1023 px (the desktop app, and the web app on a large screen; a tablet\nshares most of it), Arkenda shows...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "The desktop layout",
+        "route": "content/guides/desktop-layout"
+      }
+    ]
+  },
+  {
+    "label": "The editor",
+    "description": "Write in Arkenda's Markdown editor: the editor, split and preview views, the toolbar and the slash menu, completion for links, alerts and code, find and replace, tabs and panes, the minimap, tables, pasted links, comments and note history.",
+    "route": "content/guides/editor",
+    "tags": [
+      "editor",
+      "markdown",
+      "toolbar",
+      "find",
+      "tabs",
+      "tables",
+      "history"
+    ],
+    "headings": [
+      "Editor, split and preview",
+      "The toolbar and the selection bar",
+      "The slash menu and block actions",
+      "Completion",
+      "Find and replace",
+      "Tabs and panes",
+      "The Markdown map",
+      "Tables",
+      "Links and paste",
+      "Comments",
+      "History"
+    ],
+    "excerpt": "The editor\n\nA note is a Markdown file, and the editor shows it as Markdown: the marks ( , , ) stay visible but dimmed, so\nwhat you see is what is...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "The editor",
+        "route": "content/guides/editor"
+      }
+    ]
+  },
+  {
+    "label": "Folder vaults",
+    "description": "In the desktop and Android apps, a vault can be a folder of Markdown files. The folder is the source of truth: your notes are plain .md files you can open, edit, move, sync or version with any other tool, and Arkenda follows those…",
+    "route": "content/guides/file-vault",
+    "tags": [
+      "vaults",
+      "files",
+      "markdown"
+    ],
+    "headings": [
+      "Choosing a vault",
+      "How the folder maps to notes",
+      "Frontmatter",
+      "What Arkenda writes, and when",
+      "`.arkenda/`",
+      "Changes made outside Arkenda",
+      "Conflicts",
+      "When the folder is unavailable",
+      "Limitations"
+    ],
+    "excerpt": "In the desktop and Android apps, a vault can be a folder of Markdown files.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Folder vaults",
+        "route": "content/guides/file-vault"
+      }
+    ]
+  },
+  {
+    "label": "Git blame in the editor",
+    "description": "See who last changed each line of a note, and how long ago, beside the line in the editor. An option of the Git plugin, off by default, for folder vaults that are git repositories.",
+    "route": "content/guides/git-blame",
+    "tags": [
+      "git",
+      "editor",
+      "history",
+      "accessibility"
+    ],
+    "headings": [
+      "Turn it on",
+      "What you see",
+      "Without the mouse or the screen",
+      "What it reads"
+    ],
+    "excerpt": "Git blame in the editor\n\nOn the desktop app, with the Git plugin on and a folder vault that is a git repository, Arkenda can show\nwho last changed...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Git blame in the editor",
+        "route": "content/guides/git-blame"
+      }
+    ]
+  },
+  {
+    "label": "Kanban board",
+    "description": "A board of your notes in columns by status: move a card with the mouse, the keyboard, a long press or Move to…, undo a move, narrow the board to a notebook, and use it on a phone.",
+    "route": "content/guides/kanban-board",
+    "tags": [
+      "notes",
+      "status",
+      "kanban",
+      "board",
+      "phone"
+    ],
+    "headings": [
+      "What it shows",
+      "Moving a card",
+      "Undo",
+      "Narrowing the board",
+      "On a phone",
+      "High contrast and screen readers",
+      "Not the same as"
+    ],
+    "excerpt": "The Kanban board shows your notes in columns, one column per status.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Kanban board",
+        "route": "content/guides/kanban-board"
+      }
+    ]
+  },
+  {
+    "label": "Keyboard shortcuts",
+    "description": "Arkenda's default keys follow the conventions shared by Google Docs, Word, Confluence, Notion, Obsidian and VS Code. Almost every key below can be changed or removed in Settings ▸ Workspace ▸ Keyboard shortcuts, which also prints a cheat…",
+    "route": "content/guides/keyboard-shortcuts",
+    "tags": [
+      "keyboard",
+      "shortcuts"
+    ],
+    "headings": [
+      "Desktop app and web",
+      "App",
+      "Tabs and panes",
+      "Editor",
+      "Keys the Markdown editor gave up",
+      "Whiteboard",
+      "Plugins",
+      "Layouts and AltGr"
+    ],
+    "excerpt": "Keyboard shortcuts\n\nArkenda's default keys follow the conventions shared by Google Docs, Word, Confluence, Notion,\nObsidian and VS Code. Almost every...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Keyboard shortcuts",
+        "route": "content/guides/keyboard-shortcuts"
+      }
+    ]
+  },
+  {
+    "label": "Local API",
+    "description": "A small REST API on your computer for scripts that do not speak MCP: how to turn it on, the token, every route with its method, parameters and permissions, the answers and errors, curl examples, limits and what keeps it local.",
+    "route": "content/guides/local-api",
+    "tags": [
+      "api",
+      "rest",
+      "mcp",
+      "integrations",
+      "desktop"
+    ],
+    "headings": [
+      "Turn it on",
+      "The token",
+      "Read routes",
+      "Write routes",
+      "Answers and errors",
+      "Limits",
+      "Security"
+    ],
+    "excerpt": "The Local API is a small REST API for scripts on this computer.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Local API",
+        "route": "content/guides/local-api"
+      }
+    ]
+  },
+  {
+    "label": "LocalSend",
+    "description": "LocalSend sends notes and files to the LocalSend apps on your network, and receives texts, pictures and files from them. It is off by default; its switch and PIN are in Settings ▸ Sync & data, and every incoming transfer asks you first.",
+    "route": "content/guides/localsend",
+    "tags": [
+      "localsend",
+      "sharing",
+      "network",
+      "devices"
+    ],
+    "headings": [
+      "Turn it on",
+      "Receive",
+      "Send",
+      "A PIN",
+      "Security"
+    ],
+    "excerpt": "LocalSend\n\nLocalSend exchanges notes, files and texts with the LocalSend apps on the same\nnetwork: phones, tablets and computers that run LocalSend,...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "LocalSend",
+        "route": "content/guides/localsend"
+      }
+    ]
+  },
+  {
+    "label": "Maps",
+    "description": "Write a map block with one place or several, a route and areas; pick places on a map; load a map with a click or automatically; what it sends to OpenStreetMap; maps in print and exports.",
+    "route": "content/guides/maps",
+    "tags": [
+      "notes",
+      "markdown",
+      "maps",
+      "privacy",
+      "export"
+    ],
+    "headings": [
+      "Writing a map",
+      "Picking places",
+      "Loading maps: a click, or automatically",
+      "Printing and exports"
+    ],
+    "excerpt": "A block in a note shows places on an OpenStreetMap map in the preview.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Maps",
+        "route": "content/guides/maps"
+      }
+    ]
+  },
+  {
+    "label": "Markdown reference",
+    "description": "Every syntax Arkenda renders, each with its source and what it shows: Markdown basics, frontmatter, wikilinks and embeds, callouts, tasks, footnotes, math, diagrams, maps, timelines, spoilers, merged cells, smart typography and more; which ones are extensions you can turn off, and what each export does with them.",
+    "route": "content/guides/markdown",
+    "tags": [
+      "notes",
+      "markdown",
+      "reference",
+      "extensions",
+      "export"
+    ],
+    "headings": [
+      "CommonMark and GFM",
+      "Frontmatter and properties",
+      "Wikilinks and embeds",
+      "Renaming a note",
+      "Callouts (alerts)",
+      "Tasks",
+      "Footnotes",
+      "Math, diagrams and emoji (plugins)",
+      "The extensions at a glance",
+      "Blocks",
+      "Spoilers",
+      "Tabs",
+      "Accordions",
+      "Kanban blocks",
+      "Slides",
+      "Code block titles and marked lines",
+      "Lettered and Roman lists",
+      "YouTube and X cards (Embeds)",
+      "Inline text",
+      "Smart typography",
+      "Inserted, superscript and subscript",
+      "Tables: merged cells and captions",
+      "Diagrams and maps",
+      "Timelines",
+      "Maps",
+      "Comments",
+      "What the exports do with each syntax",
+      "For AI assistants"
+    ],
+    "excerpt": "A note is a Markdown text, optionally starting with a block of frontmatter.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Markdown reference",
+        "route": "content/guides/markdown"
+      }
+    ]
+  },
+  {
+    "label": "MCP server",
+    "description": "Let AI assistants on your computer read, search and, only if you allow it, change your notes through the Model Context Protocol. How to turn the server on, connect a client, how read and write approval work, and every tool a client can use.",
+    "route": "content/guides/mcp",
+    "tags": [
+      "mcp",
+      "ai",
+      "integrations",
+      "desktop"
+    ],
+    "headings": [
+      "Turn it on",
+      "Set up a client",
+      "Updates and the launcher path",
+      "Read and write approval",
+      "Local API (experimental)",
+      "What a client can use"
+    ],
+    "excerpt": "Arkenda can run a small local server that speaks the Model Context Protocol (MCP).",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "MCP server",
+        "route": "content/guides/mcp"
+      }
+    ]
+  },
+  {
+    "label": "Media",
+    "description": "Pictures, audio, video and other files live in your vault next to your notes. Everything here works on the device: nothing is sent to a service to be read, converted or recognised.",
+    "route": "content/guides/media",
+    "tags": [
+      "media",
+      "images",
+      "audio",
+      "video"
+    ],
+    "headings": [
+      "Adding files",
+      "Cards: Open and Save",
+      "Galleries, players and photos",
+      "Annotating and redacting a picture",
+      "Reading PDFs",
+      "A table of contents",
+      "The media library",
+      "Media folders",
+      "The trash",
+      "Size limits",
+      "Storage",
+      "Free up space, file by file",
+      "Free up space automatically",
+      "The playback cache",
+      "Large files straight to your mirror",
+      "Adding the same file again",
+      "Previews stay with the file",
+      "Posters and lengths from the system",
+      "Linux"
+    ],
+    "excerpt": "Pictures, audio, video and other files live in your vault next to your notes.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Media",
+        "route": "content/guides/media"
+      }
+    ]
+  },
+  {
+    "label": "The activity island",
+    "description": "The activity island is a small dark pill at the top centre of Arkenda's window. It shows what Arkenda is doing right now — a sync, a focus timer, an export — what asks for you — a device that wants to pair — and what…",
+    "route": "content/guides/notch",
+    "tags": [
+      "desktop",
+      "quick-capture",
+      "island"
+    ],
+    "headings": [
+      "Where it is",
+      "What it shows",
+      "Opening it",
+      "Next up",
+      "Incoming requests",
+      "Quick capture",
+      "Voice memo",
+      "Screenshot (desktop app)",
+      "From any app (desktop app)",
+      "The notch outside the app (desktop app)",
+      "The drop shelf",
+      "On Android: a notification",
+      "Privacy",
+      "For plugins"
+    ],
+    "excerpt": "The activity island is a small dark pill at the top centre of Arkenda's window.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "The activity island",
+        "route": "content/guides/notch"
+      }
+    ]
+  },
+  {
+    "label": "Phones and tablets",
+    "description": "Arkenda picks one of three layouts from the window's width and the kind of pointer:",
+    "route": "content/guides/phone-and-tablet",
+    "tags": [
+      "android",
+      "phone",
+      "tablet"
+    ],
+    "headings": [
+      "The bottom bar",
+      "The + button",
+      "Today",
+      "A note",
+      "Reading and editing",
+      "The status sheet",
+      "Lists",
+      "Settings",
+      "Note links",
+      "Going back",
+      "Sync in the background",
+      "Media",
+      "The activity island",
+      "Tablets",
+      "Upright (721 to 1023 px wide, touch)",
+      "On its side (1024 px wide and more)"
+    ],
+    "excerpt": "Phones and tablets\n\nArkenda picks one of three layouts from the window's width and the kind of pointer:\n\n| Window | Layout |\n| --- | --- |\n| Up to...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Phones and tablets",
+        "route": "content/guides/phone-and-tablet"
+      }
+    ]
+  },
+  {
+    "label": "Publish notes as a website",
+    "description": "The Publish plugin turns the notes, notebooks and booklets you choose into a static website and sends it to a GitHub or GitLab repository, where Pages serves it. You sign in with a one-time code, preview what will change, and publish by hand.",
+    "route": "content/guides/publish",
+    "tags": [
+      "publish",
+      "plugins",
+      "website",
+      "github",
+      "gitlab"
+    ],
+    "headings": [
+      "Sign in",
+      "Make a site",
+      "Preview and publish",
+      "What a site contains",
+      "Limits",
+      "Sites sync with the vault"
+    ],
+    "excerpt": "Publish notes as a website\n\nThe Publish plugin turns the notes you choose into a static website and sends it to a repository on GitHub or\nGitLab,...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Publish notes as a website",
+        "route": "content/guides/publish"
+      }
+    ]
+  },
+  {
+    "label": "Read aloud and dictation",
+    "description": "Have a note read to you, or speak into it: where each works, which voice and language it uses, the controls, and why nothing is sent to a speech service.",
+    "route": "content/guides/read-aloud-and-dictation",
+    "tags": [
+      "notes",
+      "accessibility",
+      "privacy",
+      "editor"
+    ],
+    "headings": [
+      "Read aloud",
+      "Voice and language",
+      "Dictate",
+      "Language and the speech model",
+      "Where it works",
+      "Related"
+    ],
+    "excerpt": "Arkenda can read a note to you (Read aloud) and type what you say into a note (Dictate).",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Read aloud and dictation",
+        "route": "content/guides/read-aloud-and-dictation"
+      }
+    ]
+  },
+  {
+    "label": "Reminders",
+    "description": "Get a notification at a task's due time, or at any time you pick for a note, with Open, Snooze and Done.",
+    "route": "content/guides/reminders",
+    "tags": [
+      "tasks",
+      "notes",
+      "notifications"
+    ],
+    "headings": [
+      "A task's reminder",
+      "A note's reminder",
+      "When a reminder fires",
+      "On the desktop",
+      "On the web",
+      "On Android"
+    ],
+    "excerpt": "Reminders\n\nArkenda can remind you of a task on its due day at the time you give it, and of any note at a day and time\nyou pick. A reminder is part of...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Reminders",
+        "route": "content/guides/reminders"
+      }
+    ]
+  },
+  {
+    "label": "Live sketches",
+    "description": "Run p5.js and three.js sketches written in a note: a Run button under the code block, a sandboxed frame, one sketch at a time. Off by default.",
+    "route": "content/guides/sketches",
+    "tags": [
+      "editor",
+      "sketches",
+      "p5",
+      "three",
+      "accessibility"
+    ],
+    "headings": [
+      "Run and Stop",
+      "Three examples",
+      "What the sandbox allows, and what it does not",
+      "Not responding",
+      "Sizes"
+    ],
+    "excerpt": "Live sketches\n\nWith Live sketches on, a fenced block whose language is or gets a card under its code with a Run\nbutton. The sketch runs only after...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Live sketches",
+        "route": "content/guides/sketches"
+      }
+    ]
+  },
+  {
+    "label": "Snippets",
+    "description": "Snippets are blocks of text you write once and insert anywhere: with variables, fields to fill, a trigger you type, folders and an optional use as a note template. You manage them in Settings ▸ Editor ▸ Manage snippets.",
+    "route": "content/guides/snippets",
+    "tags": [
+      "editor",
+      "snippets",
+      "templates"
+    ],
+    "headings": [
+      "Where they live",
+      "The manager",
+      "Variables",
+      "Fields to fill",
+      "Inserting",
+      "Snippet packs",
+      "Commands",
+      "Note templates",
+      "Import and export"
+    ],
+    "excerpt": "Snippets\n\nA snippet is a block of Markdown you write once and insert anywhere: a meeting template, a signature, a table you\nalways use. Open Settings...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Snippets",
+        "route": "content/guides/snippets"
+      }
+    ]
+  },
+  {
+    "label": "Sync between your devices",
+    "description": "Arkenda syncs a vault between the devices you paired, with no account and no server of ours in the middle. Turn it on in Settings ▸ Sync & data (its guided setup names this device, turns sync on and…",
+    "route": "content/guides/sync",
+    "tags": [
+      "sync",
+      "devices",
+      "privacy"
+    ],
+    "headings": [
+      "Settings ▸ Sync & data",
+      "What a sync brings, and what came of it",
+      "The sync status",
+      "Pairing a device, step by step",
+      "A short code instead of the QR",
+      "A device's connection details",
+      "Windows Firewall blocks this computer",
+      "The paths, in order",
+      "Relays",
+      "Pairing carries the route",
+      "The S3 mirror",
+      "Set up a bucket",
+      "LocalSend",
+      "Transfers",
+      "Media size limits",
+      "Previews of audio and video",
+      "Media on mobile data",
+      "Sync in the background (phones)",
+      "What stays end-to-end"
+    ],
+    "excerpt": "Arkenda syncs a vault between the devices you paired, with no account and no server of ours in the middle.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Sync between your devices",
+        "route": "content/guides/sync"
+      }
+    ]
+  },
+  {
+    "label": "Text in images",
+    "description": "Search for and copy the words in your pictures, read on your own device by the system's text recognition. Nothing is sent anywhere.",
+    "route": "content/guides/text-in-images",
+    "tags": [
+      "images",
+      "search",
+      "ocr",
+      "experimental"
+    ],
+    "headings": [
+      "Everything stays on the device",
+      "Turn it on",
+      "What it reads, and when",
+      "Search",
+      "Copy text",
+      "Clear the text"
+    ],
+    "excerpt": "Text in images\n\nArkenda can read the words in the pictures of your notes (a screenshot, a photo of a receipt, a scanned page) so that\nyou can search...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Text in images",
+        "route": "content/guides/text-in-images"
+      }
+    ]
+  },
+  {
+    "label": "Vault map",
+    "description": "The map of your notes and their links: Simple and Universe looks, 2D and 3D, galaxies and zoom levels, the activity window and how recently a note was edited, the sky, High contrast and low power.",
+    "route": "content/guides/vault-map",
+    "tags": [
+      "notes",
+      "links",
+      "graph",
+      "map",
+      "universe",
+      "accessibility"
+    ],
+    "headings": [
+      "Using the map",
+      "Look: Simple or Universe",
+      "2D and 3D",
+      "Zoom levels",
+      "Activity window and how recently a note was edited",
+      "The sky",
+      "High contrast and forced colours",
+      "Motion and low power"
+    ],
+    "excerpt": "The vault map draws your notes as dots and their links as lines.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Vault map",
+        "route": "content/guides/vault-map"
+      }
+    ]
+  },
+  {
+    "label": "What changed in 1.0",
+    "description": "For people coming from 0.5.x: where things moved in the redesigned shell, which settings changed place, what graduated or went away, and what happens to your data.",
+    "route": "content/guides/whats-new-in-1-0",
+    "tags": [
+      "1.0",
+      "migration",
+      "settings",
+      "layout"
+    ],
+    "headings": [
+      "The window",
+      "Themes",
+      "Phones and tablets",
+      "Settings",
+      "Features that graduated",
+      "What was removed",
+      "Your data",
+      "Where to go next"
+    ],
+    "excerpt": "What changed in 1.0\n\nArkenda 1.0 redesigned the shell: the sidebars, Settings, the note's Details, tabs and the phone's navigation.\nThis page is for...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "What changed in 1.0",
+        "route": "content/guides/whats-new-in-1-0"
+      }
+    ]
+  },
+  {
+    "label": "Whiteboard connectors",
+    "description": "Connectors with a relationship kind, more connection points on every shape, and a route that goes around the elements in its way.",
+    "route": "content/guides/whiteboard-connectors",
+    "tags": [
+      "whiteboard",
+      "connectors",
+      "anchors",
+      "routing",
+      "kind"
+    ],
+    "headings": [
+      "Kinds",
+      "Label, route and arrowheads",
+      "Connection points",
+      "Routing around other elements",
+      "Older versions"
+    ],
+    "excerpt": "A connector joins two shapes (or a shape and a point) and follows them when they move, resize or turn.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Whiteboard connectors",
+        "route": "content/guides/whiteboard-connectors"
+      }
+    ]
+  },
+  {
+    "label": "Whiteboard layout, details and history",
+    "description": "Arrange connected elements as a tree, a mind map or a flowchart; give elements tags, properties and times; keep several boards in one note; recover unsaved changes after a crash; compare two versions of a board visually and restore one element.",
+    "route": "content/guides/whiteboard-layout-and-details",
+    "tags": [
+      "whiteboard",
+      "layout",
+      "arrange",
+      "tags",
+      "properties",
+      "history",
+      "diff",
+      "boards",
+      "recovery"
+    ],
+    "headings": [
+      "Several boards in one note",
+      "Outline, layers, saved views and the minimap",
+      "Recovering unsaved changes",
+      "Arrange",
+      "Details: tags, properties and times",
+      "Comparing versions of a board"
+    ],
+    "excerpt": "A whiteboard note can hold more than one board.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Whiteboard layout, details and history",
+        "route": "content/guides/whiteboard-layout-and-details"
+      }
+    ]
+  },
+  {
+    "label": "Whiteboard and Markdown",
+    "description": "Put formatted Markdown, a note's heading or block, and a Mermaid diagram on a whiteboard; type [[ to link notes in a text, a sticky or a card; turn an outline into a connected tree.",
+    "route": "content/guides/whiteboard-markdown",
+    "tags": [
+      "whiteboard",
+      "markdown",
+      "links",
+      "mermaid"
+    ],
+    "headings": [
+      "Editing a note from the board"
+    ],
+    "excerpt": "A whiteboard can hold more than boxes and arrows: its cards read and draw Markdown the way a note's preview does.",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Whiteboard and Markdown",
+        "route": "content/guides/whiteboard-markdown"
+      }
+    ]
+  },
+  {
+    "label": "Whiteboard widgets, media and templates",
+    "description": "PDF cards, live checklists, kanban boards and calendars on a whiteboard; crop, mask and annotate a picture; the insert menu, mind maps, templates and note links.",
+    "route": "content/guides/whiteboard-widgets",
+    "tags": [
+      "whiteboard",
+      "widgets",
+      "pdf",
+      "kanban",
+      "checklist",
+      "calendar",
+      "mind map",
+      "templates"
+    ],
+    "headings": [
+      "Insert menu",
+      "Emoji, icons and your shape library",
+      "Widgets",
+      "Pictures: crop, mask and annotate",
+      "Mind maps, templates and note links"
+    ],
+    "excerpt": "Whiteboard widgets, media and templates\n\nInsert menu\n\nThe Insert button of the dock (the last entry of its flyout, \"Search everything to insert…\"),...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Whiteboard widgets, media and templates",
+        "route": "content/guides/whiteboard-widgets"
+      }
+    ]
+  },
+  {
+    "label": "Introduction to whiteboards",
+    "description": "What a whiteboard is, how to create one, the tools in the dock, the keyboard, touch and pen, export, and how older versions of Arkenda treat a board.",
+    "route": "content/guides/whiteboard",
+    "tags": [
+      "whiteboard",
+      "introduction",
+      "tools",
+      "keyboard",
+      "touch",
+      "pen",
+      "export"
+    ],
+    "headings": [
+      "Turn it on and create one",
+      "The dock",
+      "Keyboard",
+      "Finding your way around",
+      "Touch and pen",
+      "High contrast",
+      "Export and import",
+      "Older versions",
+      "Three different \"kanbans\""
+    ],
+    "excerpt": "Introduction to whiteboards\n\nA whiteboard is a note you draw on: shapes, text, sticky notes, connectors, images and live cards on a canvas you can...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Introduction to whiteboards",
+        "route": "content/guides/whiteboard"
+      }
+    ]
+  },
+  {
+    "label": "Window effect on Linux (desktop)",
+    "description": "Appearance ▸ Advanced ▸ Window effect ▸ Blur lets the desktop show, blurred, through Arkenda's chrome: the sidebar, the note list, the inspector, the tab and toolbar rows, and the status bar. The note's text area always stays…",
+    "route": "content/guides/window-effect-linux",
+    "tags": [
+      "linux",
+      "appearance"
+    ],
+    "headings": [
+      "What Arkenda does on Linux",
+      "Turning it on",
+      "Getting a real blur, desktop by desktop",
+      "Finding Arkenda's window class",
+      "Troubleshooting",
+      "Limits no app can fix"
+    ],
+    "excerpt": "Window effect on Linux (desktop)\n\nSettings ▸ Appearance ▸ Advanced ▸ Window effect ▸ Blur lets the desktop show, blurred, through Arkenda's chrome:...",
+    "breadcrumb": [
+      {
+        "label": "Guides",
+        "route": "content/guides"
+      },
+      {
+        "label": "Window effect on Linux (desktop)",
+        "route": "content/guides/window-effect-linux"
+      }
+    ]
+  }
+]

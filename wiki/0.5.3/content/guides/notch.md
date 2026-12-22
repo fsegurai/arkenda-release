@@ -21,7 +21,7 @@ one-line field that files what you type in your inbox note.
 | The desktop app with Arkenda's title bar | In the bar's centre, in place of the search field. Search stays one click away, as the magnifier beside it, and with its key. |
 | The desktop app with the system's title bar, the web, a tablet | At the top edge of the window, centred. |
 | A phone | Nothing in the window. On Android, the same activities can show as an ongoing notification: see [On Android: a notification](#on-android-a-notification-an-experiment). |
-| Outside Arkenda (the desktop app on Windows and Linux with X11, an experiment) | At the top centre of the screen, over other apps: see [The notch outside the app](#the-notch-outside-the-app-desktop-app-an-experiment). |
+| Outside Arkenda (the desktop app on Windows, Linux with X11, and KDE Plasma or wlroots with Wayland; an experiment) | At the top centre of the screen, over other apps: see [The notch outside the app](#the-notch-outside-the-app-desktop-app-an-experiment). While it is shown, the island in the app is hidden. |
 
 If you hide the search field from the title bar (**Settings ▸ Workspace ▸ Window**), or the bar is too
 narrow and folds it, the island moves to the top edge of the window.
@@ -175,30 +175,63 @@ afterwards only when the portal saved it in the temporary folder; a copy your sy
 ### Screen recording (desktop app, an experiment)
 
 Turn on **Settings ▸ Experimental ▸ Screen recording** (this device only, off by default). Quick capture then has a
-**screen** button, and the command palette **Record screen**:
+**screen** button, and the command palette **Record screen** (and, on Linux, **Record screen with system sound**).
+**Settings ▸ Workspace ▸ Capture ▸ Screen recording** says where recordings go and, on Linux, has **Record system
+sound** (this device only, off by default): with it on, **Record screen** and the screen button record the sound too;
+**Record screen with system sound** always does, whatever the setting says. The same card has **Countdown** (**Off**,
+**3 s** or **5 s**; 3 s by default) and **Preview before saving** (on by default), also per device.
 
 - The system asks which screen or window to share, every time (on Linux the desktop portal's window; on Windows the
-  webview's own). Closing it records nothing and says so.
+  webview's own). Closing it records nothing and says so. While it is open the island shows **Screen · Choose what to
+  record…** with **Cancel**, which drops the request and saves nothing.
+- Once you have picked, the island counts down (**Recording in 3**, 2, 1) with **Cancel**. It is the island, not a
+  number over Arkenda's window, so it also shows on the system notch when that is on: you see it while another app is
+  in front, where you are about to record. **Esc** (while Arkenda has the focus) or **Cancel** stops it and saves
+  nothing. Nothing is recorded during the countdown: the first frame of the video is the first one after it. A screen
+  reader hears "Recording in 3" and then "Recording". With **Countdown** set to **Off** it records at once. With
+  Motion Off the number still changes; only the dot stops pulsing.
 - While it records, the island shows a red dot, the time elapsed and the size so far (**Screen · 12.4 MB**), with
-  **Stop** and **Discard**, wherever you go in the app. Stopping the share from the system (its own **Stop sharing**)
-  stops the recording too, and saves it.
-- **Stop** stores the recording with your other media (the media library lists it) and adds one line at the end of
+  **Pause**, **Stop** and **Discard**, wherever you go in the app. Stopping the share from the system (its own **Stop
+  sharing**) stops the recording too, and saves it.
+- **Pause** keeps nothing until **Resume**: the dot turns amber and the island says **Paused** with the time recorded
+  and the size, and **Resume**, **Stop** and **Discard**. The video jumps straight from before the pause to after it,
+  with no gap or frozen picture. The elapsed time and the 30-minute limit count recorded time only. On Linux the app's
+  recorder drops what the pause skips and closes the gap in the file; on Windows the page's recorder pauses. There is no
+  keyboard shortcut for it.
+- **Stop** opens a **preview** (when **Preview before saving** is on) that plays the video from the recording itself, with
+  its length, size and format, before anything is stored. **Save to Inbox** stores it, **Save and open the note** also
+  opens the inbox note, and **Discard** asks "Discard this recording?" once. **Esc** or closing the preview saves it to
+  the Inbox, so a recording is never lost by accident. With the preview off, **Stop** stores it at once.
+- Saving stores the recording with your other media (the media library lists it) and adds one line at the end of
   your inbox note, `- ![Screen recording 14:32](attachments/…)`, which plays in the preview. The island shows
   **✓ Captured**. **Discard** writes nothing. If saving fails, the recording stays in memory with **Retry** and
   **Discard** in the island.
-- A recording stops by itself after **30 minutes**, or at 492 MB (8 MB under the largest video that syncs to your other
+- A recording stops by itself after **30 minutes** of recorded time, or at 492 MB (8 MB under the largest video that syncs to your other
   devices), and is saved. It is a WebM (VP8) of at most 1920 pixels on its longer side and 30 frames a second, at about
   15 MB a minute.
 - The screen is released as soon as the recording stops, is discarded or fails, and when you leave or close the page
   (a recording that has not been saved then is lost).
 - If the screen is refused, the share is cancelled, or the system cannot capture the screen, a message says which.
+- On Linux, if you resize the shared window or move it to another monitor while it records, the picture stays the size
+  the file started with (it is scaled, with black bars when the shape changed); the recording does not stop.
+- If Arkenda crashes (or the computer loses power) while it records on Linux, the unfinished file stays in the app's
+  cache folder until the next start, which deletes it; it is never added to your media, so what was recorded is lost.
+- If OBS Studio is recording, or you start OBS while the screen recording runs, Arkenda asks "Another recording is
+  running. Start this one too?" before the second one starts.
+- **Record screen with system sound** (Linux) also records what your computer plays, as an Opus track in the same
+  file. It needs PipeWire's PulseAudio layer (`pipewire-pulse`, present on most desktops); without it the picture is
+  still recorded and a message says the sound was not.
 
-How it records: the page draws each frame of the shared screen onto a hidden canvas and records the canvas (the Linux
-webview writes an empty file when it records the screen directly). Drawing costs some CPU while it records. While
-Arkenda's window is hidden or minimized the frame rate may drop.
+How it records: on **Linux**, Arkenda records the screen itself, outside the page. It asks the desktop's ScreenCast
+portal for the screen or window you pick and encodes it with GStreamer into a WebM in the app's cache folder, which
+is copied into your media when you stop, then deleted (also when you discard, when the window closes or when the app
+quits). It needs GStreamer's PipeWire plugin (`gst-plugin-pipewire` on Arch, `gstreamer1.0-pipewire` on Debian and Ubuntu; the
+AppImage carries it); without it a message names what is missing. A hidden or minimized window does not slow it
+down. On **Windows**, the page draws each frame of the shared screen onto a hidden canvas and records the canvas;
+drawing costs some CPU, and the frame rate may drop while Arkenda's window is hidden or minimized.
 
 Arkenda allows its own screen request only within 2 minutes of your click (the time you may spend in the system's
-window), once, from its own pages: on Linux through the webview's permission request, on Windows through WebView2's
+window), once, from its own pages: on Linux the click arms the native recorder, on Windows WebView2's
 `ScreenCaptureStarting` event (written against its sources, not yet run on Windows). Any other screen request is
 refused. Offered in the desktop app on Linux and Windows only: not on the web, the phone (Android would need a native
 screen capture plugin) or (on hold) macOS.
@@ -210,11 +243,35 @@ capture a key: the key then also works while another app has the focus. It bring
 opens quick capture there. The key is registered with the system only while both are on, and released as soon as
 either goes off, the main window reloads or closes, or Arkenda quits.
 
-**Settings ▸ Keyboard** says under quick capture's row whether the key works from other apps, and why not when it
-does not: another app or the system already holds that key (try another one), or the key has no `Ctrl`, `⌘` or
-`Alt`. On **Linux with Wayland** the system may pass the key to Arkenda only while an X11 app has the focus, and
-without X11 support it cannot be registered at all; the row says so. Arkenda does not use the desktop portal for
-global keys yet.
+Arkenda gives the key to the system in one of three ways, chosen once per launch:
+
+- **A key grab** on Windows and on X11: the system hands the key to Arkenda wherever the focus is.
+- **The desktop's shortcut portal** on a Wayland desktop that offers it (KDE Plasma, GNOME): the desktop shows its
+  own dialog to confirm the key and may bind another one. If Arkenda has the key already, a changed key asks the
+  desktop to open its shortcut settings (where the portal can) so you can pick it there. The dialog opens in front
+  of Arkenda and names the shortcut in your language.
+- **A grab through XWayland** on a Wayland desktop without the portal (a wlroots compositor such as Sway or Hyprland,
+  say): the key reaches Arkenda only while an X11 app has the focus. That is a limit of those desktops, not of the
+  key: from a Wayland-native app it does nothing there.
+
+**Settings ▸ Keyboard** says under quick capture's row which one is in use and what it did:
+
+- the key works from other apps;
+- your desktop is waiting for you to confirm it in its dialog;
+- your desktop bound another key than yours (the row shows which; change it in the desktop's shortcut settings);
+- your desktop has no key bound to it;
+- the key only works while an X11 app has the focus (the XWayland grab);
+- the key cannot work from other apps: it has no `Ctrl`, `⌘` or `Alt` (a function key is the exception), the
+  desktop's portal has no name for it, or another app or the system already holds it (try another one).
+
+The row also warns, without refusing, about a key with only the `Super` key (the desktop often keeps those for
+itself) and, on Windows, about any `Win` combination, since Windows keeps most of them. Windows suggests
+`Ctrl+Alt+Space` and the other systems `Ctrl+Shift+Space`, which some input-method setups use to switch language.
+
+On Wayland GNOME may refuse to bring a window forward that no one asked for. Arkenda hands it the press's activation
+token so the window rises; if it still does not, GNOME shows its own "Arkenda is ready" notice. A press while the
+vault is still opening waits for it (up to 10 seconds) and then opens quick capture; a vault that did not open says
+"Open your vault to capture".
 
 ## The notch outside the app (desktop app, an experiment)
 
@@ -223,20 +280,40 @@ island while another app has the focus: a small dark pill at the top centre of t
 on, a few pixels below its top edge (below a top panel on Linux).
 
 - It shows the same thing as the island in the app (the most urgent activity and **+N** for the others) and is not
-  there while nothing runs.
+  there while nothing runs. **While it is shown, the island inside Arkenda hides** (the top-edge pill and the one in
+  the title bar), so the same activity is not drawn twice; the search field stays whole. It comes back as soon as the
+  notch is not shown: when the experiment is off, when the notch could not be made (GNOME with Wayland), when a
+  full-screen app hides it, or when it closed. A screen reader still hears the activity: the name of the most urgent
+  one is announced politely when it changes, and **Tab** reaches the hidden pill, which shows itself while it has the
+  focus and opens the same list as always.
 - **Point at it** and rest a moment (about a third of a second): it opens with the same list and buttons as the
   island in the app, and **Quick capture**, which brings Arkenda's main window forward and opens
   [quick capture](#quick-capture) there. Move the pointer away and it closes. A line of a list (an event, a task)
   opens its note in the main window, which comes forward; the other buttons (Pause, Stop, Cancel…) act without
-  bringing it forward.
+  bringing it forward. Its list does not repeat the activity the pill already names: that activity's row only adds
+  what the pill lacks (the other device, its reason, a code, an end time, its buttons).
 - **Clicks go through it** while it is closed: the app under it gets them. It never takes the keyboard.
 - **While you drag a window** it gets out of the way (Windows 11 opens its Snap layouts bar at the same place) and
   comes back when you let go. On Windows this works for every app's windows; on Linux with X11 for Arkenda's own
   only; on Linux with Wayland it stays where it is.
-- It follows the main window to another monitor, and moves when monitors are added, removed or rearranged (on
-  Wayland it opens on the main window's monitor and stays there until the experiment is turned off and on again).
+- **While a full-screen window is in front** (a game, a video, a presentation) it is hidden, and shown again when
+  that window leaves full screen. Windows asks the system whether a full-screen app is running; Linux with X11 looks
+  at whether the active window is full screen. On Linux with Wayland nothing tells Arkenda, so the notch stays where
+  the desktop puts it.
+- **Which monitor:** by default it follows the main window to another monitor, and moves when monitors are added,
+  removed or rearranged. **Settings ▸ General ▸ Advanced ▸ Activity island ▸ Monitor for the activity notch** (shown
+  only where the notch exists; this device only) can instead keep it on the **primary monitor**. On Wayland the
+  desktop places the notch: it opens on the main window's monitor and stays there until the experiment is turned off
+  and on again; "primary" there leaves the choice to the desktop.
+- **When it cannot be shown** on a Wayland session (no gtk-layer-shell, or a desktop without layer support such as
+  GNOME), turning it on says why **once on this device**, not at every start; the switch's description says where
+  the notch works, and the island inside Arkenda stays.
+- A notch with nothing to show stays hidden; after ten minutes of that it is closed and opens again with the next
+  activity (a hidden notch takes no drop, so nothing is lost).
 - **Privacy:** closed, it shows no note text, as in the app. A note's title reaches it only while it is open and
   **Hide note titles in the activity island** is off; it then shows, as in the app, only while you point at its line.
+  A request's details (a pairing's device name and code) reach it with every update, so opening it does not resize
+  it twice; they are drawn only while it is open.
   Where the system allows it (Windows) it is left out of screenshots and screen recordings.
 - It closes when you turn the experiment off, and with Arkenda's main window.
 
@@ -244,8 +321,7 @@ on, a few pixels below its top edge (below a top panel on Linux).
 Plasma** and **wlroots desktops** (Sway, Hyprland, labwc, river…) when the **gtk-layer-shell** package is installed.
 A Wayland app cannot place its own window or keep it above the others; those desktops offer a layer for panels and
 overlays (`wlr-layer-shell`), which the notch uses. **GNOME** does not offer it, so on GNOME with Wayland nothing is
-shown and the island inside Arkenda stays. Some X11 window managers put full-screen windows above it. Not on the
-web, a phone or (on hold) macOS.
+shown and the island inside Arkenda stays. Not on the web, a phone or (on hold) macOS.
 
 **On Linux with Wayland, install gtk-layer-shell** (the GTK 3 library, version 0.6 or later; Arkenda loads it only
 when the notch is turned on, and starts without it):
@@ -301,33 +377,51 @@ the activity it was shown with is still the same one (as in the app).
 
 ## On Android: a notification (an experiment)
 
-Turn on **Settings ▸ Experimental ▸ Activity in a notification** (the Android app, this device only, off by
-default) to see what Arkenda is doing while you use other apps, as one ongoing notification.
+Turn on **Settings ▸ General ▸ Activity notification** (the Android app, this device only, off by default; the
+same switch is on **Settings ▸ Experimental ▸ Activity in a notification**) to see what Arkenda is doing while you
+use other apps, as one ongoing notification.
 
 - The first time you turn it on, Android 13 and later ask whether Arkenda may post notifications. Arkenda asks
-  once: if you refuse, a note says so, and you can allow notifications for Arkenda later in the system's
-  settings (the notification then shows without turning the experiment off and on).
-- It shows the most urgent activity, ranked as the island ranks them, and **+N** for the others: a focus timer
-  counting down, a recording counting up, an export or another job with its progress bar, a sync, a request.
-  Nothing is there while nothing runs; it goes away when the last activity ends and when you turn the experiment
-  off.
+  once: if you refuse, one note says so and points at the **Activity notification** row, and you can allow
+  notifications for Arkenda later (the notification then shows without turning the switch off and on).
+- **The row tells you where it stands.** Under the switch, a line says **Notifications are allowed**, or
+  **Android is blocking Arkenda's notifications** (red), or, on Android 16, **Live Updates are off for Arkenda**
+  (amber: the notification shows, but not the status-bar chip). When something is blocked or off, **Open
+  notification settings** goes straight to Arkenda's page in Android's settings. The line is read again when you
+  come back to Arkenda from there.
+- It shows the most urgent activity, ranked as the island ranks them: a focus timer counting down, a recording
+  counting up, an export or another job with its progress bar, a sync, a request. Nothing is there while nothing
+  runs; it goes away when the last activity ends and when you turn the switch off.
+- **Several activities at once:** collapsed, the notification shows the top one and **and 2 more**. Expanded, it
+  lists every running activity, one line each (its kind and value), up to five. The buttons are always those of the
+  top activity; tap the notification to open Arkenda and reach the others.
 - On **Android 12 and later**, up to **two buttons** act on it without opening Arkenda: **Pause** or **Resume**,
-  **Stop**, **Discard**, **Cancel**. On the lock screen, a button asks you to unlock first. A button runs only if
-  it belongs to the activity the notification shows (a newer one under the same name is left alone). Buttons that
-  need Arkenda on screen (Accept a pairing, Review, Details) are not there: **tap the notification** to open
-  Arkenda. **Below Android 12** there are no buttons at all, because Android cannot make them ask to unlock
-  first there: tap the notification to open Arkenda instead.
+  **Stop**, **Discard**, **Cancel**, each with its own small icon. On the lock screen, a button asks you to unlock
+  first. A button runs only if it belongs to the activity the notification shows (a newer one under the same name
+  is left alone). Buttons that need Arkenda on screen (Accept a pairing, Review, Details) are not there: **tap the
+  notification** to open Arkenda. **Below Android 12** there are no buttons at all, because Android cannot make
+  them ask to unlock first there: tap the notification to open Arkenda instead.
+- **If Arkenda is swiped away or killed**, Android may leave the notification until Arkenda opens again, because
+  Arkenda has no background service to keep it right. Pressing one of its buttons then removes it and shows a short
+  message ("Arkenda was closed, so this activity already ended"); the next start removes it too. A recording in
+  progress is kept by Arkenda's own recovery rules, not by the notification.
 - **On Android 16** it asks to be shown as a **Live Update**: a chip in the status bar with the time or the
-  percent. Android decides whether it shows (it can be turned off per app in the system settings).
+  percent. Android decides whether it shows (it can be turned off per app in the system settings; the row says
+  when it is).
+- **On the lock screen** you choose, in the row: **The activity, without titles** (the default: its kind and time,
+  and its buttons once you unlock), **Only that Arkenda is busy** ("Arkenda: 2 activities", no buttons), or
+  **Nothing**. If your phone is set to show all notification content on the lock screen, Android shows the full
+  notification whatever you choose between the first two.
 - It is updated at most once a second (Android limits how often an app updates a notification); the timer's
   and the recording's time are drawn by Android itself.
+- **Screen readers** hear the notification in words ("Voice memo, recording") rather than the bare digits.
 - **Privacy:** it never shows a note's title (not even the note a focus timer is for), whatever **Hide note
   titles in the activity island** says, because a lock screen that shows all notification content would show it
   too. It never shows a pairing's device name or code either: only the activity's name ("Focus", "Export"), its
-  time or progress, and its value. On a locked phone that hides sensitive content, it shows only the activity's
-  name.
+  time or progress, and its value, in any of the three lock-screen choices.
 
-The notification is drawn by Arkenda's own Android plugin; the look is the system's. Not on iOS (on hold).
+The notification is drawn by Arkenda's own Android plugin; the look is the system's. It is still an experiment
+for now. Not on iOS (on hold).
 
 ## Privacy
 

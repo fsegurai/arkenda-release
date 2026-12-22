@@ -25,8 +25,11 @@ reading-time/
 - The file named by `entry` must be there (`missing-entry`).
 - `release.json`, when present, must be JSON and exactly `{ "catalog": …, "revocations"?: … }`
   (`release-not-json`, `release-file-invalid`).
-- A manifest of another kind than `plugin` (a theme, a font…) is refused with `not-a-plugin`: only
-  plugins can be installed in this version.
+- A manifest of kind `snippet-pack` is a [snippet pack](#snippet-packs): it needs a `snippets.json`
+  (`missing-data`), and has no `entry`. A manifest of kind `theme` is a [theme package](#theme-packages): it needs a
+  `theme.json` (`missing-data`), and has no `entry` either.
+- A manifest of another kind than `plugin`, `snippet-pack` or `theme` (a font…) is refused with `not-a-plugin`:
+  only plugins, snippet packs and theme packages can be installed in this version.
 
 ## Files
 
@@ -127,15 +130,247 @@ are granted later, when the user turns it on.
 - The installed list and the on/off flag sync with the vault; other devices must fetch and verify
   the bundle themselves, and show "Not downloaded on this device" until then.
 - The same or a newer version replaces the installed one; an older one is refused (`downgrade`).
+- An id that belongs to an installed extension of another kind (a plugin and a snippet pack) is refused
+  (`kind-mismatch`): uninstall the other one first.
 - A built-in plugin's id cannot be installed (`built-in`).
 - **Uninstall** turns the plugin off, removes it from the installed list and its storage on every
   device, and deletes its bundle from this device. Built-in plugins can only be turned off.
 
+## Snippet packs
+
+A snippet pack is a package of `kind: "snippet-pack"`: data only, no code, no sandbox and no permissions. It
+installs through the same gate as a plugin (signed by the registry and the publisher, or unsigned in developer mode),
+and its review dialog shows its kind and how many snippets it adds. Its snippets appear read-only in Settings ▸ Editor
+▸ Snippets, grouped under the pack's name; a user can copy one into their own snippets to change it. Uninstalling
+removes them, an update replaces them (after the changelog review), and a revocation turns them off.
+
+```text
+team-rituals/
+  arkenda-plugin.json   ← kind: "snippet-pack", no entry, integrity, permissions or contributes
+  snippets.json         ← the data file, always this name
+  release.json          ← signed packages only
+  README.md             ← optional assets (.md and .txt only)
+```
+
+The manifest is the usual [manifest](manifest.md) of a data kind (`schemaVersion: 2`, `kind`, id, name, version,
+publisher…). The data file is a JSON object with `schemaVersion: 1` and 1 to 500 snippets:
+
+```json
+{
+  "schemaVersion": 1,
+  "snippets": [
+    {
+      "id": "standup",
+      "label": "Daily standup",
+      "description": "Yesterday, today, blockers.",
+      "trigger": ";standup",
+      "text": "## Standup {{date}}\n\n- Yesterday: \n- Today: \n- Blockers: "
+    },
+    { "id": "retro", "label": "Retro", "text": "### Went well\n\n### To improve\n\n[[Team notes]]" }
+  ]
+}
+```
+
+`id` (lowercase letters, digits and dashes) and `trigger` (no spaces) are unique inside the pack; `description` and
+`trigger` are optional; any other key is refused (`unknown-field`). The text may use the snippet variables and fields
+(`{{date}}`, `{{field:Name}}`…) like a snippet of your own.
+
+<!-- generated:snippet-pack-limits -->
+
+`SNIPPET_PACK_LIMITS`: The limits of a pack: the model's own (`SNIPPET_LIMITS`) and a cap on the whole file.
+
+| Limit | Value | Meaning |
+|-------|-------|---------|
+| `count` | 500 | Snippets in a pack. |
+| `text` | 20,000 | Characters of one snippet's text. |
+| `bytes` | 1 MB | Bytes of the data file. |
+
+<!-- /generated:snippet-pack-limits -->
+
+A label is at most 80 characters, a description 160, a trigger 32 and an id 64.
+
+### What a text may hold
+
+A pack cannot make the app fetch or run anything, so every text (label, description, trigger and body) is plain text or
+Markdown, and is refused when it holds:
+
+- **HTML** (`html`): a `<` followed by a letter, `/`, `!` or `?`: tags, comments and declarations, and so an
+  autolink such as `<https://…>`. `a < b` is fine.
+- **A script or data address** (`script`): `javascript:` or `vbscript:` (even with whitespace inside), and `data:`,
+  `file:`, `blob:`, `about:`, `filesystem:` or `view-source:` followed by something.
+- **A URL with a host** (`url`): anything of the form `scheme://…` (`http://`, `https://`, `ftp://`, `ws://`…) and a
+  link target that starts with `//`. A note renders a bare address as an embed card and an image address as a
+  request, so a pack carries none.
+- **A character reference** (`entity`): `&#58;`, `&#x3a;` and any other numeric reference, and a named one
+  (`&colon;`, `&sol;`…) inside a link or image address. A renderer decodes them there, so they can spell an address
+  the rules above would not see (`https&#58;//host/x.png`). The same rules also run on an address with its
+  percent-encoding decoded. Elsewhere, `&amp;` and the like are fine.
+- **Hidden or reordering characters** (`control`): control characters other than tab and line breaks, direction
+  overrides and line separators.
+
+Relative links, wikilinks (`[[Note]]`), `mailto:` and `tel:` stay. Code is shown as written, so `<` inside a code
+span or a fenced code block is fine (`Array<string>`); a real tag in prose is still refused.
+
+### Data file codes
+
+Every problem of `snippets.json` is reported as `<path>: <message> [<code>]` (`pack-invalid` in the app):
+
+| Code | Meaning |
+|------|---------|
+| `not-json`, `too-large` | The file is not UTF-8 JSON, or is over 1 MB. |
+| `type`, `required`, `unknown-field` | A value of the wrong type, a missing key, a key the format does not have. |
+| `unsupported-schema-version` | `schemaVersion` is not 1. |
+| `empty`, `too-many`, `too-long` | No snippets, more than 500, or a text over its limit. |
+| `duplicate` | Two snippets share an `id` or a `trigger`. |
+| `invalid-id`, `invalid-trigger`, `invalid-text`, `invalid-value` | A malformed id, a trigger with spaces, a blank text, or another bad value. |
+| `html`, `entity`, `script`, `url`, `control` | The text rules above. |
+
+### Check, sign and publish
+
+`plugin-check path/to/team-rituals` and the registry tool's `check` read the data file and report each problem as
+`snippets.json <path>: <message> [<code>]`. `sign-release` signs the release as for a plugin, with the hash of
+`snippets.json` as its integrity and no permissions, and `build` lists the pack in the catalog v2 with
+`"kind": "snippet-pack"` (a plugin's entry has no `kind`). The catalog v1 does not list packs, so an app that
+reads only v1 never takes one for a plugin.
+
+## Theme packages
+
+A theme package is a package of `kind: "theme"`: data only, no code, no sandbox and no permissions. It installs through
+the same gate as a plugin and a snippet pack (signed by the registry and the publisher, or unsigned in developer
+mode), and its review dialog shows its kind and the names of the themes it adds. Its app themes appear in
+Settings ▸ Appearance next to the built-in ones, and its editor themes in the editor theme gallery, exactly as if a
+plugin had registered them with `appearance.registerTheme` and `appearance.registerEditorTheme`; a theme's id is
+`<package id>:<theme id>`. Uninstalling removes them (if one was in use, the default theme shows, as when a plugin's
+theme goes), an update replaces them (after the changelog review), and a revocation turns them off.
+
+```text
+dusk-themes/
+  arkenda-plugin.json   ← kind: "theme", no entry, integrity, permissions or contributes
+  theme.json            ← the data file, always this name
+  release.json          ← signed packages only
+  README.md             ← optional assets (.md and .txt only)
+```
+
+The manifest is the usual [manifest](manifest.md) of a data kind (`schemaVersion: 2`, `kind`, id, name, version,
+publisher…). The data file is a JSON object with `schemaVersion: 1`, and `themes` and/or `editorThemes`, at least one
+entry in all:
+
+```json
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "dusk",
+      "label": "Dusk",
+      "mode": "both",
+      "tokens": { "--ark-color-bg": "#ffffff", "--ark-color-text": "#17171c", "--ark-color-accent": "#3366cc" },
+      "darkTokens": { "--ark-color-bg": "#141416", "--ark-color-text": "#ececf0", "--ark-color-accent": "#88aaff" },
+      "contrastTokens": { "--ark-color-text": "#000000" },
+      "layout": "write"
+    }
+  ],
+  "editorThemes": [
+    {
+      "id": "dusk-code",
+      "label": "Dusk code",
+      "mode": "dark",
+      "ui": {
+        "background": "#141416",
+        "foreground": "#ececf0",
+        "selection": "#2a3550",
+        "cursor": "#88aaff",
+        "activeLine": "#1c1c20"
+      },
+      "syntax": {
+        "comment": "#7a7a88",
+        "keyword": "#88aaff",
+        "string": "#99cc99",
+        "number": "#e0a060",
+        "function": "#c8a0e8",
+        "link": "#66bbdd"
+      }
+    }
+  ]
+}
+```
+
+Each entry is checked by the very rules a plugin's registration goes through, so what [Themes](surfaces.md#themes) and
+[Editor themes](surfaces.md#editor-themes) say applies unchanged: an app theme is token values of the allowlist
+(`THEME_TOKENS`) with an optional dark set, Contrast More set and layout, an editor theme is colours only, and text must
+reach 4.5:1 contrast on its background. A package has no fonts, images or stylesheets: a value is refused when it holds
+`url()`, `@import` (any `@`), `expression(`, `image()`, `attr()`, a semicolon, a brace, a backslash or a comment, when
+it is a `var()` of anything but another colour token of the theme, or when its token is not on the allowlist. An unknown
+field is refused too, in the file and in each entry. `id` (lowercase letters, digits and dashes, up to 64) is unique
+inside its list; a `label` is 1 to 64 characters.
+
+<!-- generated:theme-pack-limits -->
+
+`THEME_PACK_LIMITS`: The limits of a package: the broker's own for editor themes, the same count for app themes, and a cap on the file.
+
+| Limit | Value | Meaning |
+|-------|-------|---------|
+| `themes` | 16 | App themes in a package. |
+| `editorThemes` | 16 | Editor themes in a package (`PLUGIN_EDITOR_THEMES_MAX`, what one plugin may register). |
+| `bytes` | 256 KB | Bytes of the data file. |
+
+<!-- /generated:theme-pack-limits -->
+
+### Theme data file codes
+
+Every problem of `theme.json` is reported as `<path>: <message> [<code>]` (`pack-invalid` in the app):
+
+| Code | Meaning |
+|------|---------|
+| `not-json`, `too-large` | The file is not UTF-8 JSON, or is over 256 KB. |
+| `type`, `required`, `unknown-field` | A value of the wrong type, a missing key, a key the format does not have. |
+| `unsupported-schema-version` | `schemaVersion` is not 1. |
+| `empty`, `too-many` | No theme at all or an empty list, or more entries than the limit. |
+| `duplicate` | Two themes of a list share an `id`. |
+| `invalid-theme`, `invalid-editor-theme` | An entry the plugin API would refuse: its message says which field and why. |
+| `invalid-value` | Another bad value. |
+
+### Check, sign and publish
+
+`plugin-check path/to/dusk-themes` and the registry tool's `check` read the data file and report each problem as
+`theme.json <path>: <message> [<code>]`. `sign-release` signs the release as for a plugin, with the hash of `theme.json`
+as its integrity and no permissions, and `build` lists the package in the catalog v2 with `"kind": "theme"`. The catalog
+v1 does not list theme packages, so an app that reads only v1 never takes one for a plugin.
+
 ## Publishing
 
-> **Not available yet.** The marketplace, its registry (`registry.arkenda.dev`, a placeholder), the
-> review process and release statements signed by publishers are planned, not live. Today a plugin
-> reaches users only as a development package they install themselves.
+The marketplace reads one registry, the GitHub repository
+[`fsegurai/arkenda-marketplace`](https://github.com/fsegurai/arkenda-marketplace), served from
+`https://fsegurai.github.io/arkenda-marketplace/`. A plugin is listed there by a pull request:
+
+1. Build your package and check it with `plugin-check` ([Testing](testing.md)); it must pass with no error.
+2. Make your publisher key (once) with the registry tool, `arkenda-registry.js`, which the registry repository
+   ships in `tools/`:
+
+   ```sh
+   bun tools/arkenda-registry.js publisher-key --publisher your-id --name "Your Name"
+   ```
+
+   It prints the entry to add to `src/registry.json` and your private key. Keep the key (and its `kid`) in a password
+   manager or a CI secret; it never goes in a pull request.
+3. Sign each release with it ([Signing](#signing)):
+
+   ```sh
+   ARKENDA_PUBLISHER_SIGNING_KEY=… ARKENDA_PUBLISHER_KID=… \
+     bun tools/arkenda-registry.js sign-release path/to/package-folder --plugin your-plugin-id
+   ```
+
+   It checks the package, signs the release statement and verifies the result as the app does, then prints the
+   `publisherSignature` to paste into your plugin's `plugin.json` under that version (`--write <plugin.json>` does
+   that for you).
+4. Open a pull request to `fsegurai/arkenda-marketplace` that adds your publisher entry (once), your plugin entry and the
+   release (the package folder and the signature). The repository's own contributing guide has the exact layout.
+5. Optionally add `"date": "YYYY-MM-DD"` next to the `publisherSignature` of a release in `plugin.json`: the community site uses
+   it to sort by recently updated and for its feed. It is not part of the signed catalog.
+6. The registry's checks run on the pull request, a reviewer goes through the
+   [review checklist](contributing.md#review-checklist), and on merge the registry signs the new catalog.
+
+Until the Arkenda registry's public key ships with the app, the marketplace stays off ("No trusted
+registry key yet") and a plugin reaches users only as a development package they install themselves.
 
 ## Error codes
 
@@ -150,12 +385,14 @@ section that explains it:
 | [Zip](#zip) | `not-a-zip`, `unsupported-zip`, `corrupt` |
 | [Files](#files) | `unsafe-path`, `symlink`, `duplicate`, `file-not-allowed` |
 | [Layout](#layout) | `missing-manifest`, `manifest-not-json`, `missing-entry`, `release-not-json`, `release-file-invalid` |
+| [Snippet packs](#snippet-packs) | `missing-data`, `pack-invalid` |
+| [Theme packages](#theme-packages) | `missing-data`, `pack-invalid` |
 | [Signing](#signing) | `unsigned`, `catalog-invalid`, `catalog-signature`, `not-in-catalog`, `version-not-in-catalog`, `publisher-mismatch`, `api-version-mismatch`, `permissions-mismatch`, `integrity-mismatch`, `publisher-signature` |
 | [Integrity](#integrity) | `bundle-mismatch` |
 | [Revocation](#revocation) | `revocations-invalid`, `revoked` |
 | [Compatibility](versioning.md#compatibility) (versioning.md) | `incompatible` |
 | [Kind](manifest.md#kind) (manifest.md) | `not-a-plugin` |
-| [Installing](#installing) | `built-in`, `downgrade`, `unexpected` |
+| [Installing](#installing) | `built-in`, `downgrade`, `kind-mismatch`, `unexpected` |
 
 <!-- /generated:package-errors -->
 

@@ -19,7 +19,7 @@ and fetch approved hosts on the desktop: always within the permissions the user 
 | Knowledge | Backlinks, links, tags, tasks, notes by type or date. | `notes:read` |
 | Commands | Palette commands with a default hotkey. | `commands` |
 | Editor | Items in the insert menus, buttons on the editor toolbar. | `editor` |
-| Views | Sidebar panels (or status bar chips), dashboard widgets, settings tabs. | `ui:panels`, `ui:widgets` |
+| Views | Sidebar panels (or status bar chips), dashboard widgets, settings tabs, full-page views. | `ui:panels`, `ui:widgets`, `ui:views` |
 | Markdown | Fenced code blocks rendered to sanitized HTML. | `markdown` |
 | Themes | Themes made of design-token values. | `ui:themes` |
 | Settings | Options rendered by the app, with scopes and migrations. | `storage` |
@@ -100,6 +100,8 @@ capability is missing. These are the ids, and where each one can be available:
 | `updates` | yes (when configured) | yes (when configured) | — |
 | `plugin-marketplace` | yes | yes | yes |
 | `weather` | yes | yes | yes |
+| `publish` | — | yes | yes |
+| `ocr` | — | yes | yes |
 | `page-download` | yes | yes | — |
 
 <!-- /generated:capabilities -->

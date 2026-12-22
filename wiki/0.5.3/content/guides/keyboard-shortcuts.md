@@ -82,6 +82,7 @@ and the palette.
 | Normal text | `Ctrl+Alt+0` |
 | Heading 1 … 6 | `Ctrl+Alt+1` … `Ctrl+Alt+6` |
 | Code block | `Ctrl+Alt+C` |
+| Format the code block at the cursor | `Shift+Alt+F` |
 | Bulleted / numbered / task list | `Ctrl+Shift+8` / `Ctrl+Shift+7` / `Ctrl+Shift+9` |
 | Indent / outdent | `Ctrl+]` / `Ctrl+[` (Tab and Shift+Tab in lists) |
 | Insert a block (the "/" menu) | `Ctrl+/` |
@@ -101,6 +102,90 @@ the sidebar's, `Ctrl+Space` the editor's completion).
 
 `Ctrl+Shift+\` (jump to the matching bracket) and `Ctrl+Alt+\` (re-indent the selection) do nothing in
 the editor: the panes use them.
+
+## Whiteboard
+
+These keys work while a whiteboard has the focus; anywhere else they do nothing. Each one is also in the
+palette (type "Whiteboard") while a board is open, and each can be changed or removed in
+**Settings ▸ Keyboard**.
+
+| Action | Key |
+| --- | --- |
+| Tools: select, hand, lasso, rectangle, ellipse, diamond, sticky note, text, frame, pen, highlighter, laser pointer, fill bucket, eraser, connector, media | `V`, `H`, `Q`, `R`, `O`, `D`, `S`, `T`, `F`, `P`, `M`, `L`, `B`, `E`, `A`, `I` |
+| Triangle, hexagon, star, cylinder, cloud, callout, line, arrow and the database, server, browser and device presets | In the dock (the shapes and Insert buttons) and the palette; give one a key in **Settings ▸ Keyboard** |
+| Emoji and icon, shapes library, save selection to the library, board background | In the Insert menu, the selection bar and the palette (no key by default); give one a key in **Settings ▸ Keyboard** |
+| With the connector tool: change the route, the kind, the end and start arrowheads of the selected connectors (or the next one drawn) | `Alt+R`, `Alt+K`, `Alt+A`, `Alt+Shift+A` |
+| Undo, redo | `Ctrl+Z`, `Ctrl+Shift+Z` or `Ctrl+Y` |
+| Select all, duplicate | `Ctrl+A`, `Ctrl+D` |
+| Group, ungroup | `Ctrl+G`, `Ctrl+Shift+G` |
+| Lock or unlock | `Ctrl+Shift+L` |
+| Bring to front, forward, backward, send to back | `Ctrl+Shift+]`, `Ctrl+]`, `Ctrl+[`, `Ctrl+Shift+[` |
+| Copy style, paste style | `Ctrl+Alt+C`, `Ctrl+Alt+V` |
+| Delete | `Delete` or `Backspace` |
+| Grid | `G` |
+| Zoom in, out, to 100 %, to fit, to the selection | `+`, `-`, `0`, `1`, `Shift+2` |
+| Find in the whiteboard | `Ctrl+F` |
+| Focus mode (the app's zen mode: the dock folds to a handle) | `Z` |
+| Go to saved view 1 to 9 | `Alt+1` to `Alt+9` |
+| Present: the frames (or saved views) as full-screen slides | `Alt+P` |
+| Quick add: a sticky note at the pointer's double-click, or in the middle of the view with nothing selected | double-click on empty canvas, or `Enter` |
+| Key list | `?` |
+
+Align, distribute, snap to the grid, the **Outline** and **Views** panels, **Minimap**, **Colour by**, **Save view**, **Copy as Markdown**, **Export…**, **Export as JSON**, **Save as PDF** and
+**Import JSON…** have no default key: they are in the palette, the toolbar and the export menu, and you can
+give them one in **Settings ▸ Keyboard**. Copy, cut and paste are the browser's own and cannot be changed.
+
+**Emoji and icon** (Insert menu or the palette) opens a searchable list of emoji and bundled icons; `Enter` adds the
+one you chose to the middle of the view, and its size and colour are the same controls as any shape's. **Save to
+library** keeps the selection as a named shape (up to 100 shapes, 64 KB each, 2 MB in all) that follows the vault to
+your other devices; **Library** in the Insert menu places one at the middle of the view as one undo step, and typing a
+new name there renames it or deletes it. The colour pickers keep up to 24 swatches of your own (add the current
+colour with **+**, drag to reorder, right-click or `Delete` to remove), stored with the library. **Background** cycles
+the board between the device's grid, plain, dots, grid and graph paper; it is saved with the note, and **Export…** can
+include it. A shape or sticky note can have a two-colour linear **gradient** (angle plus two colours) and a text
+**padding** of 0 to 48 px, and a sticky note takes the five preset colours or any colour of your own.
+
+**Navigating a big board.** **Outline** (the layers button at the top right, or the palette) lists the frames, then
+the groups, then the other elements by type, in reading order, and follows your edits. A click goes to the item, a
+double-click renames a frame, and each row has an eye (hide on this device) and a lock. Frames and groups are the
+layers: hiding one hides what it holds. Hidden elements are not drawn, selected or erased, and they stay in the
+board; the choice is remembered on this device for this board and is never saved in the note or synced.
+**Export…** includes them unless **Visible layers only** is ticked. **Minimap** (the palette; on by default except on
+a phone) shows where the view is; drag its rectangle to pan. **Colour by** (Status, Tag or None, per device) tints
+the note cards with a coloured border and a legend. **Views** saves the current place (and the layers hidden in it)
+under a name, up to 50, in the note's `board-views` property so they travel with the board; the first nine have
+`Alt+1` to `Alt+9` (on the web, the browser may keep `Alt+number` for itself: use the panel). Moving to a view is
+animated, and instant when Motion is Off. **Quick add** puts a sticky note where you double-click on empty canvas (or
+in the middle of the view with `Enter` and nothing selected): `Enter` keeps it, `Esc` drops it, `Tab` keeps it and
+opens the next one to its right, `Shift+Tab` one below.
+
+**Presenting.** `Alt+P` (or **Present** in the palette) shows the board full screen with no toolbars: each frame is a
+slide, in reading order (top to bottom, each row left to right), fitted to the screen with a small margin. A board with
+saved views that also has frames asks first for **Frames** (the default, `1`) or **Saved views** (`2`); with only
+views, the views are the slides; with neither, one slide shows the whole board. `→`, `Space`, `Page Down` or a click go
+to the next slide, `←`, `Page Up` or `Shift`+click to the previous one, `Home` and `End` to the first and the last,
+and a number then `Enter` to that slide. On a touch screen, swipe left or right, or tap the right or the left half.
+`Esc` exits and the board is back as it was. The camera moves between slides with the Motion setting (instant when
+Motion is Off). Hold `L` (or press the laser button in the bar) to point with the laser: its trail fades and
+nothing is written to the board, which is read-only while you present. The counter and progress bar fade after two
+seconds without movement and come back when you move.
+
+**Save as PDF** (the export menu, or the palette) opens the print dialog on the board with one frame per page (or one
+saved view per page; the whole board on one page when it has no frames), each page the frame's picture in the light
+theme on a landscape sheet, with its title under it unless you untick **Titles under the pages**. The pictures are
+vector, so the text stays sharp; choose **Save as PDF** in the print dialog to make the file.
+
+**Find in the whiteboard** (`Ctrl+F` on a board) outlines every element whose text matches, ignoring case and
+accents. `Enter` and `Shift+Enter` step to the next and the previous match and move the view to it; `Esc`
+closes the bar.
+
+**Copy as Markdown** (export menu, or the palette) puts an outline on the clipboard: each frame is a heading
+with what it holds as bullets in reading order, connectors become "A → B" lines (with their kind, "A → B (depends on)") under **Connections**, and a
+note card keeps its `[[link]]`. It follows the menu's choice: the whole board, the selection or one frame.
+
+**JSON** writes `{ "board": 1, "elements": [...] }` for the same choice. **Import JSON…** adds the elements of
+such a file at the centre of the view, with new ids, as one undo step (files up to 5 MB). A file that is not
+valid is refused with the reason and nothing is added.
 
 ## Plugins
 

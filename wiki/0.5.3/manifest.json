@@ -361,6 +361,307 @@
             "route": "content/guides/maps"
           }
         ]
+      },
+      {
+        "label": "Snippets",
+        "description": "Snippets are blocks of text you write once and insert anywhere: with variables, fields to fill, a trigger you type, folders and an optional use as a note template. You manage them in Settings ▸ Editor ▸ Manage snippets.",
+        "route": "content/guides/snippets",
+        "tags": [
+          "editor",
+          "snippets",
+          "templates"
+        ],
+        "order": 13,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Snippets",
+            "route": "content/guides/snippets"
+          }
+        ]
+      },
+      {
+        "label": "Booklets",
+        "description": "A booklet is a note that lists other notes, or single sections of them, in the order you choose, with a cover and placeholder prefixes. Create one, add notes or sections, order them by dragging, preview the cover and the contents, and export it to a PDF.",
+        "route": "content/guides/booklets",
+        "tags": [
+          "notes",
+          "booklets",
+          "export"
+        ],
+        "order": 14,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Booklets",
+            "route": "content/guides/booklets"
+          }
+        ]
+      },
+      {
+        "label": "Introduction to whiteboards",
+        "description": "What a whiteboard is, how to create one, the tools in the dock, the keyboard, touch and pen, export, and how older versions of Arkenda treat a board.",
+        "route": "content/guides/whiteboard",
+        "tags": [
+          "whiteboard",
+          "introduction",
+          "tools",
+          "keyboard",
+          "touch",
+          "pen",
+          "export"
+        ],
+        "order": 15,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Introduction to whiteboards",
+            "route": "content/guides/whiteboard"
+          }
+        ]
+      },
+      {
+        "label": "MCP server",
+        "description": "Let AI assistants on your computer read, search and, only if you allow it, change your notes through the Model Context Protocol. How to turn the server on, connect a client, how read and write approval work, and every tool a client can use.",
+        "route": "content/guides/mcp",
+        "tags": [
+          "mcp",
+          "ai",
+          "integrations",
+          "desktop"
+        ],
+        "order": 15,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "MCP server",
+            "route": "content/guides/mcp"
+          }
+        ]
+      },
+      {
+        "label": "Whiteboard and Markdown",
+        "description": "Put formatted Markdown, a note's heading or block, and a Mermaid diagram on a whiteboard; type [[ to link notes in a text, a sticky or a card; turn an outline into a connected tree.",
+        "route": "content/guides/whiteboard-markdown",
+        "tags": [
+          "whiteboard",
+          "markdown",
+          "links",
+          "mermaid"
+        ],
+        "order": 16,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Whiteboard and Markdown",
+            "route": "content/guides/whiteboard-markdown"
+          }
+        ]
+      },
+      {
+        "label": "Whiteboard widgets, media and templates",
+        "description": "PDF cards, live checklists, kanban boards and calendars on a whiteboard; crop, mask and annotate a picture; the insert menu, mind maps, templates and note links.",
+        "route": "content/guides/whiteboard-widgets",
+        "tags": [
+          "whiteboard",
+          "widgets",
+          "pdf",
+          "kanban",
+          "checklist",
+          "calendar",
+          "mind map",
+          "templates"
+        ],
+        "order": 17,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Whiteboard widgets, media and templates",
+            "route": "content/guides/whiteboard-widgets"
+          }
+        ]
+      },
+      {
+        "label": "Whiteboard connectors",
+        "description": "Connectors with a relationship kind, more connection points on every shape, and a route that goes around the elements in its way.",
+        "route": "content/guides/whiteboard-connectors",
+        "tags": [
+          "whiteboard",
+          "connectors",
+          "anchors",
+          "routing",
+          "kind"
+        ],
+        "order": 18,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Whiteboard connectors",
+            "route": "content/guides/whiteboard-connectors"
+          }
+        ]
+      },
+      {
+        "label": "Whiteboard layout, details and history",
+        "description": "Arrange connected elements as a tree, a mind map or a flowchart; give elements tags, properties and times; keep several boards in one note; recover unsaved changes after a crash; compare two versions of a board visually and restore one element.",
+        "route": "content/guides/whiteboard-layout-and-details",
+        "tags": [
+          "whiteboard",
+          "layout",
+          "arrange",
+          "tags",
+          "properties",
+          "history",
+          "diff",
+          "boards",
+          "recovery"
+        ],
+        "order": 19,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Whiteboard layout, details and history",
+            "route": "content/guides/whiteboard-layout-and-details"
+          }
+        ]
+      },
+      {
+        "label": "Kanban board",
+        "description": "A board of your notes in columns by status: move a card with the mouse, the keyboard, a long press or Move to…, undo a move, narrow the board to a notebook, and use it on a phone.",
+        "route": "content/guides/kanban-board",
+        "tags": [
+          "notes",
+          "status",
+          "kanban",
+          "board",
+          "phone"
+        ],
+        "order": 20,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Kanban board",
+            "route": "content/guides/kanban-board"
+          }
+        ]
+      },
+      {
+        "label": "Text in images",
+        "description": "Search for and copy the words in your pictures, read on your own device by the system's text recognition. Nothing is sent anywhere.",
+        "route": "content/guides/text-in-images",
+        "tags": [
+          "images",
+          "search",
+          "ocr",
+          "experimental"
+        ],
+        "order": 20,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Text in images",
+            "route": "content/guides/text-in-images"
+          }
+        ]
+      },
+      {
+        "label": "Vault map",
+        "description": "The map of your notes and their links: Simple and Universe looks, 2D and 3D, galaxies and zoom levels, the activity window and how recently a note was edited, the sky, High contrast and low power.",
+        "route": "content/guides/vault-map",
+        "tags": [
+          "notes",
+          "links",
+          "graph",
+          "map",
+          "universe",
+          "accessibility"
+        ],
+        "order": 21,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Vault map",
+            "route": "content/guides/vault-map"
+          }
+        ]
+      },
+      {
+        "label": "Git blame in the editor",
+        "description": "See who last changed each line of a note, and how long ago, beside the line in the editor. An option of the Git plugin, off by default, for folder vaults that are git repositories.",
+        "route": "content/guides/git-blame",
+        "tags": [
+          "git",
+          "editor",
+          "history",
+          "accessibility"
+        ],
+        "order": 22,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Git blame in the editor",
+            "route": "content/guides/git-blame"
+          }
+        ]
+      },
+      {
+        "label": "Live sketches",
+        "description": "Run p5.js and three.js sketches written in a note: a Run button under the code block, a sandboxed frame, one sketch at a time. Off by default.",
+        "route": "content/guides/sketches",
+        "tags": [
+          "editor",
+          "sketches",
+          "p5",
+          "three",
+          "accessibility"
+        ],
+        "order": 23,
+        "breadcrumb": [
+          {
+            "label": "Guides",
+            "route": "content/guides"
+          },
+          {
+            "label": "Live sketches",
+            "route": "content/guides/sketches"
+          }
+        ]
       }
     ]
   },

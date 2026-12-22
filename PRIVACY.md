@@ -1,6 +1,6 @@
 # Arkenda privacy policy
 
-_Last updated: 2026-11-10_
+_Last updated: 2026-12-19_
 
 Arkenda is a local-first notes app. Your notes stay on your devices, and Arkenda's developer has no server
 that receives them. This policy covers the Arkenda apps published here and in the Microsoft Store: the
@@ -26,11 +26,15 @@ Only for features you turn on, and only then:
 | Feature | What it contacts | What it sends |
 |---------|------------------|---------------|
 | Sync between your devices | Your other devices (local network or the internet), or public relays | End-to-end encrypted data only |
+| Pairing with a short code | A public lookup relay (n0's `dns.iroh.link` by default, or one you set) | A sealed record of the pairing address, readable only with the code; no note data |
+| LocalSend | LocalSend apps on your local network | What you choose to send; incoming transfers ask you first |
 | Cloud mirror | The S3-compatible bucket **you** configure | Your vault, encrypted when you turn on **Encrypted** |
 | Link titles (when you paste a link) | The page you pasted | A request for that page's title |
-| Video and post previews (experimental) | YouTube or X, for the link you added | A request for that video's or post's preview |
+| Video and post previews (a Markdown extension, off by default) | YouTube or X, for the link you added | A request for that video's or post's preview |
 | Weather widget, map blocks | The weather service and OpenStreetMap tiles | The place or map area shown |
 | Plugin catalog and plugins | Arkenda's plugin registry; hosts **you** approved for a plugin | Catalog requests; the plugin's own requests to those hosts |
+| Browser window (desktop) | The pages you open in it | What any browser sends to those pages |
+| Publish (a plugin, off by default) | GitHub or GitLab, with the account you sign in | The pages of the site you publish, when you publish |
 | Check for updates (direct installs) | This repository's latest release | A request for the latest version, when you click |
 
 Each of these services has its own privacy policy. Arkenda sends them only what the feature needs.

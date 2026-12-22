@@ -25,11 +25,23 @@ they are. They sync with the vault to your other devices, like the note.
 The composer opens in the Comments panel. It is a small Markdown editor: bold, italics and links with the editor's
 keys, `[[` to link a note, `:` for emoji. Pick a type (Note, Question, Suggestion, Issue, Review or To-do: the last
 one you used is chosen next time), check it with **Preview**, then **Post** (`Ctrl+Enter`). **Cancel** (`Escape`)
-keeps your draft on this device until you post it. Comments show Markdown, tables, code, emoji and note links;
-`- [ ]` is a plain list in a comment, never a task, and images, diagrams and math are not shown in 0.5.3.
+keeps your draft on this device until you post it. Comments show Markdown, tables, code, emoji and note links, and:
+
+- **Task boxes.** `- [ ]` and `- [x]` show as boxes, checked or not. They are only for reading: you cannot tick them,
+  and they never become tasks, so they do not appear in Todos.
+- **Math.** `$x^2$` and `$$` blocks are typeset when the Math plugin is on; with it off they show as written.
+- **Diagrams.** A fenced `mermaid` block is drawn as a picture when the Diagrams plugin is on; with it off, or when the
+  diagram has an error, it shows as code. Diagrams cannot hold links or settings of their own.
+- **Images** are not shown: a comment shows an image's description as text.
+- **Code blocks** scroll sideways when a line is long. To wrap long lines instead, turn on
+  **Wrap long lines in code blocks** in Settings ▸ Editor ▸ Preview and images; comments follow the same setting as
+  the preview on this device.
+
+Math and diagrams load only when a comment has one.
 
 The first time you post in a vault, Arkenda asks for **your name in this vault**, filled in with this device's name.
 It is shown on every comment you write in the vault; comments keep the name they were written with.
+To change it later, open **Settings ▸ Plugins ▸ Comments ▸ Options**.
 
 ## The Comments panel
 
@@ -106,6 +118,18 @@ Images linked from the web have no comments.
 A file's comments stay with the vault for as long as the vault has them: deleting the file from the media library's
 trash removes it from this device only, and another device may still hold it, so its comments are kept.
 
+## On tasks and notebooks
+
+In the Todos view, the 💬 button at the end of a task's row starts a comment on that task: its note opens at the task and
+the composer opens in the Comments panel. The first comment gives the task a hidden `^id` at the end of its line (the
+same one a reminder time or a board card adds), so the thread follows the task when you move or reword its line. A
+task's comments are kept in its note, so they travel, move and are deleted with the note, and a thread whose task is
+gone from the note is listed under **Orphaned** with the task's text.
+
+A notebook has its own comments: open its menu and choose **Comments…** to read its threads and comment on the whole
+notebook. They are kept in the vault, beside the comments of notes, and are deleted with the notebook. Comments on
+notebooks are not searched or exported with a note.
+
 ## When the text changes
 
 A thread follows its text as you edit. When the text changed a little, the thread stays with a dashed underline and a
@@ -143,7 +167,7 @@ person does with it:
 
 You, as the owner, can edit and delete any comment in what you shared. Your devices check every comment a member
 sends, so a member's device can only write what its role allows. A member still on Arkenda 0.5.2 who was given
-**Comment** sees the share as read only. Comments on media files stay in your vault: they do not travel in a share.
+**Comment** sees the share as read only. Comments on media files and on notebooks stay in your vault: they do not travel in a share. A comment on a task is part of its note's comments, so it travels with the note.
 
 ## Exporting a note with its comments
 
