@@ -1,39 +1,31 @@
 {
-  "version": "0.5.3",
-  "url": "https://github.com/fsegurai/arkenda-release/releases/tag/v0.5.3",
-  "pub_date": "2026-11-26T18:22:04Z",
+  "version": "1.0.0-beta.1",
+  "url": "https://github.com/fsegurai/arkenda-release/releases/tag/v1.0.0-beta.1",
+  "pub_date": "2026-12-22T18:35:13Z",
   "platforms": {
     "linux-x86_64-appimage": {
-      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v0.5.3/Arkenda_0.5.3_amd64.AppImage",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaHNTcGxob21JSjE5WGkzZFE0dVM0SWoxYU9rdnFVYkFTaUNpVzhVVWN5ZDJRM0M5VllpYkZseXQvRVJUZ0s5UEY0ZG9xY1owQVBhb05QMCs5eFl3Q2dJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzE0OTA3CWZpbGU6QXJrZW5kYV8wLjUuM19hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuNS4zCkoxdWFFRkVRTHFIMjRVb0d2Tmg3SFJuQ0xGN1I0RHZieVk0ZWNudFBNdzdITktvZWdNZ0Yxb0ZSSUhsRzhRQitnTFNoaVBMNWMzNS9Eaml0YjJNaURnPT0K"
+      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v1.0.0-beta.1/Arkenda_1.0.0-beta.1_amd64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaGk3R09iMXJzVnJDZ1BJZkkralJpOFF2Z2VKTmFndmxMUmdEemphN2FOek0zME0vSE9RcmQyY09xQU9vTU0zRzAwVHZtQysrUUdUbGJzeHEvNTlNUXdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTY0NDQzCWZpbGU6QXJrZW5kYV8xLjAuMC1iZXRhLjFfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjoxLjAuMC1iZXRhLjEKUEF5Q0xaYTRQZmtzL0wvdXpMUk4xazNpYllNakFMTDlEdkZkR0ZqeE4vM2xxQnRWOVZaeWhTYWswOStBNWtsYmFhWWpyQy80ZDdoMUhtMWVqT1NFQUE9PQo="
     },
     "linux-x86_64": {
-      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v0.5.3/Arkenda_0.5.3_amd64.AppImage",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaHNTcGxob21JSjE5WGkzZFE0dVM0SWoxYU9rdnFVYkFTaUNpVzhVVWN5ZDJRM0M5VllpYkZseXQvRVJUZ0s5UEY0ZG9xY1owQVBhb05QMCs5eFl3Q2dJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzE0OTA3CWZpbGU6QXJrZW5kYV8wLjUuM19hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuNS4zCkoxdWFFRkVRTHFIMjRVb0d2Tmg3SFJuQ0xGN1I0RHZieVk0ZWNudFBNdzdITktvZWdNZ0Yxb0ZSSUhsRzhRQitnTFNoaVBMNWMzNS9Eaml0YjJNaURnPT0K"
+      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v1.0.0-beta.1/Arkenda_1.0.0-beta.1_amd64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaGk3R09iMXJzVnJDZ1BJZkkralJpOFF2Z2VKTmFndmxMUmdEemphN2FOek0zME0vSE9RcmQyY09xQU9vTU0zRzAwVHZtQysrUUdUbGJzeHEvNTlNUXdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTY0NDQzCWZpbGU6QXJrZW5kYV8xLjAuMC1iZXRhLjFfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjoxLjAuMC1iZXRhLjEKUEF5Q0xaYTRQZmtzL0wvdXpMUk4xazNpYllNakFMTDlEdkZkR0ZqeE4vM2xxQnRWOVZaeWhTYWswOStBNWtsYmFhWWpyQy80ZDdoMUhtMWVqT1NFQUE9PQo="
     },
     "linux-x86_64-deb": {
-      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v0.5.3/Arkenda_0.5.3_amd64.deb",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaGhjeG5iMU44TFJUS0o1ZGppVFI2cnNpQ1F5MGpJRjZaWitHenhqNUpIYlpWbXBVQ01pZzBLMERkVXQ0enhzWWdyRVgyQjNXQVpEWW42V3I2WXhWTUFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzE0OTA3CWZpbGU6QXJrZW5kYV8wLjUuM19hbWQ2NC5kZWIJdmVyc2lvbjowLjUuMwpabFpxcFVuQkVsM0pBU3RveGkrS0FPcVNLUEVOMk1YbVhtZEZWcFduYlMwT3dTQnBDZytlOHRZTkxNai9GK0tvV3cvQTN3OHpVTlRTa1FCK09MWDdEZz09Cg=="
-    },
-    "linux-x86_64-rpm": {
-      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v0.5.3/Arkenda-0.5.3-1.x86_64.rpm",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaG5PaEQrdTFWWHRvRVhNR3dybWxLN2RwL1hGZExLZVNtWHo1Znd4UGtpdVQveUlvNEp4YXpmMjVKUEFTZVpXckg1eE02RXZST29oOWRwWGtFOW1wK1FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzE0OTA3CWZpbGU6QXJrZW5kYS0wLjUuMy0xLng4Nl82NC5ycG0JdmVyc2lvbjowLjUuMwpEOTFWOVBlaWVvSVRvZEYzUm9FUWZOVXl3aU03U0lWaGpEL3NBNXUzVzRKcG5tK1pnT2VHQklDNWcvMFdhS2lISzhFK1dBY21OY0xrdXpyZ3FHZkNCdz09Cg=="
+      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v1.0.0-beta.1/Arkenda_1.0.0-beta.1_amd64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaGl1elBtamM2ZC9wTTZJZ1dydURLOWxEdzhNNUsrV21SWjlsNUsvVWxZN2VGRTZQQ1QrTnhNWGZuaTIwT1llak5oYkVXK1BNUG1TZDA2WFN4WFlWOXdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTY0NDQ0CWZpbGU6QXJrZW5kYV8xLjAuMC1iZXRhLjFfYW1kNjQuZGViCXZlcnNpb246MS4wLjAtYmV0YS4xCmtZd3dqd2lSRkp4YWQ3VVRSTWJGYjRiYkRRbEtkUGhQeXNiSVlxTHlPTlpDVlZ0cEh5Rnd6SXZ1VkRIMFJsVm5LTTF6Y0c4UlJ2d1dFSUwwK09lTEJRPT0K"
     },
     "windows-x86_64-nsis": {
-      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v0.5.3/Arkenda_0.5.3_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaG94cXh5cGhtSzdqWkhER1NCendHdzY4cEZWc203ZmRCQnNDak9sVHgrclVRcjBEV0tRVVUzS2ltYzVxL0NXMVRZcG9yeHhiSEpYMnQyMWNWQU1XRFFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzE1MDQ5CWZpbGU6QXJrZW5kYV8wLjUuM194NjQtc2V0dXAuZXhlCXZlcnNpb246MC41LjMKVkFPKzVvUjZmVUo3WlRYWWsrcWRBSklzK0JlUWk3QjlPRjNkVnpyK3NwRk1FUDdzSU1qL0Y0NVF1Zkx3VUpVamRwN3Jkc0FhVnBzRkFILzhxVWEwRGc9PQo="
+      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v1.0.0-beta.1/Arkenda_1.0.0-beta.1_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaHVTb29qcno4OHh1ZzR4ckdNajdwQXRSNU1pZ3F3VXYyamJGL1ZsUjZxcys4d2kxRFptZjRraEhIS1A0RUpDaFNvYVo5R2VsMmpYYjkweWFFVEJkTWdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTY0MzY3CWZpbGU6QXJrZW5kYV8xLjAuMC1iZXRhLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4wLWJldGEuMQptZEMyNzJwb001bk1BdjlwRTh3ZXc2MWlVbVdUajA5WGFHZnlHbE4zbUpqb28xWGQ3WjZTQ3RaakhhVTlDMk5rTk5mU29JNlZ2ZkhMRkczN3laYjFCdz09Cg=="
     },
     "windows-x86_64": {
-      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v0.5.3/Arkenda_0.5.3_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaG94cXh5cGhtSzdqWkhER1NCendHdzY4cEZWc203ZmRCQnNDak9sVHgrclVRcjBEV0tRVVUzS2ltYzVxL0NXMVRZcG9yeHhiSEpYMnQyMWNWQU1XRFFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzE1MDQ5CWZpbGU6QXJrZW5kYV8wLjUuM194NjQtc2V0dXAuZXhlCXZlcnNpb246MC41LjMKVkFPKzVvUjZmVUo3WlRYWWsrcWRBSklzK0JlUWk3QjlPRjNkVnpyK3NwRk1FUDdzSU1qL0Y0NVF1Zkx3VUpVamRwN3Jkc0FhVnBzRkFILzhxVWEwRGc9PQo="
-    },
-    "windows-x86_64-msi": {
-      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v0.5.3/Arkenda_0.5.3_x64_en-US.msi",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaHBGMVY0SkMzV2EvWktrK1ZCVXJsR3hMNlZXNm50R0hJTmVieHZHZExPVnFLdWYrblNPb2t4SCtkOThiS1pKamVyU2dOSDB6WGpCV2FObDBmTFhMSmdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzE1MDQ5CWZpbGU6QXJrZW5kYV8wLjUuM194NjRfZW4tVVMubXNpCXZlcnNpb246MC41LjMKKzdSNHJ6enhDNVQ5QUxtRXhLUEp4NlNJMEdsM1Y1cTFOM1FSaUZRMmpWR0ZWam1uSWxGT3grdG01THhmby9IcXp2VzBjNlFKcDJhN2IyOWF5OVNNQnc9PQo="
+      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v1.0.0-beta.1/Arkenda_1.0.0-beta.1_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaHVTb29qcno4OHh1ZzR4ckdNajdwQXRSNU1pZ3F3VXYyamJGL1ZsUjZxcys4d2kxRFptZjRraEhIS1A0RUpDaFNvYVo5R2VsMmpYYjkweWFFVEJkTWdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTY0MzY3CWZpbGU6QXJrZW5kYV8xLjAuMC1iZXRhLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4wLWJldGEuMQptZEMyNzJwb001bk1BdjlwRTh3ZXc2MWlVbVdUajA5WGFHZnlHbE4zbUpqb28xWGQ3WjZTQ3RaakhhVTlDMk5rTk5mU29JNlZ2ZkhMRkczN3laYjFCdz09Cg=="
     },
     "android-aarch64": {
-      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v0.5.3/Arkenda_0.5.3_android-arm64.apk",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaHVWWTdRUm1ncWtSTTlyVXMwTlZxRjNYR2Nwa1AxQXVVWWVZRDVQeVdtSEttU0ZsTGttRXFOUmhGYkh5T1ZRTTZyK3NIanMvbnZWb0JWdU5DSVJwbXdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzE0NjQ3CWZpbGU6QXJrZW5kYV8wLjUuM19hbmRyb2lkLWFybTY0LmFwawp1TTBBYTE3b3ZGMWt0ZW43bllPVEFmRWNyd2g3Znk3ek9hcXhWUTJIekVCSnlXM3U4VStxMHNGUXp2N1g2OVNsamRuQlI5bkpHOTQxZ0pEZzhUMzBBQT09Cg=="
+      "url": "https://github.com/fsegurai/arkenda-release/releases/download/v1.0.0-beta.1/Arkenda_1.0.0-beta.1_android-arm64.apk",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdmlsZUJ6SGJaaHJYMkVrejdNQ2ZSNlJsSTVJb0RsZUVXNlN6eFRqSnRjZWtrVlJNTXdrMURHaGJObXpDZHdGZXgwNjJLMUhnaFNwUFljRmdDQkVOQ3JXVFlaQTZZUmc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTY0NDM3CWZpbGU6QXJrZW5kYV8xLjAuMC1iZXRhLjFfYW5kcm9pZC1hcm02NC5hcGsKc0JkTmpTQ0lqenJlZ0p4QkxOR2JZblFNYzVERTJSN3g0aUt1ZXl1NnRpRUsyTHJ5bERJWDViYWpOb0Z0bmFMcmRET3h6c2tueXhuNG1zTTVJM25yQVE9PQo="
     }
   }
 }
