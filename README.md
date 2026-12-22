@@ -31,7 +31,7 @@
 </p>
 
 <p align="center">
-  <img src="wiki/0.4.0/content/images/editor.png" alt="Arkenda: the sidebar, the note list, tabs and the editor" width="900">
+  <img src="wiki/1.0.0/content/images/app-overview.png" alt="Arkenda: the sidebar, the note list, tabs and the editor" width="900">
 </p>
 
 ## 🚀 Get started in three steps
@@ -64,28 +64,28 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="wiki/0.4.0/content/images/command-palette-dark.png" alt="The command palette in the dark theme"></td>
-    <td width="50%"><img src="wiki/0.4.0/content/images/context-menu.png" alt="The editor's right-click menu"></td>
+    <td width="50%"><img src="wiki/1.0.0/content/images/command-palette-dark.png" alt="The command palette in the dark theme"></td>
+    <td width="50%"><img src="wiki/1.0.0/content/images/context-menu.png" alt="The editor's right-click menu"></td>
   </tr>
   <tr>
     <td align="center"><sub>Find anything: notes, commands and tags</sub></td>
     <td align="center"><sub>Right-click for what you can do here</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="wiki/0.4.0/content/images/settings.png" alt="Settings, grouped into categories with one search"></td>
-    <td width="50%"><img src="wiki/0.5.0/content/images/whiteboard.png" alt="A whiteboard with stickies, note cards, the floating tool dock and a shape's property bar"></td>
+    <td width="50%"><img src="wiki/1.0.0/content/images/settings.png" alt="Settings, grouped into categories with one search"></td>
+    <td width="50%"><img src="wiki/1.0.0/content/images/whiteboard.png" alt="A whiteboard with stickies, note cards, the floating tool dock and a shape's property bar"></td>
   </tr>
   <tr>
     <td align="center"><sub>Every setting in a few categories, with one search</sub></td>
     <td align="center"><sub>Sketch and plan on a whiteboard</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="wiki/0.5.0/content/images/playground.png" alt="The playground: a sample vault in the browser with its banner and tour"></td>
-    <td width="50%"><img src="wiki/0.1.0/content/images/sync-overview.png" alt="Sync and devices"></td>
+    <td width="50%"><img src="wiki/1.0.0/content/images/playground.png" alt="The playground: a sample vault in the browser with its banner and tour"></td>
+    <td width="50%"><img src="wiki/1.0.0/content/images/sync-devices.png" alt="Settings, Sync &amp; data: sync status and the steps to set it up"></td>
   </tr>
   <tr>
     <td align="center"><sub>Try it in your browser, with a sample vault</sub></td>
-    <td align="center"><sub>Your devices, in sync and encrypted</sub></td>
+    <td align="center"><sub>Sync your devices, end-to-end encrypted</sub></td>
   </tr>
 </table>
 
