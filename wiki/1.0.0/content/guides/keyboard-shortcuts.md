@@ -127,7 +127,7 @@ palette (type "Whiteboard") while a board is open, and each can be changed or re
 | Grid | `G` |
 | Zoom in, out, to 100 %, to fit, to the selection | `+`, `-`, `0`, `1`, `Shift+2` |
 | Find in the whiteboard | `Ctrl+F` |
-| Focus mode (the app's zen mode: the dock folds to a handle) | `Z` |
+| Zen mode (the dock folds to a handle) | `Z` |
 | Go to saved view 1 to 9 | `Alt+1` to `Alt+9` |
 | Present: the frames (or saved views) as full-screen slides | `Alt+P` |
 | Quick add: a sticky note at the pointer's double-click, or in the middle of the view with nothing selected | double-click on empty canvas, or `Enter` |

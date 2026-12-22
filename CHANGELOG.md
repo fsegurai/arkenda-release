@@ -65,6 +65,8 @@ and [Upgrading from 0.5.x](#upgrading-from-05x) below.
 - **Sections you arrange** — the sidebar is a list of sections (Views, Notebooks, Statuses, Tags, and panels such as the
   vault map and the mini calendar), and so is the note list. **Customize sidebars…** shows, hides, reorders and moves
   them between the left sidebar, the right sidebar and the note list. Your 0.5.x arrangement is carried over once.
+- **Views you pin** — Inbox, Notes, Today, Daily and Media are pinned in Views; Kanban, Calendar, Todos and
+  Whiteboards start under **More** until you pin them.
 - **Details beside the note** — **Details** (tags, properties, dates, connections, attachments, file, version history)
   is a pane next to the note. A status bar holds the save state, status, notebook, cursor and word count, and the
   editor no longer draws its own "saved" line.

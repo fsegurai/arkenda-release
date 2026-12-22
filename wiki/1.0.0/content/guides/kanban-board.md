@@ -13,7 +13,7 @@ already have: a card is a note, and its column is the note's `status`. Nothing n
 moves in the note list and everywhere else.
 
 The board is on by default, with a switch at the end of **Settings ▸ Workspace** (**Kanban board**; a device that turned it off keeps it off). **Kanban** appears among
-your views (in More on a phone, and in More on the desktop when you already arranged your sidebar) and in the command palette.
+your views (under **More** until you pin it to the sidebar) and in the command palette.
 
 Three things share the word *kanban* and nothing else: this **board** of your notes by status, the ```` ```kanban ```` **block** inside one note (Settings ▸ Editor ▸ Markdown extensions), and the **Kanban widgets** you can place on a whiteboard.
 

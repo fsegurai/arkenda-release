@@ -56,10 +56,9 @@ icon rail any more: when it is hidden the note takes the space.
 ### Views and More
 
 - **Views in the sidebar:** the Views list shows the views you pinned. By default these are **Inbox** (always first),
-  **All notes**, **Today** (while Todos or Calendar is on, as they are by default), **Today's note**, **Media**, and
-  the views of the features that are on (Kanban, Calendar, Todos, Whiteboards).
-- **More** opens a launcher with every other view: Dashboard, Pinned, Unfiled and Trash by default, the views of
-  plugins that add one, and any view you unpinned. A view added later starts there too. Its second group, **In the
+  **All notes**, **Today** (while Todos or Calendar is on, as they are by default), **Today's note** and **Media**.
+- **More** opens a launcher with every other view: Kanban, Calendar, Todos and Whiteboards (while their features are
+  on), Dashboard, Pinned, Unfiled and Trash by default, the views of plugins that add one, and any view you unpinned. A view added later starts there too. Its second group, **In the
   sidebar**, lists the pinned ones.
 - **Pin or unpin:** the pin on a tile in More keeps that view in the sidebar or sends it back to More.
   A pinned view's menu in the sidebar (right-click, `Shift+F10` or the Menu key) has **Move to More**,

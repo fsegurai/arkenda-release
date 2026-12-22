@@ -20,8 +20,8 @@ off keeps it off). Then:
 - From the note list, **New ▸ Whiteboard**.
 - From the command palette, **New whiteboard**.
 
-If **Whiteboards** is missing from the sidebar it may be in **More**: the sidebar you already arranged stays as it was, and
-a view added later starts in More until you pin it. The note list and the palette have it either way.
+**Whiteboards** starts in **More**, like the other feature views, until you pin it to the sidebar. The note list and the
+palette have it either way.
 
 ## The dock
 
@@ -58,7 +58,7 @@ palette, and **Settings ▸ Workspace ▸ Shortcuts** can give any of them a key
 ## Finding your way around
 
 - **Find in the whiteboard** (`Ctrl+F`) looks through the board's text.
-- **Focus mode** (`Z`) turns on the app's zen mode and folds the dock to a handle; **Show or hide the tools** brings it back.
+- **Zen mode** (`Z`) turns on the app's zen mode and folds the dock to a handle; **Show or hide the tools** brings it back.
 - **Present** (`Alt+P`) shows the frames or the saved views as full-screen slides; **Exit** or `Esc` leaves.
 - The outline and layers, the saved views (`Alt+1` to `Alt+9` go to the first nine), the minimap and **Colour note cards
   by** (nothing, status or first tag) are described in [Whiteboard layout, details and history](whiteboard-layout-and-details.md).
